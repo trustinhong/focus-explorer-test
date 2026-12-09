@@ -460,6 +460,7 @@
       name: function (id) { id = trackId(id); return TRACKS[id] && TRACKS[id].name; }
     },
     unlock: unlock,
+    state: function () { return AC ? AC.state : 'none'; },
     setVolume: function (kind, v) { st[kind === 'bgm' ? 'bgm' : 'sfx'] = Math.max(0, Math.min(1, +v || 0)); save(); applyVol(); },
     getVolume: function (kind) { return st[kind === 'bgm' ? 'bgm' : 'sfx']; },
     setMuted: function (m) { st.mute = !!m; save(); applyVol(); },
