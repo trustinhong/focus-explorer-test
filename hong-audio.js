@@ -51,6 +51,7 @@
   }
   function ensure() {
     if (AC) return AC;
+    try { if (W.navigator && W.navigator.audioSession) W.navigator.audioSession.type = 'playback'; } catch (e) {}
     var C = W.AudioContext || W.webkitAudioContext;
     if (!C) return null;
     try { build(new C({ latencyHint: 'interactive' })); } catch (e) { try { build(new C()); } catch (e2) { return null; } }
@@ -65,7 +66,18 @@
   }
 
   /* ---------- 첫 터치에 깨우기 · 화면 숨김 처리 ---------- */
+  var isIOS = /iP(hone|ad|od)/.test((W.navigator||{}).userAgent||'') || ((W.navigator||{}).platform === 'MacIntel' && (W.navigator||{}).maxTouchPoints > 1);
+  var silentEl = null;
+  function iosSession() {
+    if (!isIOS || (W.navigator && W.navigator.audioSession)) return;
+    try {
+      if (!silentEl) { silentEl = W.document.createElement('audio'); silentEl.setAttribute('x-webkit-airplay', 'deny'); silentEl.preload = 'auto'; silentEl.loop = true;
+        silentEl.src = 'data:audio/wav;base64,UklGRkQDAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YSADAACAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgA=='; }
+      if (silentEl.paused) { var pr = silentEl.play(); if (pr && pr.catch) pr.catch(function () {}); }
+    } catch (e) {}
+  }
   function unlock() {
+    if (!st.mute) iosSession();
     var a = ensure(); if (!a) return;
     if (a.state !== 'running') { try { a.resume(); } catch (e) {} }
     if (!unlocked) {
@@ -81,7 +93,7 @@
     });
     W.document.addEventListener('visibilitychange', function () {
       if (!AC) return;
-      try { if (W.document.hidden) AC.suspend(); else if (unlocked) AC.resume(); } catch (e) {}
+      try { if (W.document.hidden) { AC.suspend(); if (silentEl) silentEl.pause(); } else if (unlocked) { AC.resume(); } } catch (e) {}
     });
   }
   function ready() { return AC && AC.state === 'running' && !st.mute; }
@@ -265,6 +277,20 @@
       noise({ t: t, a: 0.01, d: 0.25, v: 0.05, f: 7500 });
       if (i === 2) bell({ t: t + 0.1, f: m2f(96), d: 0.7, v: 0.16, r: 2, i: 1, echo: 0.4 });
     },
+    carrot: function (t) {          // 당근 얻기: 흙에서 쑥 뽑히는 '뽁' + 경쾌한 띵
+      var r = 1 + (Math.random() - 0.5) * 0.06;
+      noise({ t: t, d: 0.07, v: 0.22, type: 'bandpass', f: 700 * r, f2: 1600, q: 1.2 });          // 흙 부스러기
+      tone({ t: t + 0.03, f: 260 * r, f2: 980 * r, s: 0.07, d: 0.09, v: 0.3, type: 'sine' });      // 쑥 (위로 뽑힘)
+      tone({ t: t + 0.03, f: 130 * r, f2: 300, s: 0.06, d: 0.07, v: 0.18, type: 'triangle', lp: 900 });
+      bell({ t: t + 0.1, f: m2f(91) * r, d: 0.16, v: 0.2, r: 2, i: 1 });
+      bell({ t: t + 0.16, f: m2f(96) * r, d: 0.35, v: 0.22, r: 2, i: 1, echo: 0.25 });
+    },
+    item: function (t) {            // 당근 아이템 쓰기: 짧은 마법 반짝
+      tone({ t: t, f: 600, f2: 2400, s: 0.25, d: 0.3, v: 0.07, a: 0.03, type: 'sine' });
+      noise({ t: t, a: 0.08, d: 0.35, v: 0.07, type: 'highpass', f: 5000, f2: 9000 });
+      [86, 89, 93, 96, 101].forEach(function (m, i) { bell({ t: t + 0.02 + i * 0.035, f: m2f(m), d: 0.22, v: 0.12, r: 3.5, i: 1.2, echo: i === 4 ? 0.4 : 0.15 }); });
+      bell({ t: t + 0.2, f: m2f(108), d: 0.4, v: 0.08, r: 2, i: 0.8, echo: 0.4 });
+    },
     start: function (t) {           // 판 시작
       noise({ t: t, a: 0.08, d: 0.18, v: 0.12, type: 'bandpass', f: 800, f2: 4000, q: 1 });
       bell({ t: t + 0.12, f: m2f(79), d: 0.25, v: 0.2, r: 2, i: 1 });
@@ -280,7 +306,7 @@
   var NAMES_KO = {
     tap: '버튼 탭', select: '캐릭터 선택', correct: '정답', combo: '콤보(1~5)', wrong: '오답', hit: '몬스터 처치',
     bossDefeat: '대장 처치', gate: '문 통과', heartLoss: '하트 감소', tick: '시간 임박(초침)', hurry: '시간 임박(알림)',
-    levelUp: '레벨 업', tierUp: '단계 상승', examPass: '승급 시험 통과', examFail: '승급 시험 실패', star: '별 획득(0~2)', start: '판 시작'
+    levelUp: '레벨 업', tierUp: '단계 상승', examPass: '승급 시험 통과', examFail: '승급 시험 실패', star: '별 획득(0~2)', start: '판 시작', carrot: '당근 얻기', item: '당근 아이템 쓰기'
   };
   // 앱(index.html의 FX 출입구)이 쓰는 이름 → 위 효과음 묶음
   var ALIAS = {
@@ -296,10 +322,14 @@
     fail: function (t) { run('examFail', t); }
   };
   var APRI = { boom: 1, fanfare: 1, fail: 1 };
-  function playSfx(name, p) {
+  function wake(name, p) {
+    if (!AC || st.mute || AC.state === 'running' || AC.state === 'closed') return;
+    try { var pr = AC.resume(); if (pr && pr.then) pr.then(function () { if (AC.state === 'running') playSfx(name, p, 1); }); } catch (e) {}
+  }
+  function playSfx(name, p, again) {
     if (ALIAS[name]) {
       ensure();
-      if (!ready()) return false;
+      if (!ready()) { if (!again) wake(name, p); return false; }
       if (active > (low ? MAXV / 2 : MAXV) && !APRI[name]) return false;
       try { ALIAS[name](AC.currentTime + 0.005, p); } catch (e) { return false; }
       return true;
@@ -307,7 +337,7 @@
     var f = SFX[name];
     if (!f) return false;
     ensure();
-    if (!ready()) return false;
+    if (!ready()) { if (!again) wake(name, p); return false; }
     var now = AC.currentTime, key = name + (p == null ? '' : JSON.stringify(p));
     if (lastPlay[key] && now - lastPlay[key] < 0.035) return false;  // 같은 소리 겹침 막기
     if (active > (low ? MAXV / 2 : MAXV) && !PRIORITY[name]) return false;
@@ -421,7 +451,7 @@
 
   /* ---------- 공개 API ---------- */
   var API = {
-    version: '1.1.0',
+    version: '1.2.0',
     sfx: { play: playSfx, list: function () { return Object.keys(SFX); }, aliases: function () { return Object.keys(ALIAS); }, names: NAMES_KO },
     bgm: {
       start: startBgm, stop: stopBgm,

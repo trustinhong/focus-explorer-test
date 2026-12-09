@@ -5,11 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>홍선생의 각개격팡</title>
 <meta name="claude:search" content="홍선생의 각개격팡: 초등 1학년용 수학·집중력 게임 모음. 탐험가를 만들고 1~5단계와 레벨을 올리며 숫자 몬스터 막기, 세 갈래 달리기, 계산 반응 같은 짧은 게임을 해요. 단계마다 바뀌는 연한 바탕색, 홍시 캐릭터, 하트, 시간 막대, 점수, 효과음이 있어요.">
-<meta name="theme-color" content="#2b7de9">
+<meta name="theme-color" content="#eaf6ff">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="각개격팡">
 
@@ -21,6 +23,10 @@
 :root{--bg:#eaf6ff;--ink:#17324d;--card:#ffffff;--line:#bcdcf5;--accent:#ffb400;--accent-ink:#4a3200;--blue:#2b7de9;--green:#27ae60;--red:#e5484d;--disp:'Jua','Noto Sans KR',sans-serif;--body:'Noto Sans KR',system-ui,sans-serif;color-scheme:light}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 html,body{height:100%;margin:0}
+html{background:var(--bg)}
+#app{padding-top:max(16px,env(safe-area-inset-top))!important;padding-bottom:max(16px,env(safe-area-inset-bottom))!important}
+body.playing #app{padding-top:max(8px,env(safe-area-inset-top))!important;padding-bottom:max(18px,env(safe-area-inset-bottom))!important}
+#brandTag{bottom:max(4px,env(safe-area-inset-bottom))!important}
 body.playing{position:fixed;inset:0;width:100%;overflow:hidden;overscroll-behavior:none;touch-action:manipulation}
 body.playing #app{height:100%;overflow-y:auto;overscroll-behavior:contain;padding-top:8px;padding-bottom:18px;gap:8px}
 body.playing #play{gap:8px;min-height:100%}
@@ -41,7 +47,7 @@ body.playing #play{gap:8px;min-height:100%}
 .fxrow{grid-column:1/3;display:flex;gap:8px;margin-top:4px}
 .fxrow button{flex:1;background:#f6fbff;border:2px solid var(--line);border-radius:12px;padding:6px;font-size:14px;font-weight:700}
 .fxrow button[aria-pressed="false"]{opacity:.55}
-body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:18px;line-height:1.5;-webkit-tap-highlight-color:transparent}
+body{background:var(--bg);transition:background-color .4s;color:var(--ink);font-family:var(--body);font-size:18px;line-height:1.5;-webkit-tap-highlight-color:transparent}
 h1,h2,h3{font-family:var(--disp);font-weight:400;margin:0;text-wrap:balance}
 button{font:inherit;color:inherit;cursor:pointer}
 :focus-visible{outline:4px solid var(--blue);outline-offset:3px}
@@ -76,6 +82,9 @@ window.FX=(function(){var AC=null;
   return base[n](x)}});
  FX.bgm=function(tier){var m=window.bgm;if(m&&typeof m.start==='function'&&FXcfg.snd){try{m.start(tier)}catch(e){}}};
  FX.bgmStop=function(){var m=window.bgm;if(m&&typeof m.stop==='function'){try{m.stop()}catch(e){}}};
+ /* 당근 소리: 오디오 모듈에 carrot·item 이 생기면 그걸 쓰고, 없으면 비슷한 소리(별·고르기)로 대신 */
+ FX.carrot=function(){var m=window.sfx;if(m&&m.play){if(FXcfg.snd){try{var L=m.list?m.list():[];if(L.indexOf("carrot")>=0)m.play("carrot");else m.play("star",2)}catch(e){}}}else FX.coin();if(FXcfg.vib&&navigator.vibrate){try{navigator.vibrate(12)}catch(e){}}};
+ FX.item=function(){var m=window.sfx;if(m&&m.play){if(FXcfg.snd){try{var L=m.list?m.list():[];m.play(L.indexOf("item")>=0?"item":"select")}catch(e){}}}else FX.tap()};
 })();
 document.addEventListener('pointerdown',function(e){FX.unlock();var b=e.target.closest&&e.target.closest('button');if(b&&!b.disabled&&!b.matches('.popt,.ocell,.ncell,.ccard,.hbtn,.mcard,.spad,.rl,#beatBtn'))FX.tap()},true);
 </script>
@@ -103,6 +112,56 @@ window.hongSvg=function(id,mood,legs){var h=hongOf(id),m=mood||'idle',e='',mo=''
  return '<svg viewBox="0 0 104 104" aria-hidden="true">'+leg+'<ellipse cx="52" cy="60" rx="40" ry="34" fill="'+h.c+'"/><ellipse cx="52" cy="70" rx="34" ry="22" fill="'+h.c2+'" opacity=".35"/><ellipse cx="38" cy="44" rx="9" ry="6" fill="#fff" opacity=".35"/>'+
   '<path d="M52 30 l-16 -2 q8 -9 16 -4 q8 -5 16 4 z" fill="#3f8f3a"/><path d="M52 30 l-9 -12 q9 2 9 12 q0 -10 9 -12z" fill="#57ad4c"/><rect x="50" y="14" width="4" height="9" rx="2" fill="#6b4a2b"/>'+
   '<ellipse cx="30" cy="66" rx="6" ry="4" fill="#ff5f5f" opacity=".45"/><ellipse cx="74" cy="66" rx="6" ry="4" fill="#ff5f5f" opacity=".45"/>'+e+mo+x+'</svg>'};
+</script>
+<script>/* 교과 연결 표시: 지금 푸는 문제가 몇 학년 몇 학기 어느 단원인지.
+ 근거: 초1 = 교과연결_검증_20261209.md(경기도교육청 평가계획), 초2·초3 = '각개격팡 초2·초3 교육과정 대조와 문제 종류' 문서.
+ 단원이 둘 중 하나로 갈리면 두 후보를 함께 적는다. 초3은 검정 교과서라 출판사마다 단원 번호가 달라 단원 이름만 적는다. */
+window.CURR=(function(){
+ var U={
+  a11:'초1 1학기 · 1단원 9까지의 수',a12:'초1 1학기 · 2단원 여러 가지 모양',a13:'초1 1학기 · 3단원 덧셈과 뺄셈',a14:'초1 1학기 · 4단원 비교하기',a15:'초1 1학기 · 5단원 50까지의 수',
+  a21:'초1 2학기 · 1단원 100까지의 수',a22:'초1 2학기 · 2단원 덧셈과 뺄셈(1)',a23:'초1 2학기 · 3단원 모양과 시각',a24:'초1 2학기 · 4단원 덧셈과 뺄셈(2)',a25:'초1 2학기 · 5단원 규칙 찾기',a26:'초1 2학기 · 6단원 덧셈과 뺄셈(3)',
+  b11:'초2 1학기 · 1단원 세 자리 수',b12:'초2 1학기 · 2단원 여러 가지 도형',b13:'초2 1학기 · 3단원 덧셈과 뺄셈',b16:'초2 1학기 · 6단원 곱셈',
+  b21:'초2 2학기 · 1단원 네 자리 수',b22:'초2 2학기 · 2단원 곱셈구구',b23:'초2 2학기 · 3단원 길이 재기',b24:'초2 2학기 · 4단원 시각과 시간',b26:'초2 2학기 · 6단원 규칙 찾기',
+  c1a:'초3 1학기 · 덧셈과 뺄셈',c1b:'초3 1학기 · 평면도형',c1c:'초3 1학기 · 나눗셈',c1d:'초3 1학기 · 곱셈',c1e:'초3 1학기 · 길이와 시간',c1f:'초3 1학기 · 분수와 소수',
+  c2a:'초3 2학기 · 곱셈',c2b:'초3 2학기 · 나눗셈',c2c:'초3 2학기 · 원',c2d:'초3 2학기 · 분수',c2e:'초3 2학기 · 들이와 무게'};
+ function f(u,code,extra){return {u:u,c:code,x:extra||''}}
+ function or(a,b){return U[a]+' 또는 '+U[b].replace(/^초\d /,'')}
+ var BYLV={next:['a11','a15','a21'],big:['a11','a15','a21']};
+ var T={
+  /* 몬스터·달리기·시험 문제 (l = 문제 단계 0~2) */
+  add9:function(){return f(U.a13,'2수01-05·06')},sub9:function(){return f(U.a13,'2수01-05·06')},
+  add2:function(){return f(U.a26,'2수01-06')},sub2:function(){return f(U.a26,'2수01-06')},
+  three:function(){return f(U.a22,'2수01-08','□ 식은 2학년 맛보기')},carry:function(){return f(U.a24,'2수01-06')},borrow:function(){return f(U.a24,'2수01-06')},
+  next:function(l){return f(U[BYLV.next[l]||'a11'],'2수01-01')},big:function(l){return f(U[BYLV.big[l]||'a11'],'2수01-03')},
+  mk10:function(){return f(or('a13','a22'),'2수01-04')},even:function(){return f(U.a21+'(짝수·홀수)','2수01-01')},
+  patn:function(){return f(U.a25,'2수02-01')},pats:function(){return f(U.a25,'2수02-01')},clock:function(){return f(U.a23,'2수03-07')},solid:function(){return f(U.a12,'2수03-01')},
+  g2pv:function(l){return f(U[l===2?'b21':'b11'],'2수01-02')},g2big:function(l){return f(U[l===2?'b21':'b11'],'2수01-03')},g2skip:function(l){return f(U[l===2?'b21':'b11'],'2수01-03')},
+  g2add:function(){return f(U.b13,'2수01-06')},g2sub:function(){return f(U.b13,'2수01-06')},g2three:function(){return f(U.b13,'2수01-08')},g2box:function(){return f(U.b13,'2수01-07·09')},
+  g2gugu:function(){return f(U.b22,'2수01-11')},g2grp:function(){return f(U.b16,'2수01-10')},g2shape:function(){return f(U.b12,'2수03-03·04·05')},
+  g2clock:function(){return f(U.b24,'2수03-07')},g2time:function(){return f(U.b24,'2수03-08·09')},g2len:function(){return f(U.b23,'2수03-11·13')},g2pat:function(){return f(U.b26,'2수02-01')},
+  g3add:function(){return f(U.c1a,'4수01-03')},g3sub:function(){return f(U.c1a,'4수01-03')},g3est:function(){return f(U.c1a,'4수01-08')},
+  g3mul1:function(){return f(U.c1d,'4수01-04')},g3mul2:function(){return f(U.c2a,'4수01-04')},g3div:function(){return f(U.c1c,'4수01-05·06')},g3divr:function(){return f(U.c2b,'4수01-06')},g3md:function(){return f(U.c1c,'4수01-05')},
+  g3line:function(){return f(U.c1b,'4수03-01')},g3right:function(){return f(U.c1b,'4수03-02·09·10')},g3circ:function(){return f(U.c2c,'4수03-06')},
+  g3sec:function(){return f(U.c1e,'4수03-13·14')},g3mmkm:function(){return f(U.c1e,'4수03-15·16')},g3vw:function(){return f(U.c2e,'4수03-17~23')},
+  g3frac:function(l){return f(l===0?U.c1f:or('c1f','c2d'),'4수01-09·10·11')},g3dec:function(){return f(U.c1f,'4수01-12·14')},
+  /* 다른 게임 (게임:주제:고른 것) */
+  'num:basic:c5':function(){return f(U.a11,'2수01-01')},'num:basic:c9':function(){return f(U.a11,'2수01-01')},'num:basic:c50':function(){return f(U.a15,'2수01-01')},'num:basic:c100':function(){return f(U.a21,'2수01-01')},
+  'num:basic:t10':function(){return f(or('a15','a21'),'2수01-01')},
+  'num:size:r9':function(){return f(U.a11,'2수01-03')},'num:size:r50':function(){return f(U.a15,'2수01-03')},'num:size:r100':function(){return f(U.a21,'2수01-03')},
+  'odd:shape':function(){return f(U.a23,'2수03-03','어려운 단계는 2학년 맛보기 [2수03-04·05]')},
+  'go:sum10:t10':function(){return f(or('a13','a22'),'2수01-04')},'go:sum10:t9':function(){return f(U.a13,'2수01-04')},'go:sum10:tri':function(){return f(U.a22,'2수01-08')},
+  'go:parity':function(){return f(U.a21+'(짝수·홀수)','2수01-01')},'go:clock':function(){return f(U.a23,'2수03-07')},
+  'calc:main:add9':function(){return f(U.a13,'2수01-05·06')},'calc:main:sub9':function(){return f(U.a13,'2수01-05·06')},'calc:main:add2':function(){return f(U.a26,'2수01-06')},'calc:main:sub2':function(){return f(U.a26,'2수01-06')},
+  'calc:main:three':function(){return f(U.a22,'2수01-08','□ 식은 2학년 맛보기 [2수01-09]')},'calc:main:carry':function(){return f(U.a24,'2수01-06')},'calc:main:borrow':function(){return f(U.a24,'2수01-06')},
+  'solid':function(){return f(U.a12,'2수03-01')},'cmp':function(){return f(U.a14,'2수03-06')},'pat':function(){return f(U.a25,'2수02-01')},
+  'odd:basic':null,'go:basic':null,'fun':null};
+ function get(key,l){var k=key;while(k){if(k in T){var fn=T[k];return fn?fn(l||0):{u:'집중력 훈련',c:'',x:'교과 단원과 직접 잇지 않아요'}}var i=k.lastIndexOf(':');if(i<0)break;k=k.slice(0,i)}return null}
+ return {get:get,T:T};
+})();</script>
+<script>/* 당근: 문제를 맞혀서만 얻는다(돈으로 사는 것 없음). 그림은 직접 그린 SVG */
+window.carrotSvg=function(w,ang){return '<svg viewBox="0 0 40 40" width="'+(w||20)+'" height="'+(w||20)+'" aria-hidden="true" style="vertical-align:middle'+(ang?';transform:rotate('+ang+'deg)':'')+'"><path d="M17 12 q-6 -9 -2 -11 q3 4 4 9 q1 -6 5 -8 q2 3 -3 10 q6 -3 9 0 q-4 4 -10 2z" fill="#3f9b3a"/><path d="M14 13 q9 -4 13 3 q-5 14 -14 23 q-2 1 -2 -1 q1 -14 3 -25z" fill="#ff7a1f"/><path d="M16 18 l4 1 M15 24 l3 1 M14 30 l3 0.5" stroke="#d9560c" stroke-width="1.6" stroke-linecap="round"/></svg>'};
+window.sproutSvg=function(w){return '<svg viewBox="0 0 40 40" width="'+(w||20)+'" height="'+(w||20)+'" aria-hidden="true"><path d="M20 30 v-8" stroke="#3f9b3a" stroke-width="2.4" stroke-linecap="round"/><path d="M20 23 q-7 -1 -8 -7 q6 0 8 7 q1 -7 8 -8 q0 6 -8 8z" fill="#7ccf5a"/></svg>'};
+window.buddySvg=function(){return '<svg viewBox="0 0 60 80" aria-hidden="true"><path d="M26 16 q-8 -12 -2 -15 q4 6 5 12 q2 -9 8 -11 q3 5 -4 14 q9 -4 13 1 q-6 5 -14 2z" fill="#3f9b3a"/><path d="M14 20 q16 -8 32 0 q2 30 -16 56 q-18 -26 -16 -56z" fill="#ff7a1f"/><circle cx="24" cy="34" r="3.4" fill="#3a2416"/><circle cx="36" cy="34" r="3.4" fill="#3a2416"/><circle cx="25" cy="33" r="1.1" fill="#fff"/><circle cx="37" cy="33" r="1.1" fill="#fff"/><path d="M25 42 q5 5 10 0" stroke="#3a2416" stroke-width="2.4" fill="none" stroke-linecap="round"/><ellipse cx="19" cy="40" rx="3.5" ry="2" fill="#ff4f4f" opacity=".4"/><ellipse cx="41" cy="40" rx="3.5" ry="2" fill="#ff4f4f" opacity=".4"/></svg>'};
 </script>
 </head>
 <body>
@@ -138,6 +197,35 @@ window.hongSvg=function(id,mood,legs){var h=hongOf(id),m=mood||'idle',e='',mo=''
 .tierb{border-left:10px solid var(--sc)}
 @media(max-width:360px){.tierb{font-size:17px;padding:8px 10px}.tierb small{font-size:12px;white-space:nowrap}}
 .tierb[aria-pressed="true"]{border-color:var(--sc);background:#f4f8ff;box-shadow:0 0 0 2px var(--sc) inset}
+.glist{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.gbt{background:#fff;border:3px solid var(--line);border-radius:14px;padding:8px 4px;font-family:var(--disp);font-size:18px;line-height:1.2}
+.gbt small{display:block;font-family:var(--body);font-size:11px;color:#4d6680}
+.gbt[aria-pressed="true"]{border-color:var(--blue);background:#eef6ff;box-shadow:0 0 0 2px var(--blue) inset}
+.gbt:disabled{opacity:.55}
+.fr{display:inline-flex;flex-direction:column;align-items:center;line-height:1.05;vertical-align:middle;font-family:var(--disp)}.fr i{font-style:normal}.fr i:first-child{border-bottom:3px solid currentColor;padding:0 4px}
+.pzsh{width:64px;height:64px}.popt .pzsh{width:48px;height:48px}.pzdots{width:150px;max-height:96px}.pzline{width:120px;height:60px}.pzbar{width:150px;height:60px}
+.fxno{font-size:12px;color:#4d6680;align-self:center}
+.curtag{display:block;width:100%;background:none;border:0;padding:0 2px;margin:-2px 0 0;font:12px/1.35 var(--body);color:#4d6680;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.curtag b{font-weight:700;color:var(--ink)}.curtag.fold{opacity:.7}
+.cbar{display:flex;align-items:center;gap:6px;justify-content:center;flex-wrap:nowrap}
+.cbar .cn{display:inline-flex;align-items:center;gap:2px;background:#fff4e6;border:2px solid #ffc38f;border-radius:999px;padding:1px 10px 1px 6px;font-family:var(--disp);font-size:17px;color:#a24a08}
+.cbar .cn.bump{animation:cbump .5s}
+@keyframes cbump{30%{transform:scale(1.25)}}
+.citem{display:inline-flex;align-items:center;gap:3px;background:#fff;border:2px solid var(--line);border-radius:12px;padding:2px 8px;font:13px/1.2 var(--body);color:var(--ink)}
+.citem b{font-family:var(--disp);font-weight:400;font-size:14px;color:#a24a08}
+.citem:disabled{opacity:.4}
+.cfly{position:fixed;z-index:60;pointer-events:none;animation:cfly .9s ease-out forwards}
+@keyframes cfly{0%{transform:translateY(0) scale(.6);opacity:0}25%{transform:translateY(-14px) scale(1.25);opacity:1}100%{transform:translateY(-60px) scale(.9);opacity:0}}
+.popt.nope,.gate.nope{opacity:.18;pointer-events:none}
+.mbud{position:absolute;left:62px;bottom:2px;width:34px;height:46px;z-index:2}
+.mbud.hop{animation:hhop .5s}
+.farm{background:#fff;border:3px solid #e9c9a0;border-radius:22px;padding:12px 14px}
+.farm .fh{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.farm .fh b{font-family:var(--disp);font-weight:400;font-size:22px}
+.farm .soil{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;background:#a8743f;border-radius:14px;padding:6px;margin:8px 0 6px}
+.farm .soil span{display:flex;align-items:center;justify-content:center;aspect-ratio:1;background:#8a5a2c;border-radius:8px}
+.farm .soil span.on{background:#93602f}
+.farm p{margin:0;font-size:14px;color:#5b4a3a;line-height:1.45}
 .hpick{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .hbt{background:#fff;border:3px solid var(--line);border-radius:16px;padding:6px 4px 8px;display:flex;flex-direction:column;align-items:center;gap:0}
 .hbt svg{width:64px;height:64px}
@@ -158,6 +246,7 @@ window.hongSvg=function(id,mood,legs){var h=hongOf(id),m=mood||'idle',e='',mo=''
 <div class="panel" id="pPick"><h2>누가 탐험할까요?</h2><div class="plist" id="plist"></div><button class="big alt" id="pNew">+ 새 탐험가</button></div>
 <div class="panel" id="pForm" hidden><h2 id="pfTitle">새 탐험가</h2>
 <p class="lab">이름</p><input class="pin" id="pName" maxlength="8" autocomplete="off" placeholder="이름을 써요">
+<p class="lab">학년</p><div class="glist" id="pGrade"></div>
 <p class="lab">내 홍시 친구 고르기</p><div class="hpick" id="hPick"></div>
 <p class="lab">다닐 초등학교 <small style="font-family:var(--body);font-size:13px;color:#4d6680">이 기기에만 저장돼요 · 비워 두면 '우리 학교'</small></p><input class="pin" id="pSchool" maxlength="12" autocomplete="off" placeholder="예: 한빛초등학교">
 <p class="lab">단계 (처음 한 번만 골라요)</p><div class="tlist" id="pTier"></div>
@@ -234,6 +323,7 @@ window.hongSvg=function(id,mood,legs){var h=hongOf(id),m=mood||'idle',e='',mo=''
 <div class="pchip" id="pchip" hidden></div>
 <div class="tbanner" id="tbanner" hidden></div>
 <div class="mission" id="mission"></div>
+<div class="farm" id="farm"></div>
 <p class="lead">여러 가지 게임으로 눈과 마음을 모으고, 수 감각도 함께 길러요. 한 판은 1분 안쪽이에요.</p>
 <div class="cards">
 <button class="gcard" data-game="num">
@@ -251,7 +341,7 @@ window.hongSvg=function(id,mood,legs){var h=hongOf(id),m=mood||'idle',e='',mo=''
 </div>
 <details class="cdet"><summary>교과 연결표 보기</summary><div class="ctab" id="ctab"></div>
 <p class="note">기준: 2022 개정 교육과정(교육부 고시 제2022-33호) 초등 수학 1~2학년군 성취기준. 오각형·육각형은 3~4학년군([4수03-11])이라 넣지 않았어요.</p></details>
-<p class="note">별과 기록은 이 기기의 브라우저에만 저장돼요. (판 v11)</p>
+<p class="note">별과 기록은 이 기기의 브라우저에만 저장돼요. (판 v15)</p>
 </section>
 
 <section id="intro" class="screen">
@@ -424,6 +514,8 @@ window.hongSvg=function(id,mood,legs){var h=hongOf(id),m=mood||'idle',e='',mo=''
 <div class="hud"><button class="quit" id="quitBtn">그만</button><span class="hero hmini" id="heroHud"></span><div class="hearts" id="hearts" aria-label="목숨"></div><span class="pill score" id="hudS">0점</span></div>
 <div class="bar" id="barWrap" aria-label="남은 시간"><i id="barI"></i></div>
 <div class="hud2"><span class="pill" id="hudA"></span><span class="tiertag" id="tierTag"></span><span class="pill" id="hudB"></span></div>
+<button class="curtag" id="curTag" type="button" aria-label="교과 연결 보기"></button>
+<div class="cbar" id="cbar" hidden></div>
 </div>
 <div class="mstrip" id="mstrip" hidden></div>
 <div class="pop" id="pop" aria-hidden="true"></div>
@@ -725,7 +817,7 @@ try{var ps0=JSON.parse(localStorage.getItem(PKEY)||'null');if(ps0&&ps0.list)PS=p
 PS.list.forEach(function(p){if(!p.tv){p.tier0=[0,2,3][p.tier0]||0;p.tv=5}}); // 예전 3단계(새싹·나무·숲) → 5단계
 function persist(){try{localStorage.setItem(PKEY,JSON.stringify(PS))}catch(e){}}
 function mpersist(){persist()}
-function useProfile(id){var f=null;PS.list.forEach(function(p){if(p.id===id)f=p});if(!f)return false;P=f;PS.cur=id;save=P.save;M=P.M;if(!(M.week>=1&&M.week<=26))M.week=1;if(P.tier==null)P.tier=tierAt(P.tier0,P.xp);if(!P.hist)P.hist=[];setTC();var pc=document.getElementById('pchip');if(pc)pc.hidden=true;persist();return true}
+function useProfile(id){var f=null;PS.list.forEach(function(p){if(p.id===id)f=p});if(!f)return false;P=f;PS.cur=id;save=P.save;M=P.M;if(!P.grade)P.grade=1;if(!(M.week>=1&&M.week<=GD('weeks').length-1))M.week=1;if(P.tier==null)P.tier=tierAt(P.tier0,P.xp);if(!P.hist)P.hist=[];setTC();var pc=document.getElementById('pchip');if(pc)pc.hidden=true;persist();return true}
 function setTC(){var t=P?P.tier:0;document.documentElement.style.setProperty('--tc',TCOL[t]);setBG(t)}
 function newProfile(name,tier){
  var p={id:'p'+Date.now(),name:name,tier0:tier,tier:Math.min(tier,1),pendingTest:tier>=2?tier:null,hist:[],tv:5,xp:0,save:{},M:{week:1,done:{}}};
@@ -742,13 +834,20 @@ function tn(t,p){return t===2?schoolOf(p||P):TIERS[t].n}
 /* 단계별 설정: 문제 단계(gen), 시간 배율(spd), 문제 수 배율(rx), 대장 몬스터 체력(boss), 어려운 문제 섞는 비율(mix). 대치동 학원부터 선택지 6개·힘센 몬스터 */
 var TCOL=['#1f9d55','#2b7de9','#e8750c','#d93a4a','#7b3fc4'];
 var TBG=['#e8f8ee','#e6f2ff','#fff1e2','#ffeaec','#f1eaff']; // 단계별 바탕색(연하게, 글씨 대비 유지)
-function setBG(t){document.documentElement.style.setProperty('--bg',TBG[t]);var m=document.querySelector('meta[name=theme-color]');if(m)m.setAttribute('content',TCOL[t])} // 1~5단계 색: 초록·파랑·주황·빨강·보라
+function setBG(t){document.documentElement.style.setProperty('--bg',TBG[t]);var m=document.querySelector('meta[name=theme-color]');if(m)m.setAttribute('content',TBG[t])} // 1~5단계 색: 초록·파랑·주황·빨강·보라
 var TCFG=[{gen:1,spd:.95,rx:1,boss:3,mix:0},{gen:1,spd:.8,rx:1.1,boss:3,mix:0},{gen:2,spd:.8,rx:1.2,boss:4,mix:0},{gen:2,spd:.65,rx:1.35,boss:5,mix:.25},{gen:2,spd:.5,rx:1.5,boss:6,mix:.5}];
 function lvInfo(xp){var n=1;while(xp>=30*n){xp-=30*n;n++}return {lv:n,cur:xp,need:30*n}}
 function tierAt(t0,xp){var l=lvInfo(xp).lv;return Math.min(4,t0+Math.floor(l/5))}
 function tierNow(){return P?P.tier:0}
 function tierName(t,p){return (t+1)+'단계 '+tn(t,p)}
 function toNext(p){if(p.tier>=4)return 0;var l=lvInfo(p.xp).lv;return (Math.floor(l/5)+1)*5-l}
+/* ---- 학년 틀: 학년마다 '시험 문제 목록·더 어려운 문제 표·주차 미션표'를 따로 둔다.
+   퍼즐은 PUZ.add({...,g:학년}) 로 학년을 붙인다(없으면 1학년). 2·3학년 문제는 교과 조사 결과가 오면 채운다. */
+var GRADES=[{g:1,n:'1학년',d:'초등 1학년'},{g:2,n:'2학년',d:'초등 2학년'},{g:3,n:'3학년',d:'초등 3학년'}];
+var GDATA={1:{}};
+function gradeOf(){return (P&&P.grade)||1}
+function gradeReady(g){var d=GDATA[g];return !!(d&&d.testset&&d.weeks&&PUZ.list.some(function(x){return (x.g||1)===g}))}
+function GD(k){var d=GDATA[gradeOf()];return (d&&d[k])||GDATA[1][k]}
 var TESTSET=[null,null,['add9','sub9','mk10','next','big','add2','sub2','clock','patn','even'],['add2','sub2','three','carry','borrow','mk10','big','clock','patn','even'],['carry','borrow','three','add2','sub2','big','clock','patn','even','mk10']];
 function key(g,t,l){return g+':'+t+':'+l}
 function getStars(g,t,l){return save[key(g,t,l)]||0}
@@ -765,7 +864,7 @@ function starRow(n,size){var h='';for(var i=1;i<=3;i++)h+=starSvg(i<=n,size);ret
    answer  : 정답 값 (options 가운데 하나)
    check   : 정답을 다른 방법으로 다시 확인한 결과 (true 여야 씀)
  std: 화면 '교과 연결'에 보일 한 줄 */
-var PUZ={list:[],add:function(p){this.list.push(p)},get:function(id){for(var i=0;i<this.list.length;i++)if(this.list[i].id===id)return this.list[i];return this.list[0]},
+var PUZ={list:[],add:function(p){this.list.push(p)},forG:function(){var g=gradeOf(),a=this.list.filter(function(x){return (x.g||1)===g});return a.length?a:this.list.filter(function(x){return (x.g||1)===1})},get:function(id){for(var i=0;i<this.list.length;i++)if(this.list[i].id===id)return this.list[i];return this.list[0]},
  make:function(src,lvl){for(var t=0;t<30;t++){var q=src.make(lvl);if(q&&q.check&&q.options.some(function(o){return o.v===q.answer}))return q}return q}};
 function numOpts(ans,arr){return arr.map(function(v){return {v:v,html:String(v)}})}
 function nearOpts(ans,lo,hi,n){var c=[ans],d=[1,-1,2,-2,3,-3,4,-4,5,-5],i;d=Core.shuffle(d.slice(0,6)).concat(d.slice(6));for(i=0;i<d.length&&c.length<n;i++){var v=ans+d[i];if(v>=lo&&v<=hi&&c.indexOf(v)<0)c.push(v)}return Core.shuffle(c)}
@@ -799,11 +898,158 @@ PUZ.add({id:'clock',name:'시계 보기',std:'도형과 측정 [2수03-07] 몇 �
  return {ask:'시계가 가리키는 시각은?',show:'<span class="pzclk">'+clockSvg(t.h,t.m)+'</span>',options:opts.map(function(x){return {v:k(x),html:'<span class="pzt">'+timeText(x)+'</span>'}}),answer:k(t),check:Core.clockOK(t)&&c.length===4}}});
 PUZ.add({id:'solid',name:'입체 모양 특징',std:'도형과 측정 [2수03-01] 상자, 둥근 기둥, 공 모양',make:function(l){
  var q=Core.solidClue(l);return {ask:'어떤 모양일까요?',show:'<span class="pzclue">'+q.clue+'</span>',options:q.options.map(function(t){return {v:t,html:solidSvg(t,SFIX[t],0)}}),answer:q.answer,check:q.check}}});
+/* ===== 2·3학년 퍼즐 (교과 조사 문서 '각개격팡 초2·초3 교육과정 대조와 문제 종류' 기준) =====
+ g:학년, t:처음 나오는 단계(0~4). make(l) 의 l 은 문제 단계 0~2. */
+function R(a,b){return Core.rnd(a,b)}
+function pk(a){return a[Math.floor(Math.random()*a.length)]}
+function candOpts(ans,cands,n){var c=[ans];Core.shuffle(cands).forEach(function(v){if(c.length<n&&v!==ans&&c.indexOf(v)<0&&(typeof v!=='number'||v>=0))c.push(v)});
+ var d=1;while(c.length<n&&typeof ans==='number'){if(c.indexOf(ans+d)<0)c.push(ans+d);else if(ans-d>=0&&c.indexOf(ans-d)<0)c.push(ans-d);d++}return Core.shuffle(c)}
+function txtOpts(arr){return arr.map(function(v){return {v:v,html:'<span class="pzt">'+v+'</span>'}})}
+function frH(a,b){return '<span class="fr"><i>'+a+'</i><i>'+b+'</i></span>'}
+function shapeSvg(k){var p={3:'50,8 92,86 8,86',4:'14,14 86,14 86,86 14,86',5:'50,6 94,38 77,90 23,90 6,38',6:'27,8 73,8 96,50 73,92 27,92 4,50'}[k];
+ return '<svg viewBox="0 0 100 100" class="pzsh">'+(k===0?'<circle cx="50" cy="50" r="42" fill="#ffd36b" stroke="#17324d" stroke-width="4"/>':'<polygon points="'+p+'" fill="#ffd36b" stroke="#17324d" stroke-width="4" stroke-linejoin="round"/>')+'</svg>'}
+function dotsSvg(g,n){var w=Math.min(5,g),rows=Math.ceil(g/w),h='',gw=46,gh=40;for(var i=0;i<g;i++){var x=(i%w)*gw+4,y=Math.floor(i/w)*gh+4;h+='<rect x="'+x+'" y="'+y+'" width="'+(gw-6)+'" height="'+(gh-6)+'" rx="10" fill="#fff4d6" stroke="#e8a400" stroke-width="2"/>';
+ for(var j=0;j<n;j++){var cx=x+8+(j%3)*12,cy=y+8+Math.floor(j/3)*10;h+='<circle cx="'+cx+'" cy="'+cy+'" r="4.5" fill="#e5484d"/>'}}
+ return '<svg viewBox="0 0 '+(w*gw+4)+' '+(rows*gh+4)+'" class="pzdots">'+h+'</svg>'}
+function lineSvg(kind){var a='<circle cx="22" cy="30" r="5" fill="#17324d"/>',b='<circle cx="98" cy="30" r="5" fill="#17324d"/>',ar=function(x,d){return '<path d="M'+x+' 30 l'+(-10*d)+' -8 M'+x+' 30 l'+(-10*d)+' 8" stroke="#17324d" stroke-width="4" stroke-linecap="round"/>'};
+ var s=kind==='선분'?'<path d="M22 30 H98" stroke="#17324d" stroke-width="4"/>'+a+b:kind==='반직선'?'<path d="M22 30 H114" stroke="#17324d" stroke-width="4"/>'+a+ar(114,1):'<path d="M6 30 H114" stroke="#17324d" stroke-width="4"/>'+ar(6,-1)+ar(114,1)+a+b;
+ return '<svg viewBox="0 0 120 60" class="pzline">'+s+'</svg>'}
+var RSH={rt:'10,90 10,20 80,90',sq:'15,25 85,25 85,85 15,85',ob:'5,85 30,20 95,85',ac:'50,12 90,88 10,88',pa:'30,25 95,25 70,85 5,85',rh:'50,8 90,50 50,92 10,50'};
+function rshSvg(k){return '<svg viewBox="0 0 100 100" class="pzsh"><polygon points="'+RSH[k]+'" fill="#cfe8ff" stroke="#17324d" stroke-width="4" stroke-linejoin="round"/></svg>'}
+function barSvg(n,k){var w=100/n,h='';for(var i=0;i<n;i++)h+='<rect x="'+(i*w+1)+'" y="4" width="'+(w-2)+'" height="40" fill="'+(i<k?'#ff8a2a':'#fff')+'" stroke="#17324d" stroke-width="2"/>';return '<svg viewBox="0 0 102 48" class="pzbar">'+h+'</svg>'}
+function cmpOpts(ans,opts){return opts.map(function(v){return {v:v,html:'<span class="pzt">'+v+'</span>'}})}
+
+/* ---------- 2학년 ---------- */
+PUZ.add({g:2,t:0,id:'g2pv',name:'세 자리 수 자릿값',std:'수와 연산 [2수01-02] 자릿값',make:function(l){
+ var dg=l===2?4:3,n,s,pos,d;do{n=R(Math.pow(10,dg-1),Math.pow(10,dg)-1);s=String(n);pos=R(0,dg-1);d=+s[pos]}while(d===0||s.split('').filter(function(c){return +c===d}).length>1);
+ var place=Math.pow(10,dg-1-pos),ans=d*place,c=[d,d*10,d*100,d*1000].filter(function(v){return v!==ans});
+ return {ask:n+'에서 '+d+('1367890'.indexOf(String(d))>=0?'이':'가')+' 나타내는 수는?',show:'<span class="pzt">'+n+'</span>',options:numOpts(ans,candOpts(ans,c,4)),answer:ans,check:Math.floor(n/place)%10===d}}});
+PUZ.add({g:2,t:0,id:'g2big',name:'큰 수·작은 수 고르기',std:'수와 연산 [2수01-03] 수의 크기 비교',make:function(l){
+ var dg=l===2?4:3,base=R(Math.pow(10,dg-1),Math.pow(10,dg)-1),v=[base],small=Math.random()<.4,g=0;
+ while(v.length<4&&g++<200){var s=String(base).split(''),i=R(1,dg-1),j=R(1,dg-1);var t=s[i];s[i]=s[j];s[j]=t;if(Math.random()<.5)s[R(1,dg-1)]=String(R(0,9));var x=+s.join('');if(x>=Math.pow(10,dg-1)&&v.indexOf(x)<0)v.push(x)}
+ while(v.length<4){var y=base+R(1,99);if(v.indexOf(y)<0)v.push(y)}
+ var ans=small?Math.min.apply(null,v):Math.max.apply(null,v),m=v.slice().sort(function(a,b){return a-b});
+ return {ask:small?'가장 작은 수는?':'가장 큰 수는?',show:small?'작은 수?':'큰 수?',options:numOpts(ans,Core.shuffle(v)),answer:ans,check:ans===(small?m[0]:m[3])}}});
+PUZ.add({g:2,t:2,id:'g2skip',name:'뛰어 세기',std:'수와 연산 [2수01-03] 뛰어 세기',make:function(l){
+ var st=pk(l===2?[10,100,1000]:[1,10,100]),a=R(l===2?1000:100,l===2?8000:600),ans=a+3*st,alt=[1,10,100,1000].filter(function(x){return x!==st});
+ return {ask:'□에 들어갈 수는?',show:'<span class="pzt">'+a+', '+(a+st)+', '+(a+2*st)+', □</span>',options:numOpts(ans,candOpts(ans,[a+2*st+alt[0],a+2*st+alt[1],ans+st,a+2*st],4)),answer:ans,check:(ans-(a+2*st))===st}}});
+PUZ.add({g:2,t:1,id:'g2add',name:'두 자리 덧셈 (받아올림)',std:'수와 연산 [2수01-06] 두 자리 수 덧셈',make:function(l){
+ var a,b;do{a=R(l===0?10:15,89);b=R(l===0?2:11,l===0?9:89)}while((a%10)+(b%10)<10||(l<2&&a+b>100));var ans=a+b;
+ return {ask:'답은?',show:a+' + '+b,options:numOpts(ans,candOpts(ans,[ans-10,ans+10,ans+1,ans-1],4)),answer:ans,check:ans-b===a}}});
+PUZ.add({g:2,t:1,id:'g2sub',name:'두 자리 뺄셈 (받아내림)',std:'수와 연산 [2수01-06] 두 자리 수 뺄셈',make:function(l){
+ var a,b;do{a=R(20,99);b=R(l===0?2:11,l===0?9:a-1)}while((a%10)>=(b%10)||a-b<1);var ans=a-b,wrong=(Math.floor(a/10)-Math.floor(b/10))*10+Math.abs(a%10-b%10);
+ return {ask:'답은?',show:a+' − '+b,options:numOpts(ans,candOpts(ans,[wrong,ans+10,ans-10,ans+1],4)),answer:ans,check:ans+b===a}}});
+PUZ.add({g:2,t:2,id:'g2three',name:'세 수 계산',std:'수와 연산 [2수01-08] 세 수의 계산',make:function(l){
+ var a,b,c,op1,op2,v1,ans;do{a=R(10,60);b=R(5,l===2?40:20);c=R(3,l===2?40:20);op1=pk(['+','−']);op2=pk(['+','−']);v1=op1==='+'?a+b:a-b;ans=op2==='+'?v1+c:v1-c}while(v1<0||ans<0||ans>100);
+ var chk=eval(String(a)+(op1==='+'?'+':'-')+b+(op2==='+'?'+':'-')+c);
+ return {ask:'답은?',show:a+' '+op1+' '+b+' '+op2+' '+c,options:numOpts(ans,candOpts(ans,[ans+10,ans-10,ans+2,ans-2],4)),answer:ans,check:chk===ans}}});
+PUZ.add({g:2,t:2,id:'g2box',name:'□가 있는 식',std:'수와 연산 [2수01-07·09] 덧셈과 뺄셈의 관계, □ 구하기',make:function(l){
+ var m=R(0,l===2?2:1),x=R(l===0?2:11,l===0?9:60),b=R(l===0?2:11,l===0?9:39),txt,f;
+ if(m===0){txt='□ + '+b+' = '+(x+b);f=function(y){return y+b===x+b}}else if(m===1){txt=(x+b)+' − □ = '+b;f=function(y){return (x+b)-y===b}}else{txt='□ − '+b+' = '+x;var X=x+b;f=function(y){return y-b===x};x=X}
+ var hits=[];for(var y=0;y<=200;y++)if(f(y))hits.push(y);
+ return {ask:'□에 들어갈 수는?',show:txt,options:numOpts(x,candOpts(x,[x+10,x-10,x+1,x-1],4)),answer:x,check:hits.length===1&&hits[0]===x}}});
+PUZ.add({g:2,t:0,id:'g2gugu',name:'곱셈구구',std:'수와 연산 [2수01-11] 곱셈구구',make:function(l){
+ var d=pk(l===0?[2,5]:l===1?[2,3,4,5]:[2,3,4,5,6,7,8,9]),k=l===2?R(0,9):R(1,9),ans=d*k,s=0;for(var i=0;i<k;i++)s+=d;
+ return {ask:'답은?',show:d+' × '+k,options:numOpts(ans,candOpts(ans,[ans+d,ans-d,d*(k+1)+1,ans+1].filter(function(v){return v>=0}),4)),answer:ans,check:s===ans}}});
+PUZ.add({g:2,t:1,id:'g2grp',name:'묶어 세기 (몇 배)',std:'수와 연산 [2수01-10] 곱셈의 의미',make:function(l){
+ var g=R(2,l===0?4:5),n=R(2,l===0?4:6),ans=g*n;
+ return {ask:n+'개씩 '+g+'묶음, 모두 몇 개?',show:dotsSvg(g,n),options:numOpts(ans,candOpts(ans,[g+n,ans+n,ans-n,ans+g],4)),answer:ans,check:ans/g===n}}});
+PUZ.add({g:2,t:0,id:'g2shape',name:'도형의 꼭짓점·변',std:'도형과 측정 [2수03-03·04·05] 삼각형·사각형·원',make:function(l){
+ var k=pk(l===0?[3,4,0]:[3,4,5,6,0]),what=pk(['꼭짓점','변']),nm={0:'원',3:'삼각형',4:'사각형',5:'오각형',6:'육각형'}[k];
+ return {ask:nm+'의 '+what+'은 몇 개?',show:shapeSvg(k),options:numOpts(k,candOpts(k,[0,3,4,5,6],4)),answer:k,check:(k===0?0:(shapeSvg(k).match(/points="([^"]+)"/)[1].split(' ').length))===k}}});
+PUZ.add({g:2,t:2,id:'g2clock',name:'시계 보기 (몇 시 몇 분)',std:'도형과 측정 [2수03-07] 몇 시 몇 분',make:function(l){
+ var t={h:R(1,12),m:pk(l===2?[5,10,15,20,25,35,40,45,50,55,17,23,38,52]:[5,10,15,20,25,35,40,45,50,55])},c=[t],g=0;
+ while(c.length<4&&g++<200){var n=Math.random()<.5?{h:t.h,m:pk([0,5,10,15,20,25,30,35,40,45,50,55])}:{h:(t.h%12)+1,m:t.m};if(!c.some(function(x){return Core.sameT(x,n)}))c.push(n)}
+ var k=function(x){return x.h*100+x.m};
+ return {ask:'시계가 가리키는 시각은?',show:'<span class="pzclk">'+clockSvg(t.h,t.m)+'</span>',options:Core.shuffle(c).map(function(x){return {v:k(x),html:'<span class="pzt">'+timeText(x)+'</span>'}}),answer:k(t),check:c.length===4}}});
+PUZ.add({g:2,t:3,id:'g2time',name:'시간 바꾸기',std:'도형과 측정 [2수03-08·09] 1시간=60분, 날·주·년',make:function(l){
+ var m=R(0,l===2?3:1),txt,ans;
+ if(m===0){var h=R(1,3),mm=R(1,5)*10;txt=h+'시간 '+mm+'분 = □분';ans=h*60+mm}
+ else if(m===1){var tot=R(7,17)*10;txt=tot+'분 = '+Math.floor(tot/60)+'시간 □분';ans=tot%60}
+ else if(m===2){var d=R(1,3);txt=d+'일 = □시간';ans=d*24}
+ else{var w=R(1,4);txt=w+'주일 = □일';ans=w*7}
+ return {ask:'□에 들어갈 수는?',show:'<span class="pzt">'+txt+'</span>',options:numOpts(ans,candOpts(ans,[ans+10,ans-10,ans+40,ans+1],4)),answer:ans,check:ans>=0}}});
+PUZ.add({g:2,t:3,id:'g2len',name:'길이 (m와 cm)',std:'도형과 측정 [2수03-11·13] m와 cm, 길이의 합과 차',make:function(l){
+ var m=l===2?R(0,2):R(0,1),txt,ans;
+ if(m===0){var a=R(1,4),c=R(1,9)*10+(l===2?R(0,9):0);txt=a+'m '+c+'cm = □cm';ans=a*100+c}
+ else if(m===1){var t=R(11,49)*10;txt=t+'cm = '+Math.floor(t/100)+'m □cm';ans=t%100}
+ else{var a2=R(1,3),c2=R(1,5)*10,d=R(1,4)*10;txt=a2+'m '+c2+'cm + '+d+'cm = □cm';ans=a2*100+c2+d}
+ return {ask:'□에 들어갈 수는?',show:'<span class="pzt">'+txt+'</span>',options:numOpts(ans,candOpts(ans,[ans+10,ans-10,ans+100,ans-100],4)),answer:ans,check:ans>=0}}});
+PUZ.add({g:2,t:1,id:'g2pat',name:'규칙 찾기 (곱셈표·수)',std:'변화와 관계 [2수02-01] 수 배열·곱셈표 규칙',make:function(l){
+ var d=R(2,l===0?5:9),s=l===2?R(1,4):1,arr=[0,1,2].map(function(i){return d*(s+i)}),ans=d*(s+3);
+ return {ask:'□에 들어갈 수는?',show:'<span class="pzt">'+arr.join(', ')+', □</span>',options:numOpts(ans,candOpts(ans,[ans+1,ans-1,ans+d,arr[2]+1],4)),answer:ans,check:ans-arr[2]===d}}});
+
+/* ---------- 3학년 ---------- */
+PUZ.add({g:3,t:1,id:'g3add',name:'세 자리 덧셈',std:'수와 연산 [4수01-03] 세 자리 수 덧셈',make:function(l){
+ var a,b,c;do{a=R(100,899);b=R(100,899);c=((a%10)+(b%10)>=10?1:0)+((Math.floor(a/10)%10)+(Math.floor(b/10)%10)>=10?1:0)}while(c<1||(l<2&&a+b>999)||(l===0&&c>1));var ans=a+b;
+ return {ask:'답은?',show:a+' + '+b,options:numOpts(ans,candOpts(ans,[ans-10,ans+10,ans-100,ans+100],4)),answer:ans,check:ans-a===b}}});
+PUZ.add({g:3,t:1,id:'g3sub',name:'세 자리 뺄셈',std:'수와 연산 [4수01-03] 세 자리 수 뺄셈',make:function(l){
+ var a,b;do{a=R(300,999);b=R(100,a-50)}while((a%10)>=(b%10)&&l>0);var ans=a-b;
+ return {ask:'답은?',show:a+' − '+b,options:numOpts(ans,candOpts(ans,[ans-10,ans+10,ans-100,ans+100],4)),answer:ans,check:ans+b===a}}});
+PUZ.add({g:3,t:2,id:'g3est',name:'어림셈',std:'수와 연산 [4수01-08] 어림하기',make:function(l){
+ var a=R(2,6)*100+R(-9,9),b=R(1,3)*100+R(-9,9),ans=Math.round((a+b)/100)*100;
+ return {ask:'가장 가까운 수는?',show:a+' + '+b,options:numOpts(ans,candOpts(ans,[ans-100,ans+100,ans+200,ans-200],l===2?4:3)),answer:ans,check:Math.abs(a+b-ans)<50}}});
+PUZ.add({g:3,t:2,id:'g3mul1',name:'곱셈 (두 자리×한 자리)',std:'수와 연산 [4수01-04] 곱셈',make:function(l){
+ var a=R(l===0?11:12,l===0?40:99),b=R(2,9),ans=a*b;
+ return {ask:'답은?',show:a+' × '+b,options:numOpts(ans,candOpts(ans,[ans+b,ans-b,ans+10,ans-10],4)),answer:ans,check:ans/b===a}}});
+PUZ.add({g:3,t:3,id:'g3mul2',name:'곱셈 (세 자리×한 자리, 두 자리×두 자리)',std:'수와 연산 [4수01-04] 곱셈',make:function(l){
+ var two=Math.random()<.5,a=two?R(11,l===2?49:29):R(101,l===2?499:250),b=two?R(11,l===2?39:19):R(2,9),ans=a*b;
+ return {ask:'답은?',show:a+' × '+b,options:numOpts(ans,candOpts(ans,[ans+10,ans-10,ans+a,ans-a],4)),answer:ans,check:ans/b===a}}});
+PUZ.add({g:3,t:0,id:'g3div',name:'나눗셈 몫',std:'수와 연산 [4수01-05·06] 나눗셈',make:function(l){
+ var d=R(2,l===0?5:9),q=R(2,9),n=d*q;
+ return {ask:'몫은?',show:n+' ÷ '+d,options:numOpts(q,candOpts(q,[q+1,q-1,q+2,d],4)),answer:q,check:q*d===n}}});
+PUZ.add({g:3,t:3,id:'g3divr',name:'몫과 나머지',std:'수와 연산 [4수01-06] 몫과 나머지',make:function(l){
+ var d=R(3,9),q=R(2,l===2?19:9),r=R(1,d-1),n=d*q+r,f=function(a,b){return a+' … '+b},ans=f(q,r),c=[f(q,r+1<d?r+1:r-1),f(q+1,r),f(q-1,r+d<=d*2?r:r)].filter(function(x){return x!==ans});
+ c.push(f(q,0));return {ask:'몫과 나머지는?',show:n+' ÷ '+d,options:txtOpts(candOpts(ans,c,4)),answer:ans,check:Math.floor(n/d)===q&&n%d===r}}});
+PUZ.add({g:3,t:0,id:'g3md',name:'곱셈과 나눗셈의 관계',std:'수와 연산 [4수01-05] 곱셈과 나눗셈의 관계',make:function(l){
+ var a=R(2,9),b=R(2,9),p=a*b;
+ return {ask:'□에 들어갈 수는?',show:'<span class="pzt">'+a+' × '+b+' = '+p+'<br>'+p+' ÷ '+a+' = □</span>',options:numOpts(b,candOpts(b,[a,b+1,b-1,p-a],4)),answer:b,check:p/a===b}}});
+PUZ.add({g:3,t:0,id:'g3line',name:'선분·반직선·직선',std:'도형과 측정 [4수03-01] 선분, 반직선, 직선',make:function(l){
+ var ans=pk(['선분','반직선','직선']);return {ask:'이 선의 이름은?',show:lineSvg(ans),options:txtOpts(Core.shuffle(['선분','반직선','직선','곡선'])),answer:ans,check:true}}});
+PUZ.add({g:3,t:1,id:'g3right',name:'직각 있는 도형 찾기',std:'도형과 측정 [4수03-02·09·10] 직각, 직각삼각형, 직사각형',make:function(l){
+ var ans=pk(['rt','sq']),others=Core.shuffle(['ob','ac','pa','rh']).slice(0,3);
+ return {ask:'직각이 있는 도형은?',show:'직각 찾기',options:Core.shuffle([ans].concat(others)).map(function(k){return {v:k,html:rshSvg(k)}}),answer:ans,check:others.indexOf('rt')<0&&others.indexOf('sq')<0}}});
+PUZ.add({g:3,t:3,id:'g3circ',name:'원의 반지름·지름',std:'도형과 측정 [4수03-06] 원의 중심, 반지름, 지름',make:function(l){
+ var r=R(2,l===2?25:12),toD=Math.random()<.5,ans=toD?r*2:r;
+ return {ask:toD?'반지름이 '+r+'cm인 원의 지름은 몇 cm?':'지름이 '+(r*2)+'cm인 원의 반지름은 몇 cm?',show:'<svg viewBox="0 0 100 100" class="pzsh"><circle cx="50" cy="50" r="42" fill="#e8f4ff" stroke="#17324d" stroke-width="4"/><circle cx="50" cy="50" r="4" fill="#17324d"/><path d="M50 50 H92" stroke="#e5484d" stroke-width="4"/></svg>',options:numOpts(ans,candOpts(ans,[r*2===ans?r:r*2,ans+1,ans+2,ans-1],4)),answer:ans,check:toD?ans/2===r:ans*2===r*2}}});
+PUZ.add({g:3,t:2,id:'g3sec',name:'초 단위 시간',std:'도형과 측정 [4수03-13·14] 1분=60초, 시간 계산',make:function(l){
+ var m=R(0,1),txt,ans;if(m===0){var a=R(1,4),s=R(1,11)*5;txt=a+'분 '+s+'초 = □초';ans=a*60+s}else{var t=R(13,47)*5;txt=t+'초 = '+Math.floor(t/60)+'분 □초';ans=t%60}
+ return {ask:'□에 들어갈 수는?',show:'<span class="pzt">'+txt+'</span>',options:numOpts(ans,candOpts(ans,[ans+10,ans-10,ans+40,ans+60],4)),answer:ans,check:ans>=0}}});
+PUZ.add({g:3,t:2,id:'g3mmkm',name:'길이 단위 (mm·km)',std:'도형과 측정 [4수03-15·16] mm, km',make:function(l){
+ var km=Math.random()<.5,txt,ans;if(km){var a=R(1,9),b=R(1,9)*100+(l===2?R(1,9)*10:0);txt=a+'km '+b+'m = □m';ans=a*1000+b}else{var c=R(1,20),d=R(1,9);txt=c+'cm '+d+'mm = □mm';ans=c*10+d}
+ return {ask:'□에 들어갈 수는?',show:'<span class="pzt">'+txt+'</span>',options:numOpts(ans,candOpts(ans,km?[ans+100,ans-100,ans+900,ans-90]:[ans+1,ans-1,ans+10,ans+90],4)),answer:ans,check:ans>0}}});
+PUZ.add({g:3,t:3,id:'g3vw',name:'들이와 무게',std:'도형과 측정 [4수03-17~23] L와 mL, kg과 g',make:function(l){
+ var m=R(0,l===2?3:1),txt,ans;
+ if(m===0){var a=R(1,5),b=R(1,9)*100+R(0,9)*10;txt=a+'L '+b+'mL = □mL';ans=a*1000+b}
+ else if(m===1){var c=R(1,5),d=R(1,9)*100+R(0,9);txt=c+'kg '+d+'g = □g';ans=c*1000+d}
+ else if(m===2){var e=R(1,3),f=R(1,8)*100,g=R(2,9)*100;txt=e+'L '+f+'mL + '+g+'mL = □mL';ans=e*1000+f+g}
+ else{var h=R(2,5),i=R(1,8)*100,j=R(2,9)*100;txt=h+'kg '+i+'g − '+j+'g = □g';ans=h*1000+i-j}
+ return {ask:'□에 들어갈 수는?',show:'<span class="pzt">'+txt+'</span>',options:numOpts(ans,candOpts(ans,[ans+100,ans-100,ans+1000,ans-1000].filter(function(v){return v>0}),4)),answer:ans,check:ans>0}}});
+PUZ.add({g:3,t:1,id:'g3frac',name:'분수 읽기·크기 비교',std:'수와 연산 [4수01-09·10·11] 분수',make:function(l){
+ if(Math.random()<.5||l===0){var n=R(2,l===0?6:8),k=R(1,n-1),ans=k+'/'+n,c=[(n-k)+'/'+n,k+'/'+(n+1),n+'/'+k,(k===1?2:k-1)+'/'+n];
+  return {ask:'색칠한 부분은 전체의 얼마?',show:barSvg(n,k),options:candOpts(ans,c,4).map(function(v){var p=v.split('/');return {v:v,html:frH(p[0],p[1])}}),answer:ans,check:k/n<1}}
+ var ds=Core.shuffle([2,3,4,5,6,7,8,9]).slice(0,4),small=Math.random()<.5,best=small?Math.max.apply(null,ds):Math.min.apply(null,ds),ans2='1/'+best;
+ return {ask:small?'가장 작은 분수는?':'가장 큰 분수는?',show:small?'작은 분수?':'큰 분수?',options:ds.map(function(d){return {v:'1/'+d,html:frH(1,d)}}),answer:ans2,check:ds.every(function(d){return small?1/d>=1/best:1/d<=1/best})}}});
+PUZ.add({g:3,t:2,id:'g3dec',name:'소수 한 자리·크기 비교',std:'수와 연산 [4수01-12·14] 소수',make:function(l){
+ if(Math.random()<.5){var k=R(1,9),w=l===2?R(0,3):0,ans=(w+k/10).toFixed(1);var c=[(w+(k===9?8:k+1)/10).toFixed(1),(w+1+k/10).toFixed(1),String(k),(k/100).toFixed(2)];
+  return {ask:w?w+'과 0.1이 '+k+'개인 수는?':'0.1이 '+k+'개인 수는?',show:'<span class="pzt">0.1 × '+k+(w?' + '+w:'')+'</span>',options:txtOpts(candOpts(ans,c,4)),answer:ans,check:Math.round(+ans*10)===w*10+k}}
+ var v=[];while(v.length<4){var x=(R(1,l===2?39:9)/10).toFixed(1);if(v.indexOf(x)<0)v.push(x)}var big=v.reduce(function(a,b){return +b>+a?b:a});
+ return {ask:'가장 큰 수는?',show:'큰 수?',options:txtOpts(v),answer:big,check:v.every(function(x){return +x<=+big})}}});
+
+/* 학년별 시험 목록(단계 3·4·5)·어려운 문제 표·주차표 (조사 문서의 단계 배분 제안을 따름, 알파테스트로 조정) */
+GDATA[2]={testset:[null,null,['g2add','g2sub','g2gugu','g2gugu','g2box','g2three','g2pv','g2big','g2clock','g2grp'],['g2gugu','g2gugu','g2box','g2three','g2time','g2len','g2skip','g2clock','g2add','g2sub'],['g2gugu','g2box','g2three','g2time','g2len','g2skip','g2pat','g3add','g3div','g2clock']],
+ hard:{g2add:'g3add',g2sub:'g3sub',g2gugu:'g3div',g2grp:'g2gugu',g2box:'g2three',g2three:'g2box',g2big:'g2skip',g2pv:'g2skip',g2pat:'g2gugu',g2clock:'g2time'},map:{},
+ weeks:[null,['세 자리 수: 자릿값',[['puz','g2pv'],['puz','g2big']]],['세 자리 수: 크기 비교',[['puz','g2big'],['puz','g2pv']]],['여러 가지 도형',[['puz','g2shape']]],['덧셈 (받아올림)',[['puz','g2add']]],['뺄셈 (받아내림)',[['puz','g2sub']]],['덧셈과 뺄셈의 관계, □ 구하기',[['puz','g2box'],['puz','g2add']]],['세 수의 계산',[['puz','g2three'],['puz','g2sub']]],['길이 재기',[['puz','g2len']]],['곱셈: 묶어 세기',[['puz','g2grp']]],['곱셈: 몇 배',[['puz','g2grp'],['puz','g2gugu']]],['네 자리 수',[['puz','g2pv'],['puz','g2skip']]],['네 자리 수: 뛰어 세기',[['puz','g2skip'],['puz','g2big']]],['곱셈구구: 2·5단',[['puz','g2gugu']]],['곱셈구구: 3·4·6단',[['puz','g2gugu']]],['곱셈구구: 7·8·9단',[['puz','g2gugu'],['puz','g2pat']]],['곱셈구구: 섞어서',[['puz','g2gugu']]],['길이: m와 cm',[['puz','g2len']]],['길이의 합과 차',[['puz','g2len'],['puz','g2add']]],['시각: 몇 시 몇 분',[['puz','g2clock']]],['시간: 1시간=60분',[['puz','g2time'],['puz','g2clock']]],['하루·일주일·1년',[['puz','g2time']]],['규칙 찾기',[['puz','g2pat']]],['곱셈표 규칙',[['puz','g2pat'],['puz','g2gugu']]],['2학년 복습',[['puz','g2box'],['puz','g2three'],['puz','g2gugu']]]]};
+GDATA[3]={testset:[null,null,['g3add','g3sub','g3md','g3div','g3line','g3right','g3mul1','g3frac','g3sec','g3mmkm'],['g3mul1','g3mul2','g3divr','g3circ','g3vw','g3frac','g3dec','g3sec','g3add','g3sub'],['g3mul2','g3mul2','g3divr','g3divr','g3vw','g3est','g3circ','g3frac','g3dec','g3mmkm']],
+ hard:{g3add:'g3est',g3sub:'g3est',g3mul1:'g3mul2',g3div:'g3divr',g3md:'g3divr',g3frac:'g3dec',g3sec:'g3vw',g3mmkm:'g3vw',g3line:'g3right',g3right:'g3line',g3est:'g3mul2'},map:{},
+ weeks:[null,['덧셈 (세 자리)',[['puz','g3add']]],['뺄셈 (세 자리)',[['puz','g3sub']]],['어림셈',[['puz','g3est'],['puz','g3add']]],['선분·반직선·직선',[['puz','g3line']]],['직각과 직각삼각형, 직사각형',[['puz','g3right']]],['나눗셈: 똑같이 나누기',[['puz','g3div']]],['곱셈과 나눗셈의 관계',[['puz','g3md'],['puz','g3div']]],['곱셈 (두 자리×한 자리)',[['puz','g3mul1']]],['시간: 초',[['puz','g3sec']]],['길이: mm·km',[['puz','g3mmkm']]],['분수',[['puz','g3frac']]],['소수',[['puz','g3dec'],['puz','g3frac']]],['곱셈 (세 자리×한 자리)',[['puz','g3mul2']]],['곱셈 (두 자리×두 자리)',[['puz','g3mul2'],['puz','g3mul1']]],['나눗셈: 몫과 나머지',[['puz','g3divr']]],['나눗셈 복습',[['puz','g3divr'],['puz','g3div']]],['원: 반지름과 지름',[['puz','g3circ']]],['분수: 크기 비교',[['puz','g3frac']]],['들이',[['puz','g3vw']]],['무게',[['puz','g3vw']]],['들이·무게 계산',[['puz','g3vw'],['puz','g3add']]],['어림셈 복습',[['puz','g3est'],['puz','g3mul1']]],['3학년 복습',[['puz','g3mul2'],['puz','g3divr'],['puz','g3frac']]],['3학년 총정리',[['puz','g3add'],['puz','g3dec'],['puz','g3circ']]]]};
+
 window.FocusPUZ=PUZ; // 밖에서 퍼즐을 확인·추가할 때 쓰는 이름
 /* 대치동 학원 25%, 수학 박사 50%: 몬스터·달리기 문제 일부를 같은 1학년 범위의 한 단계 어려운 문제로 섞는다 */
 var PUZHARD={add9:'carry',sub9:'borrow',add2:'carry',sub2:'borrow',three:'borrow',carry:'three',borrow:'three',mk10:'three',next:'big',big:'next',even:'big',patn:'next',pats:'patn',clock:'clock',solid:'solid'};
-function puzPick(src){var h=PUZHARD[src.id];return (h&&h!==src.id&&Math.random()<(cur.cfg?cur.cfg.mix:0))?PUZ.get(h):src}
-function puzOpts(){return PUZ.list.map(function(p){return {id:p.id,name:p.name}})}
+GDATA[1].testset=TESTSET;GDATA[1].hard=PUZHARD;
+function puzPick(src){var h=GD('hard')[src.id];return (h&&h!==src.id&&Math.random()<(cur.cfg?cur.cfg.mix:0))?PUZ.get(h):src}
+function puzOpts(){return PUZ.forG().map(function(p){return {id:p.id,name:p.name}})}
 
 var LEVELS=['쉬움','보통','어려움'];
 var GAMES={
@@ -858,9 +1104,9 @@ var GAMES={
    std:{area:'변화와 관계',codes:'2수02-01',what:'물체, 무늬, 수의 배열에서 반복되거나 늘어나는 규칙 찾기.'}}]}
 };
 GAMES.mon={name:'숫자 몬스터 막기',puz:true,topics:[{id:'main',name:'몬스터 막기',text:'몬스터가 성으로 걸어와요. 몬스터 몸에 있는 문제를 풀고 정답을 누르면 몬스터가 펑! 사라져요. 성에 닿거나 틀리면 하트가 줄어요. 마지막에는 대장 몬스터가 나와요.',sub:['천천히 걸어와요','조금 빨라요','빨리 달려와요'],
- opts:{label:'문제',list:puzOpts()},std:{area:'고른 문제에 따라 달라요',codes:'',what:''}}]};
+ opts:{label:'문제',get list(){return puzOpts()}},std:{area:'고른 문제에 따라 달라요',codes:'',what:''}}]};
 GAMES.run={name:'세 갈래 달리기',puz:true,topics:[{id:'main',name:'달리기',text:'탐험가가 세 갈래 길을 달려요. 위의 문제를 보고, 정답이 적힌 문이 있는 길을 눌러 옮겨 가요. 문을 통과하면 동전을 얻어요.',sub:['천천히 달려요','조금 빨라요','아주 빨라요'],
- opts:{label:'문제',list:puzOpts()},std:{area:'고른 문제에 따라 달라요',codes:'',what:''}}]};
+ opts:{label:'문제',get list(){return puzOpts()}},std:{area:'고른 문제에 따라 달라요',codes:'',what:''}}]};
 function variants(t){return t.opts?t.opts.list.map(function(o){return t.id+':'+o.id}):[t.id]}
 function vkey(g,t,o,l){return g+':'+(t.opts?t.id+':'+t.opts.list[o].id:t.id)+':'+l}
 var cur={cfg:null,tier:0,spd:1,rx:1,game:null,topic:0,opt:0,level:0,timers:[],raf:0,mission:null,lives:3,maxLives:3,score:0,combo:0,over:false,xp0:0};
@@ -882,20 +1128,20 @@ function curTopic(){return GAMES[cur.game].topics[cur.topic]}
 function renderTable(){
  var h='<table><thead><tr><th>게임 · 주제</th><th>영역</th><th>성취기준</th></tr></thead><tbody>';
  Object.keys(GAMES).forEach(function(g){if(GAMES[g].puz)return;GAMES[g].topics.forEach(function(t){h+='<tr><td>'+GAMES[g].name+' · '+t.name+(t.opts?' ('+t.opts.list.map(function(o){return o.name}).join(' / ')+')':'')+'</td><td>'+t.std.area+'</td><td>'+(t.std.codes?'['+t.std.codes+'] ':'')+t.std.what+'</td></tr>'})});
- PUZ.list.forEach(function(pz){h+='<tr><td>몬스터 막기·달리기 · '+pz.name+'</td><td colspan="2">'+pz.std+'</td></tr>'});
+ PUZ.forG().forEach(function(pz){h+='<tr><td>몬스터 막기·달리기 · '+pz.name+'</td><td colspan="2">'+pz.std+'</td></tr>'});
  $('#ctab').innerHTML=h+'</tbody></table>';
 }
 function ladder(t,p){var h='<span class="lad">';for(var i=0;i<5;i++)h+='<span style="--sc:'+TCOL[i]+'" class="st'+(i<t?' done':i===t?' now':'')+'"><em>'+(i<t?'✓':i+1)+'</em>'+esc(tn(i,p))+'</span>';return h+'</span>'}
 /* 단계 카드: 평소에는 위쪽 작은 배지만 보이고, 누르면 펼쳐진다 */
 function cardHTML(){
  var L=lvInfo(P.xp),t=tierNow(),nx=toNext(P);
- return '<span class="cn"><span class="hero hmini" style="vertical-align:middle;width:44px;height:44px">'+hongSvg(P.chr||'mal','happy')+'</span> '+esc(P.name)+' · '+hongOf(P.chr).name+'</span><span class="cl">'+esc(tierName(t))+'</span><span class="lv2">레벨 '+L.lv+'</span><span class="cs">'+(t>=4?'가장 높은 단계예요!':nx+'레벨 더 오르면 다음 단계'+(t+1>=2?' 시험':'')+'에 도전해요')+'</span>'+ladder(t,P)+'<span class="xp"><i style="width:'+Math.round(L.cur/L.need*100)+'%"></i></span><small>다음 레벨까지 '+(L.need-L.cur)+'점</small>';
+ return '<span class="cn"><span class="hero hmini" style="vertical-align:middle;width:44px;height:44px">'+hongSvg(P.chr||'mal','happy')+'</span> '+esc(P.name)+' · '+hongOf(P.chr).name+' · '+gradeOf()+'학년</span><span class="cl">'+esc(tierName(t))+'</span><span class="lv2">레벨 '+L.lv+'</span><span class="cs">'+(t>=4?'가장 높은 단계예요!':nx+'레벨 더 오르면 다음 단계'+(t+1>=2?' 시험':'')+'에 도전해요')+'</span>'+ladder(t,P)+'<span class="xp"><i style="width:'+Math.round(L.cur/L.need*100)+'%"></i></span><small>다음 레벨까지 '+(L.need-L.cur)+'점</small>';
 }
 function renderChip(){
  var L=lvInfo(P.xp),t=tierNow();setTC();
  $('#pbar').innerHTML='<span class="hero hmini">'+hongSvg(P.chr||'mal','idle')+'</span><span class="bd">'+esc(tierName(t))+'</span><span class="nm">'+esc(P.name)+' · 레벨 '+L.lv+'</span><span class="ar">'+($('#pchip').hidden?'▼':'▲')+'</span>';
- $('#pchip').innerHTML=cardHTML()+'<div class="fxrow"><button id="fxS" aria-pressed="'+FXcfg.snd+'">소리 '+(FXcfg.snd?'켜짐':'꺼짐')+'</button><button id="fxV" aria-pressed="'+FXcfg.vib+'">진동 '+(FXcfg.vib?'켜짐':'꺼짐')+'</button></div><button class="pch" id="pchSwitch">탐험가 바꾸기</button>';
- $('#fxS').onclick=function(){FXcfg.snd=!FXcfg.snd;FX.save();if(!FXcfg.snd)FX.bgmStop();else if(window.sfx&&sfx.play)sfx.play('tap');renderChip()};$('#fxV').onclick=function(){FXcfg.vib=!FXcfg.vib;FX.save();renderChip()};
+ $('#pchip').innerHTML=cardHTML()+'<div class="fxrow"><button id="fxS" aria-pressed="'+FXcfg.snd+'">소리 '+(FXcfg.snd?'켜짐':'꺼짐')+'</button>'+(navigator.vibrate?'<button id="fxV" aria-pressed="'+FXcfg.vib+'">진동 '+(FXcfg.vib?'켜짐':'꺼짐')+'</button>':'<span class="fxno">아이폰은 진동을 지원하지 않아요</span>')+'</div><button class="pch" id="pchSwitch">탐험가 바꾸기</button>';
+ $('#fxS').onclick=function(){FXcfg.snd=!FXcfg.snd;FX.save();if(!FXcfg.snd)FX.bgmStop();else if(window.sfx&&sfx.play)sfx.play('tap');renderChip()};if($('#fxV'))$('#fxV').onclick=function(){FXcfg.vib=!FXcfg.vib;FX.save();renderChip()};
  $('#pchSwitch').onclick=function(){renderWho()};
  var tb=$('#tbanner');
  if(P.pendingTest!=null&&P.pendingTest>P.tier){tb.hidden=false;tb.style.setProperty('--tc',TCOL[P.pendingTest]);
@@ -906,17 +1152,19 @@ function renderChip(){
 function esc(x){return String(x).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 function renderHome(){
  if(!P){renderWho();return}
- clearTimers();cur.mission=null;renderTable();renderMission();renderChip();
+ clearTimers();cur.mission=null;renderTable();renderMission();renderFarm();renderChip();
  var tot=0;
  Object.keys(GAMES).forEach(function(g){
   var s=0,max=0;
   GAMES[g].topics.forEach(function(t){variants(t).forEach(function(v){max+=3;for(var l=0;l<3;l++)s+=save[g+':'+v+':'+l]||0})});
-  tot+=s;$('#mini-'+g).innerHTML='<span>'+(GAMES[g].puz?'문제 '+PUZ.list.length+'종':'주제 '+GAMES[g].topics.length+'개')+'</span><span>별 '+s+'</span>'});
+  tot+=s;$('#mini-'+g).innerHTML='<span>'+(GAMES[g].puz?'문제 '+PUZ.forG().length+'종':'주제 '+GAMES[g].topics.length+'개')+'</span><span>별 '+s+'</span>'});
  $('#totalStars').textContent=tot;
  show('home');
 }
 /* 탐험가 고르기 화면 */
-var pfEdit=null,pfTier=0,delArm=false,pfChr='mal';
+var pfEdit=null,pfTier=0,delArm=false,pfChr='mal',pfGrade=1;
+function drawGrades(){var h='';GRADES.forEach(function(g){var ok=gradeReady(g.g);h+='<button class="gbt" data-g="'+g.g+'" aria-pressed="'+(g.g===pfGrade)+'"'+(ok?'':' disabled')+'>'+g.n+'<small>'+(ok?g.d:'곧 나와요')+'</small></button>'});
+ $('#pGrade').innerHTML=h;document.querySelectorAll('.gbt').forEach(function(b){b.onclick=function(){pfGrade=+b.dataset.g;drawGrades()}})}
 function drawHongs(){var h='';HONGS.forEach(function(c){h+='<button class="hbt" data-c="'+c.id+'" aria-pressed="'+(c.id===pfChr)+'">'+hongSvg(c.id,c.id===pfChr?'happy':'idle')+'<b>'+c.name+'</b><small>'+c.d+'</small></button>'});
  $('#hPick').innerHTML=h;document.querySelectorAll('.hbt').forEach(function(b){b.onclick=function(){pfChr=b.dataset.c;drawHongs()}})}
 function renderWho(){
@@ -932,7 +1180,7 @@ function openForm(id){
  pfEdit=null;PS.list.forEach(function(p){if(p.id===id)pfEdit=p});delArm=false;
  $('#pPick').hidden=true;$('#pForm').hidden=false;
  $('#pfTitle').textContent=pfEdit?'탐험가 고치기':'새 탐험가';
- pfChr=pfEdit?(pfEdit.chr||'mal'):'mal';drawHongs();
+ pfChr=pfEdit?(pfEdit.chr||'mal'):'mal';drawHongs();pfGrade=pfEdit?(pfEdit.grade||1):1;drawGrades();
  $('#pName').value=pfEdit?pfEdit.name:'';$('#pSchool').value=pfEdit?(pfEdit.school||''):'';pfTier=pfEdit?pfEdit.tier0:0;
  $('#pSave').textContent=pfEdit?'저장':'탐험 시작!';$('#pDel').hidden=!pfEdit;$('#pDel').textContent='이 탐험가 지우기';
  $('#pCancel').hidden=!PS.list.length;
@@ -947,8 +1195,8 @@ $('#pSchool').oninput=function(){drawTier()};
 $('#pCancel').onclick=function(){renderWho()};
 $('#pSave').onclick=function(){
  var nm=$('#pName').value.trim();if(!nm){$('#pName').focus();$('#pName').placeholder='이름을 먼저 써요';return}
- var sc=$('#pSchool').value.trim();if(pfEdit)pfEdit.chr=pfChr;
- if(pfEdit){pfEdit.name=nm;pfEdit.school=sc;if(pfTier!==pfEdit.tier0){pfEdit.tier0=pfTier;if(pfTier<2||pfTier<=pfEdit.tier){pfEdit.tier=pfTier;pfEdit.pendingTest=null}else pfEdit.pendingTest=pfTier}persist();useProfile(pfEdit.id)}else{newProfile(nm,pfTier);P.school=sc;P.chr=pfChr;persist();if(pfTier>=2){startTest(pfTier,true);return}}
+ var sc=$('#pSchool').value.trim();if(pfEdit){pfEdit.chr=pfChr;if((pfEdit.grade||1)!==pfGrade){pfEdit.grade=pfGrade;pfEdit.tier=Math.min(pfEdit.tier||0,1);pfEdit.pendingTest=pfEdit.tier0>=2?2:null;if(pfEdit.M)pfEdit.M.week=1}}
+ if(pfEdit){pfEdit.name=nm;pfEdit.school=sc;if(pfTier!==pfEdit.tier0){pfEdit.tier0=pfTier;if(pfTier<2||pfTier<=pfEdit.tier){pfEdit.tier=pfTier;pfEdit.pendingTest=null}else pfEdit.pendingTest=pfTier}persist();useProfile(pfEdit.id)}else{newProfile(nm,pfTier);P.school=sc;P.chr=pfChr;P.grade=pfGrade;persist();if(pfTier>=2){startTest(pfTier,true);return}}
  renderHome();
 };
 $('#pDel').onclick=function(){
@@ -973,7 +1221,7 @@ function renderIntro(){
    var k=vkey(cur.game,T,oi,t),best=save['b:'+k]||0;
    h+='<button class="sbtn" data-t="'+ti+'" data-o="'+oi+'"><b>'+T.name+(o?' · '+o.name:'')+'</b><span class="go">▶</span><small><span class="stars" style="display:inline-flex;vertical-align:-3px">'+starRow(save[k]||0,14)+'</span>'+(best?' 최고 '+best+'점':' 아직 기록 없음')+'</small></button>';
   });
-  if(G.puz){PUZ.list.forEach(function(pz){cb+='<span>'+pz.name+': '+pz.std+'</span>'});return}
+  if(G.puz){PUZ.forG().forEach(function(pz){cb+='<span>'+pz.name+': '+pz.std+'</span>'});return}
   cb+='<span>'+T.name+': '+(T.std.codes?T.std.area+' ['+T.std.codes+'] ':T.std.area+'. ')+T.std.what+'</span>';
  });
  $('#stageList').innerHTML=h;$('#curBox').innerHTML=cb;
@@ -988,6 +1236,31 @@ function floatAdd(t){var b=$('#board');if(!b)return;var e=document.createElement
 function popText(t){var p=$('#pop');p.textContent=t;p.classList.remove('on');void p.offsetWidth;p.classList.add('on')}
 /* 맞힘·실수는 모든 게임이 이 두 함수로 알린다 */
 function RR(n){return Math.round(n*(cur.rx||1))}
+var curKey='',curFold=false;try{curFold=localStorage.getItem('focus-curtag')==='fold'}catch(e){}
+function curTag(key,l){var el=document.getElementById('curTag');if(!el)return;var r=window.CURR?CURR.get(key,l):null,k=key+'|'+l;
+ if(!r){el.hidden=true;return}el.hidden=false;if(k===curKey&&el.dataset.f===String(curFold))return;curKey=k;el.dataset.f=String(curFold);el.classList.toggle('fold',curFold);
+ el.innerHTML=curFold?'교과 ▸':'<b>'+r.u+'</b>'+(r.c?' ['+r.c+']':'')+(r.x?' · '+r.x:'')+' ▾';
+ el.title=r.u+(r.c?' ['+r.c+']':'')+(r.x?' · '+r.x:'')}
+document.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('#curTag')){curFold=!curFold;try{localStorage.setItem('focus-curtag',curFold?'fold':'open')}catch(x){}var k=curKey.split('|');curKey='';curTag(k[0],+k[1])}});
+/* ===== 당근 ===== 맞힌 문제 5개마다 1개, 대장 몬스터 1개, 별 3개 판 2개, 오늘 도장 3개.
+ 아이템(한 판에 하나씩 한 번만): 힌트 당근 2개(틀린 답 하나 지우기), 시간 멈춤 당근 3개(5초), 하트 당근 4개(하트 1개) */
+var CITEMS=[{id:'hint',n:'힌트',c:2},{id:'stop',n:'시간 멈춤',c:3},{id:'heart',n:'하트',c:4}];
+function carOf(){if(!P.car)P.car={n:0,all:0};return P.car}
+function earnCarrot(k,why){var c=carOf();c.n+=k;c.all+=k;persist();FX.carrot();
+ var el=document.querySelector('#cbar .cn')||document.getElementById('hudS');if(el){var r=el.getBoundingClientRect(),f=document.createElement('div');f.className='cfly';f.innerHTML=carrotSvg(30)+'<b style="font-family:var(--disp);color:#a24a08">+'+k+'</b>';f.style.left=(r.left+r.width/2-20)+'px';f.style.top=(r.top-6)+'px';document.body.appendChild(f);setTimeout(function(){f.remove()},950)}
+ drawCbar(true);var b=document.querySelector('.mbud');if(b){b.classList.remove('hop');void b.offsetWidth;b.classList.add('hop')}}
+function drawCbar(bump){var el=document.getElementById('cbar');if(!el)return;var on=(cur.game==='mon'||cur.game==='run')&&!cur.test;el.hidden=!on;if(!on)return;var c=carOf();cur.used=cur.used||{};
+ el.innerHTML='<span class="cn'+(bump?' bump':'')+'">'+carrotSvg(20)+c.n+'</span>'+CITEMS.map(function(it){var dis=cur.used[it.id]||c.n<it.c||(it.id==='heart'&&cur.lives>=cur.maxLives)||(it.id==='hint'&&!cur.hintFn);return '<button class="citem" data-it="'+it.id+'"'+(dis?' disabled':'')+'>'+it.n+' <b>'+carrotSvg(13)+it.c+'</b></button>'}).join('');
+ el.querySelectorAll('.citem').forEach(function(b){b.onclick=function(){useItem(b.dataset.it)}})}
+function useItem(id){var it=CITEMS.filter(function(x){return x.id===id})[0],c=carOf();if(!it||cur.over||cur.used[id]||c.n<it.c)return;
+ if(id==='hint'){if(!cur.hintFn||!cur.hintFn())return}
+ else if(id==='stop'){cur.freezeUntil=performance.now()+5000;popText('시간이 5초 멈춰요!')}
+ else if(id==='heart'){if(cur.lives>=cur.maxLives)return;cur.lives++;drawHearts(false);popText('하트 하나 더!')}
+ c.n-=it.c;cur.used[id]=1;persist();FX.item();drawCbar(false)}
+function renderFarm(){var el=document.getElementById('farm');if(!el||!P)return;var st=stampCount(),c=carOf(),size=Math.min(35,7*(1+Math.floor(st/7))),h='';
+ for(var i=0;i<size;i++)h+='<span class="'+(i<st?'on':'')+'">'+(i<st?carrotSvg(26,-8+(i*37)%16):i===st?sproutSvg(22):'')+'</span>';
+ el.innerHTML='<div class="fh"><b>'+carrotSvg(24)+' 내 당근밭</b><span class="cbar" style="display:flex"><span class="cn">'+carrotSvg(18)+c.n+'</span></span></div><div class="soil">'+h+'</div>'+
+  '<p>오늘의 미션 도장을 받으면 당근이 한 뿌리씩 자라요. 7뿌리마다 밭이 넓어져요. 지금 '+st+'뿌리!'+(c.all>=20?' 홍당무 친구가 몬스터 막기를 도와주고 있어요.':' 당근을 모두 20개 모으면 홍당무 친구가 놀러 와요 ('+c.all+'/20).')+'</p>'}
 var heroT=0;
 function heroMood(m,ms){var id=P?P.chr||'mal':'mal';document.querySelectorAll('#play .hero').forEach(function(el){el.innerHTML=hongSvg(id,m,el.classList.contains('legs'))});clearTimeout(heroT);if(ms)heroT=setTimeout(function(){heroMood('idle')},ms)}
 function hit(){
@@ -995,6 +1268,7 @@ function hit(){
  var hs=$('#hudS');hs.textContent=cur.score+'점';hs.classList.remove('bump');void hs.offsetWidth;hs.classList.add('bump');
  FX.ok(cur.combo);floatAdd('+'+add);heroMood(cur.combo>=3?'wow':'happy',700);
  if(cur.combo>=3)popText(cur.combo+'연속! +'+add);
+ if(!cur.test&&cur.game!=='fun'){cur.cProg=(cur.cProg||0)+1;if(cur.cProg>=5){cur.cProg=0;earnCarrot(1)}}
 }
 function miss(){ // 목숨 하나를 잃는다. 다 잃으면 true
  if(cur.over)return true;cur.combo=0;cur.lives--;drawHearts(true);FX.hurt();heroMood('sad',900);var pl=$('#play');pl.classList.remove('hurt');void pl.offsetWidth;pl.classList.add('hurt');
@@ -1024,13 +1298,13 @@ function showSug(stars,dead){
 function startTest(T,entry){
  clearTimers();cur.mission=null;cur.testEnd=null;cur.test={T:T,entry:!!entry};
  var C=TCFG[T];cur.tier=T;cur.cfg=C;cur.level=C.gen;cur.spd=C.spd;cur.rx=1;cur.maxLives=0;cur.lives=0;cur.score=0;cur.combo=0;cur.over=false;cur.xp0=P.xp;cur.keyH=null;
- show('play');FX.bgm('boss');drawHearts(false);$('#hudS').textContent='시험';heroMood('idle');$('#mstrip').hidden=true;
+ show('play');FX.bgm('boss');$('#cbar').hidden=true;drawHearts(false);$('#hudS').textContent='시험';heroMood('idle');$('#mstrip').hidden=true;
  setBG(T);var tt=$('#tierTag');tt.textContent=tierName(T)+(entry?' 입장 시험':' 시험');tt.style.setProperty('--tc',TCOL[T]);
- var ids=Core.shuffle(TESTSET[T]),R=ids.length,round=0,right=0;
+ var ids=Core.shuffle(GD('testset')[T]),R=ids.length,round=0,right=0;
  $('#hudA').textContent='1 / '+R;$('#hudB').textContent='맞힘 0';
  function next(){
   if(round>=R){end();return}
-  var q=PUZ.make(PUZ.get(ids[round]),C.gen);round++;
+  var q=PUZ.make(PUZ.get(ids[round]),C.gen);curTag(ids[round],C.gen);round++;
   $('#hudA').textContent=round+' / '+R;$('#msg').textContent=(entry&&round===1?'입장 시험! 10문제 중 8문제를 맞히면 이 단계로 시작해요. ':'')+q.ask;
   $('#board').innerHTML='<div class="pwrap"><div class="expr" style="font-size:clamp(30px,10vw,52px)">'+q.show+'</div><div class="popts">'+q.options.map(function(o){return '<button class="popt" data-v="'+o.v+'">'+o.html+'</button>'}).join('')+'</div></div>';
   var done=false;cancelAnimationFrame(cur.raf);setBar(1);
@@ -1075,6 +1349,7 @@ function endPlay(title,text,stars,dead){
   if(nt>=2){if(P.pendingTest==null||P.pendingTest<nt)P.pendingTest=nt;rec+='<div class="up">\''+tierName(nt)+'\' 시험에 도전할 수 있어요! 처음 화면에서 시험 보기를 눌러요.</div>'}
   else{P.tier=nt;setTC();rec+='<div class="up">\''+tierName(nt)+'\'에 올라갔어요! 문제가 조금 어려워져요.</div>'}}
  showSug(stars,dead);
+ if(stars===3&&!dead){earnCarrot(2);rec+='<div class="up">별 3개! 당근 2개를 받았어요.</div>'}
  if(rec.indexOf('올라갔어요')>=0)setTimeout(function(){FX.fanfare('tier')},250);else if(rec.indexOf('레벨 '+L1+'에 올랐어요')>=0||rec.indexOf('도전할 수 있어요')>=0)setTimeout(function(){FX.fanfare('level')},250);else if(dead)setTimeout(FX.fail,200);
  $('#resTitle').textContent=title||(stars===3?'대단해요!':stars===2?'잘했어요!':'끝까지 해냈어요!');
  $('#resStars').innerHTML=starRow(stars,52);
@@ -1083,7 +1358,7 @@ function endPlay(title,text,stars,dead){
  if(cur.mission){
   var dk=dkey(new Date());M.done[dk]=Math.min(MTOTAL,(M.done[dk]||0)+1);
   var n=M.done[dk],sun=new Date().getDay()===0;
-  if(n>=MTOTAL||(sun&&n===3)){$('#resTitle').textContent='오늘의 도장을 받았어요!';$('#resText').textContent=text+' 연속 '+streak()+'일째예요.'}
+  if(n>=MTOTAL||(sun&&n===3)){if(!M.car)M.car={};if(!M.car[dk]){M.car[dk]=1;earnCarrot(3);$('#resRec').innerHTML+='<div class="up">당근밭에 당근이 한 뿌리 자랐어요! 당근 3개도 받았어요.</div>'}$('#resTitle').textContent='오늘의 도장을 받았어요!';$('#resText').textContent=text+' 연속 '+streak()+'일째예요.'}
   $('#againBtn').textContent=n>=MTOTAL?'오늘은 끝! 처음으로':'다음 라운드 ('+(n+1)+'/'+MTOTAL+')';$('#homeBtn').textContent='오늘은 여기까지';
  }else{$('#againBtn').textContent=dead?'다시 도전':'한 번 더';$('#homeBtn').textContent='다른 게임 고르기'}
  persist();
@@ -1093,7 +1368,7 @@ function endPlay(title,text,stars,dead){
 function setBar(f){f=Math.max(0,Math.min(1,f));$('#barI').style.transform='scaleX('+f+')';$('#barWrap').classList.toggle('low',f<.25)}
 function runBar(ms,onEnd,onTick){
  ms=Math.round(ms*(cur.spd||1));var t0=performance.now();
- (function tick(now){var f=1-(now-t0)/ms;setBar(f);onTick&&onTick(Math.max(0,Math.min(1,1-f)));if(f<=0){onEnd&&onEnd();return}cur.raf=requestAnimationFrame(tick)})(t0);
+ var last=t0;(function tick(now){if(cur.freezeUntil&&now<cur.freezeUntil)t0+=now-last;last=now;var f=1-(now-t0)/ms;setBar(f);onTick&&onTick(Math.max(0,Math.min(1,1-f)));if(f<=0){onEnd&&onEnd();return}cur.raf=requestAnimationFrame(tick)})(t0);
 }
 function start(){
  clearTimers();cur.keyH=null;cur.test=null;cur.testEnd=null;$('#tierTag').style.removeProperty('--tc');setTC();show('play');$('#msg').textContent='';$('#board').innerHTML='';setBar(1);
@@ -1102,11 +1377,12 @@ function start(){
  cur.level=C.gen;                                              // 문제 만드는 단계(0~2)
  cur.spd=C.spd*Math.max(0.75,1-0.025*(LV-1));                  // 시간제한 배율. 레벨마다 2.5%씩 짧아짐(최대 25%)
  cur.rx=C.rx;                                                  // 한 판의 문제 수 배율
- cur.maxLives=3;cur.lives=3;cur.score=0;cur.combo=0;cur.over=false;cur.xp0=P.xp;
+ cur.maxLives=3;cur.lives=3;cur.score=0;cur.combo=0;cur.over=false;cur.xp0=P.xp;cur.used={};cur.cProg=0;cur.freezeUntil=0;cur.hintFn=null;
  drawHearts(false);$('#hudS').textContent='0점';heroMood('idle');
- var T0=curTopic();$('#tierTag').textContent=(cur.tier+1)+'단계 '+tn(cur.tier)+' · 레벨 '+LV;
+ var T0=curTopic();(function(){var G=GAMES[cur.game],tp=G.topics[cur.topic]||G.topics[0],k=cur.game+':'+tp.id;if(tp.opts&&!G.puz){var o=tp.opts.list[cur.opt];if(o)k+=':'+o.id}if(G.puz){$('#curTag').hidden=true}else curTag(k,cur.level)})();$('#tierTag').textContent=(cur.tier+1)+'단계 '+tn(cur.tier)+' · 레벨 '+LV;
  var g=cur.game;
  var ms=$('#mstrip');if(cur.mission){ms.hidden=false;ms.textContent='오늘의 미션 · '+cur.mission.pan+'판 · 전체 '+(cur.mission.n+1)+'/'+MTOTAL}else ms.hidden=true;
+ drawCbar(false);
  if(g==='mon')startMon();else if(g==='run')startRun();else if(g==='num')startNum();else if(g==='odd')startOdd();else if(g==='go')startGo();else if(g==='calc')startCalc();else if(g==='solid')startSolid();else if(g==='cmp')startCmp();else if(g==='fun')startFun();else startPat();
 }
 
@@ -1129,7 +1405,7 @@ var CASTLE='<svg viewBox="0 0 300 60" preserveAspectRatio="none" aria-hidden="tr
 function startMon(){
  var T=curTopic(),src=PUZ.get(T.opts.list[cur.opt].id),lvl=cur.level,R=RR(10),round=0,right=0,walk0=[11000,9000,7000][lvl],q,hp,boss,walk;
  $('#hudA').textContent='몬스터 1 / '+R;$('#hudB').textContent='물리침 0';
- $('#board').innerHTML='<div class="mfield"><div class="mpath"><div class="monster" id="mon"><div class="mbody" id="mbody"></div><div class="mq" id="mq"></div><div class="mhp" id="mhp"></div></div></div><div class="castle" id="castle" style="position:relative">'+CASTLE+'<span class="hero mhero"></span></div><div class="popts" id="mopts"></div></div>';
+ $('#board').innerHTML='<div class="mfield"><div class="mpath"><div class="monster" id="mon"><div class="mbody" id="mbody"></div><div class="mq" id="mq"></div><div class="mhp" id="mhp"></div></div></div><div class="castle" id="castle" style="position:relative">'+CASTLE+'<span class="hero mhero"></span>'+(carOf().all>=20?'<span class="mbud">'+buddySvg()+'</span>':'')+'</div><div class="popts" id="mopts"></div></div>';
  var mon=$('#mon'),busy=false;
  function place(f){mon.style.top=(f*68).toFixed(2)+'%'}
  function walkOn(){cancelAnimationFrame(cur.raf);runBar(walk,function(){
@@ -1137,16 +1413,17 @@ function startMon(){
    $('#msg').textContent='몬스터가 성에 닿았어요!';if(miss())return;
    if(hp>1||boss){later(function(){busy=false;place(0);newQ();walkOn()},700)}else later(nextMon,800)},place)}
  function newQ(){
-  q=PUZ.make(puzPick(src),lvl);$('#mq').innerHTML=q.show;$('#msg').textContent=q.ask;
+  var ps=puzPick(src);q=PUZ.make(ps,lvl);curTag(ps.id,lvl);$('#mq').innerHTML=q.show;$('#msg').textContent=q.ask;
   $('#mhp').innerHTML=hp>1||boss?Array(hp+1).join('<i></i>'):'';
-  if(cur.tier>=3&&q.options.every(function(o){return typeof o.v==='number'})){var ex=nearOpts(q.answer,0,100,8).filter(function(v){return !q.options.some(function(o){return o.v===v})}).slice(0,6-q.options.length);q.options=Core.shuffle(q.options.concat(ex.map(function(v){return {v:v,html:String(v)}})))}
+  if(cur.tier>=3&&q.options.every(function(o){return typeof o.v==='number'})){var ex=nearOpts(q.answer,0,Math.max(100,q.answer+10),8).filter(function(v){return !q.options.some(function(o){return o.v===v})}).slice(0,6-q.options.length);q.options=Core.shuffle(q.options.concat(ex.map(function(v){return {v:v,html:String(v)}})))}
   $('#mopts').className='popts'+(q.options.length>4?' six':'');
   $('#mopts').innerHTML=q.options.map(function(o){return '<button class="popt" data-v="'+o.v+'">'+o.html+'</button>'}).join('');
+  cur.hintFn=function(){var w=[].filter.call(document.querySelectorAll('#mopts .popt:not(.nope)'),function(b){return b.dataset.v!==String(q.answer)});if(w.length<2)return false;w[Math.floor(Math.random()*w.length)].classList.add('nope');return true};drawCbar(false);
   document.querySelectorAll('#mopts .popt').forEach(function(c){c.onclick=function(){
    if(busy||cur.over)return;
    if(c.dataset.v===String(q.answer)){hit();c.classList.add('good');hp--;
     if(hp>0){busy=true;cancelAnimationFrame(cur.raf);mon.classList.add('ouch');$('#msg').textContent='흔들려요! '+hp+'번 더!';later(function(){mon.classList.remove('ouch');busy=false;place(0);newQ();walkOn()},600)}
-    else{busy=true;cancelAnimationFrame(cur.raf);right++;$('#hudB').textContent='물리침 '+right;mon.classList.add('boom');FX.boom(!!boss);$('#msg').textContent=boss?'대장 몬스터를 물리쳤어요!':'펑!';later(nextMon,boss?1000:650)}}
+    else{busy=true;cancelAnimationFrame(cur.raf);right++;$('#hudB').textContent='물리침 '+right;mon.classList.add('boom');FX.boom(!!boss);if(boss)earnCarrot(1);$('#msg').textContent=boss?'대장 몬스터를 물리쳤어요!':'펑!';later(nextMon,boss?1000:650)}}
    else{c.classList.remove('bad');void c.offsetWidth;c.classList.add('bad');if(miss())return;$('#msg').textContent='다시 풀어 봐요! 몬스터가 오고 있어요'}
   }});
  }
@@ -1176,11 +1453,12 @@ function startRun(){
  function nextGate(){
   if(round>=R){finish(R+'개 문 가운데 '+right+'개를 통과했어요. 동전 '+coins+'개!',right>=R*.9&&cur.lives>=3?3:right>=R*.65?2:1);return}
   round++;$('#hudA').textContent='문 '+round+' / '+R;road.classList.remove('stop');
-  q=PUZ.make(puzPick(src),lvl);
+  var ps=puzPick(src);q=PUZ.make(ps,lvl);curTag(ps.id,lvl);
   var others=q.options.filter(function(o){return o.v!==q.answer});var ansO=q.options.filter(function(o){return o.v===q.answer})[0];
   opts3=Core.shuffle([ansO].concat(Core.shuffle(others).slice(0,2)));ansLane=opts3.indexOf(ansO);
   $('#rq').innerHTML='<span class="rqa">'+q.ask+'</span><span class="rqs">'+q.show+'</span>';$('#msg').textContent='';
   gates.innerHTML=opts3.map(function(o,i){return '<div class="gate g'+i+'">'+o.html+'</div>'}).join('');
+  cur.hintFn=function(){for(var i=0;i<3;i++){var g=gates.children[(i+Math.floor(Math.random()*3))%3];if(g&&!g.classList.contains('nope')&&[].indexOf.call(gates.children,g)!==ansLane){g.classList.add('nope');return true}}return false};drawCbar(false);
   var dur=Math.round(dur0*(1-0.035*(round-1)));
   cancelAnimationFrame(cur.raf);place(0);
   runBar(dur,function(){
@@ -1619,14 +1897,17 @@ var WEEKS=[null,
  ['규칙 찾기: 수 배열',[['pat','main','num']]],
  ['덧셈과 뺄셈(3): 받아올림이 있는 계산',[['calc','main','carry']]],
  ['덧셈과 뺄셈(3): 받아내림, 총정리',[['calc','main','carry'],['calc','main','borrow'],['calc','main','three'],['go','sum10','tri']]]];
+GDATA[1].weeks=WEEKS;
 var PUZMAP={'num:basic:c5':'next','num:basic:c9':'next','num:basic:c50':'next','num:basic:c100':'next','solid:find':'solid','calc:main:add9':'add9','calc:main:sub9':'sub9','calc:main:add2':'add2','calc:main:sub2':'sub2','calc:main:three':'three','calc:main:carry':'carry','calc:main:borrow':'borrow','go:sum10:t10':'mk10','go:sum10:t9':'mk10','num:size:r9':'big','num:size:r50':'big','num:size:r100':'big','go:parity:even':'even','go:parity:odd':'even','pat:main:num':'patn','pat:main:shape':'pats','go:clock':'clock','solid:clue':'solid'};
+GDATA[1].map=PUZMAP;
 function resolve(p){var G=GAMES[p[0]],ti=0,oi=0;G.topics.forEach(function(t,i){if(t.id===p[1])ti=i});var T=G.topics[ti];if(T.opts&&p[2])T.opts.list.forEach(function(o,i){if(o.id===p[2])oi=i});return {game:p[0],topic:ti,opt:oi}}
 function dayIndex(){var d=new Date();return Math.floor(new Date(d.getFullYear(),d.getMonth(),d.getDate(),12).getTime()/86400000)}
 function todayPlan(){
- var di=dayIndex(),w=WEEKS[M.week],a=resolve(w[1][di%w[1].length]),f=resolve([['go','basic'],['fun','pair'],['odd','basic'],['fun','seq'],['fun','hid'],['fun','beat']][di%6]),plays=[],i;
+ var di=dayIndex(),W=GD('weeks'),w=W[M.week]||W[1],it=w[1][di%w[1].length],a=it[0]==='puz'?{game:di%2===0?'mon':'run',topic:0,opt:Math.max(0,PUZ.forG().map(function(x){return x.id}).indexOf(it[1]))}:resolve(it),f=resolve([['go','basic'],['fun','pair'],['odd','basic'],['fun','seq'],['fun','hid'],['fun','beat']][di%6]),plays=[],i;
  for(i=0;i<3;i++)plays.push({game:a.game,topic:a.topic,opt:a.opt,pan:1});
- var wk=w[1][di%w[1].length],pk=PUZMAP[wk.join(':')],b2=a;
- if(pk){var ng=di%2===0?'mon':'run';b2={game:ng,topic:0,opt:PUZ.list.map(function(x){return x.id}).indexOf(pk)}}
+ var wk=it,pk=wk[0]==='puz'?(w[1][(di+1)%w[1].length][1]):GD('map')[wk.join(':')],b2=a;
+ if(wk[0]==='puz'){var ng2=a.game==='mon'?'run':'mon';b2={game:ng2,topic:0,opt:Math.max(0,PUZ.forG().map(function(x){return x.id}).indexOf(pk))};pk=null}
+ if(pk){var ng=di%2===0?'mon':'run';b2={game:ng,topic:0,opt:PUZ.forG().map(function(x){return x.id}).indexOf(pk)}}
  for(i=0;i<3;i++)plays.push({game:b2.game,topic:b2.topic,opt:b2.opt,pan:2});
  for(i=0;i<3;i++)plays.push({game:f.game,topic:f.topic,opt:f.opt,pan:3});
  return plays;
@@ -1637,13 +1918,13 @@ function renderMission(){
  for(i=0;i<MTOTAL;i++)dots+='<span class="'+(i<n?'on':'')+'"></span>';
  var label=n>=MTOTAL?'오늘 미션 완료!':n===0?'오늘의 미션 시작':'이어서 하기 ('+n+'/'+MTOTAL+')';
  $('#mission').innerHTML='<div class="mhead"><b>오늘의 미션</b><span>연속 '+streak()+'일 · 도장 '+stampCount()+'개'+(stamped(d)?' · 오늘 도장 완료':'')+'</span></div>'+
-  '<div class="wk"><button id="wkPrev" aria-label="이전 주">‹</button><div><b>'+M.week+'주차</b><small>'+WEEKS[M.week][0]+'</small></div><button id="wkNext" aria-label="다음 주">›</button></div>'+
+  '<div class="wk"><button id="wkPrev" aria-label="이전 주">‹</button><div><b>'+M.week+'주차</b><small>'+(GD('weeks')[M.week]||GD('weeks')[1])[0]+'</small></div><button id="wkNext" aria-label="다음 주">›</button></div>'+
   '<p class="mtext">1판: '+playName(plan[0])+'<br>2판: '+playName(plan[3])+'<br>3판: '+playName(plan[6])+'</p>'+
   '<div class="dots" aria-label="오늘 라운드 '+n+'/'+MTOTAL+'">'+dots+'</div>'+
   '<p class="note">한 판은 3라운드예요. 하루 3판을 끝내면 도장 하나!'+(sun?' 일요일은 1판만 해도 도장을 줘요.':'')+'</p>'+
   '<button class="big" id="mStart"'+(n>=MTOTAL?' disabled':'')+'>'+label+'</button>';
  $('#wkPrev').onclick=function(){M.week=Math.max(1,M.week-1);mpersist();renderMission()};
- $('#wkNext').onclick=function(){M.week=Math.min(26,M.week+1);mpersist();renderMission()};
+ $('#wkNext').onclick=function(){M.week=Math.min(GD('weeks').length-1,M.week+1);mpersist();renderMission()};
  $('#mStart').onclick=startMission;
 }
 function startMission(){
@@ -1658,7 +1939,7 @@ renderHome();
 })();
 </script>
 <script>/*play-guard*/document.addEventListener('touchmove',function(e){if(!document.body.classList.contains('playing'))return;var a=document.getElementById('app');if(a.scrollHeight<=a.clientHeight+2)e.preventDefault()},{passive:false});</script>
-<script>/*zoom-guard*/['gesturestart','gesturechange','gestureend'].forEach(function(e){document.addEventListener(e,function(x){x.preventDefault()})});var _lt=0,_lx=0,_ly=0;document.addEventListener('touchend',function(x){var n=Date.now(),t=x.changedTouches&&x.changedTouches[0],cx=t?t.clientX:0,cy=t?t.clientY:0;if(n-_lt<300&&Math.abs(cx-_lx)<24&&Math.abs(cy-_ly)<24&&!(x.target.closest&&x.target.closest('#play')))x.preventDefault();_lt=n;_lx=cx;_ly=cy},{passive:false});document.addEventListener('dblclick',function(x){x.preventDefault()});</script><script>/*brand*/(function(){var d=document.createElement('div');d.id='brandTag';d.textContent='수리각 키즈';document.body.appendChild(d)})();</script><style>#ost{position:fixed;inset:0;z-index:90;pointer-events:none;display:none}#ost.on{display:block}#ost .bk{position:absolute;inset:0;background:#000;opacity:0;transition:opacity .15s}#ost.t3 .bk{opacity:.55}#ost.t2 .bk{opacity:.25}#ost svg{position:absolute;transform-origin:50% 100%}#ost.t1 svg{right:-4px;bottom:-4px;width:34vw;max-width:150px;animation:ostpeek 1s ease-out forwards}#ost.t2 svg{left:50%;bottom:0;width:62vw;max-width:290px;margin-left:-31vw;animation:ostrise .9s ease-out forwards}#ost.t3 svg{left:50%;bottom:0;width:96vw;max-width:460px;margin-left:-48vw;animation:ostbig 1.7s ease-out forwards}@keyframes ostpeek{0%{transform:translate(60%,60%) rotate(8deg)}25%,70%{transform:translate(0,0) rotate(-4deg)}100%{transform:translate(60%,60%)}}@keyframes ostrise{0%{transform:translateY(100%)}20%{transform:translateY(0) scale(1.05)}35%,75%{transform:translateY(0) rotate(-3deg)}55%{transform:translateY(0) rotate(3deg)}100%{transform:translateY(105%)}}@keyframes ostbig{0%{transform:translateY(100%) scale(.8)}12%{transform:translateY(0) scale(1.18)}25%{transform:translateY(0) scale(1.05) rotate(-4deg)}40%{transform:translateY(0) scale(1.15) rotate(4deg)}55%{transform:translateY(0) scale(1.05) rotate(-3deg)}75%{transform:translateY(0) scale(1.12)}100%{transform:translateY(105%) scale(1)}}#ost.t3 .bk{animation:ostflash .25s 3}@keyframes ostflash{50%{background:#900}}</style>
+<script>/*zoom-guard*/['gesturestart','gesturechange','gestureend'].forEach(function(e){document.addEventListener(e,function(x){x.preventDefault()})});var _lt=0,_lx=0,_ly=0;document.addEventListener('touchend',function(x){var n=Date.now(),t=x.changedTouches&&x.changedTouches[0],cx=t?t.clientX:0,cy=t?t.clientY:0;if(n-_lt<300&&Math.abs(cx-_lx)<24&&Math.abs(cy-_ly)<24&&!(x.target.closest&&x.target.closest('#play')))x.preventDefault();_lt=n;_lx=cx;_ly=cy},{passive:false});document.addEventListener('dblclick',function(x){x.preventDefault()});</script><script>/*brand*/(function(){var d=document.createElement('div');d.id='brandTag';d.innerHTML='<svg viewBox="0 0 100 100" width="16" height="16" aria-hidden="true" style="vertical-align:-3px;margin-right:4px"><rect width="100" height="100" rx="26" fill="#FF8A3D"/><path d="M43.0 68 A24 24 0 0 0 37.5 52.7" stroke="#FFC23A" stroke-width="6" fill="none"/><path d="M19 68 H84 M19 68 L68.5 27" stroke="#1A2456" stroke-width="11" stroke-linecap="round"/><circle cx="19" cy="68" r="7.5" fill="#1A2456"/><polygon points="77.0,9.0 79.7,15.3 86.5,15.9 81.4,20.4 82.9,27.1 77.0,23.6 71.1,27.1 72.6,20.4 67.5,15.9 74.3,15.3" fill="#FFC23A" stroke="#FFC23A" stroke-width="1.6" stroke-linejoin="round"/></svg><span>수리각 키즈</span>';document.body.appendChild(d)})();</script><style>#ost{position:fixed;inset:0;z-index:90;pointer-events:none;display:none}#ost.on{display:block}#ost .bk{position:absolute;inset:0;background:#000;opacity:0;transition:opacity .15s}#ost.t3 .bk{opacity:.55}#ost.t2 .bk{opacity:.25}#ost svg{position:absolute;transform-origin:50% 100%}#ost.t1 svg{right:-4px;bottom:-4px;width:34vw;max-width:150px;animation:ostpeek 1s ease-out forwards}#ost.t2 svg{left:50%;bottom:0;width:62vw;max-width:290px;margin-left:-31vw;animation:ostrise .9s ease-out forwards}#ost.t3 svg{left:50%;bottom:0;width:96vw;max-width:460px;margin-left:-48vw;animation:ostbig 1.7s ease-out forwards}@keyframes ostpeek{0%{transform:translate(60%,60%) rotate(8deg)}25%,70%{transform:translate(0,0) rotate(-4deg)}100%{transform:translate(60%,60%)}}@keyframes ostrise{0%{transform:translateY(100%)}20%{transform:translateY(0) scale(1.05)}35%,75%{transform:translateY(0) rotate(-3deg)}55%{transform:translateY(0) rotate(3deg)}100%{transform:translateY(105%)}}@keyframes ostbig{0%{transform:translateY(100%) scale(.8)}12%{transform:translateY(0) scale(1.18)}25%{transform:translateY(0) scale(1.05) rotate(-4deg)}40%{transform:translateY(0) scale(1.15) rotate(4deg)}55%{transform:translateY(0) scale(1.05) rotate(-3deg)}75%{transform:translateY(0) scale(1.12)}100%{transform:translateY(105%) scale(1)}}#ost.t3 .bk{animation:ostflash .25s 3}@keyframes ostflash{50%{background:#900}}</style>
 <div id="ost"><div class="bk"></div><svg viewBox="0 0 200 300" xmlns="http://www.w3.org/2000/svg"><path d="M70 300 C60 200 90 150 98 118 L112 118 C116 160 150 210 150 300Z" fill="#3a2d2a"/><ellipse cx="100" cy="285" rx="80" ry="40" fill="#2a201e"/><path d="M82 125 C70 80 78 50 92 38 L112 38 C122 52 124 85 114 125Z" fill="#e7b9a0"/><ellipse cx="104" cy="40" rx="42" ry="34" fill="#e7b9a0"/><path d="M80 14 C84 0 92 6 90 16 M96 10 C100 -4 108 2 104 14 M112 14 C118 2 124 8 120 18" stroke="#3a2d2a" stroke-width="5" fill="none" stroke-linecap="round"/><circle cx="86" cy="36" r="17" fill="#fff"/><circle cx="124" cy="36" r="17" fill="#fff"/><circle cx="88" cy="38" r="8" fill="#c00"/><circle cx="122" cy="38" r="8" fill="#c00"/><circle cx="89" cy="38" r="3.5" fill="#000"/><circle cx="121" cy="38" r="3.5" fill="#000"/><path d="M66 22 L98 32 M144 22 L112 32" stroke="#2a201e" stroke-width="6" stroke-linecap="round"/><path d="M92 56 L150 52 L96 66Z" fill="#f0a020"/><path d="M92 70 L146 78 L94 64Z" fill="#d98510"/><path d="M96 66 L140 66" stroke="#700" stroke-width="3"/></svg></div>
 <script>/*ostrich*/(function(){var AC,hist=[],el=document.getElementById('ost'),hide=0;
 function ctx(){if(window.FXcfg&&!FXcfg.snd)return null;try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume()}catch(e){}return AC}
