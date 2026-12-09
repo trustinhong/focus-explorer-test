@@ -276,7 +276,7 @@ function sqcfg(t,g,pan){return {t:t,g:g,pan:pan,n:SQ.pads[g],cols:SQ.cols[g],len
 function sqgen(c,r){r=r||Math.random;var s=[],i,p;for(i=0;i<c.len;i++){do{p=ri(0,c.n-1,r)}while(i&&p===s[i-1]);s.push(p)}var q={seq:s,ans:c.rev?s.slice().reverse():s.slice()};return sqcheck(q,c)?q:null}
 function sqcheck(q,c){if(!q||q.seq.length!==c.len||q.ans.length!==c.len)return false;for(var i=0;i<c.len;i++){if(q.seq[i]<0||q.seq[i]>=c.n)return false;if(i&&q.seq[i]===q.seq[i-1])return false;if(q.ans[i]!==q.seq[c.rev?c.len-1-i:i])return false}return true}
 TG.add({id:'seq',name:'순서 기억',rule:'빛난 순서대로 눌러요',
- text:'이랑이와 친구들이 차례로 빛나며 소리를 내요. 같은 순서로 눌러요. 4·5단계에는 거꾸로 누르는 판도 있어요.',sub:['3개 순서','5개 순서','7개 순서, 거꾸로 판'],
+ text:'감 친구들이 차례로 빛나며 소리를 내요. 같은 순서로 눌러요. 4·5단계에는 거꾸로 누르는 판도 있어요.',sub:['3개 순서','5개 순서','7개 순서, 거꾸로 판'],
  std:{area:'집중력 훈련',codes:'',what:'수학 성취기준과 직접 이어지는 주제는 아니에요. 순서를 기억했다가 따라 하는 힘을 연습해요.'},
  brain:['작업 기억','빛난 순서를 기억했다가 똑같이 눌러요'],curr:function(){return null},
  T:SQ,cfg:sqcfg,gen:sqgen,check:sqcheck,goal:function(c){return c.goal},time:function(c){return c.goal*(c.len*c.per+2000)},
@@ -423,10 +423,10 @@ function trcheck(q,c){if(!q||q.path.length!==c.hops+1||q.kind.length!==1+c.fake|
   if(s){var B=q.path[s-1];if(!trstep(B,P,q.kind,c))return false;if(c.adj)for(i=0;i<P.length;i++)if(P[i]!==B[i]&&trnb(B[i],c).indexOf(P[i])<0)return false}}
  return q.ans===q.path[c.hops][0]}
 var BUSH='<svg viewBox="0 0 60 60"><path d="M6 53c-5-10 1-19 10-18 0-11 10-17 18-12 7-7 19-2 18 9 8 2 10 14 4 21z" fill="#3cb46e" stroke="#17324d" stroke-width="2.5" stroke-linejoin="round"/><path d="M17 42c3-3 7-3 9 0M33 33c3-3 7-3 9 0M31 47c3-3 7-3 9 0" stroke="#17703f" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg>';
-TG.add({id:'track',name:'따라보기',rule:'진짜 이랑이를 눈으로 쫓아요',
- text:'진짜 이랑이가 칸 사이를 뛰어다녀요. 눈으로 따라가다가 풀숲에 숨으면 멈춘 칸을 눌러요. 가짜 친구도 함께 뛰어요.',sub:['4칸, 4번 뛰기','6칸, 똑같은 가짜 1','9칸, 10번 뛰기, 똑같은 가짜 2'],
+TG.add({id:'track',name:'따라보기',rule:'진짜 친구를 눈으로 쫓아요',
+ text:'진짜 친구가 칸 사이를 뛰어다녀요. 눈으로 따라가다가 풀숲에 숨으면 멈춘 칸을 눌러요. 가짜 친구도 함께 뛰어요.',sub:['4칸, 4번 뛰기','6칸, 똑같은 가짜 1','9칸, 10번 뛰기, 똑같은 가짜 2'],
  std:{area:'집중력 훈련',codes:'',what:'수학 성취기준과 직접 이어지는 주제는 아니에요. 움직이는 것 하나를 끝까지 눈으로 따라가는 힘을 연습해요.'},
- brain:['주의 지속','뛰어다니는 진짜 이랑이를 끝까지 눈으로 따라가요'],curr:function(){return null},
+ brain:['주의 지속','뛰어다니는 진짜 친구를 끝까지 눈으로 따라가요'],curr:function(){return null},
  T:TR,cfg:trcfg,gen:trgen,check:trcheck,goal:function(c){return c.goal},time:function(c){return c.goal*TR.per*1000},
  demo:function(){var h='<svg viewBox="0 0 150 68">',i;for(i=0;i<3;i++)h+='<rect x="'+(4+i*49)+'" y="16" width="44" height="44" rx="9" fill="#fff" stroke="#bcdcf5" stroke-width="2.5"/>';
   return {h:h+'<circle cx="26" cy="40" r="14" fill="#ff8a2a" stroke="#17324d" stroke-width="2"/><path d="M28 22Q76 -6 122 22" fill="none" stroke="#e5484d" stroke-width="2.5" stroke-dasharray="4 3"/><path d="M114 18l8 4-6 6" fill="none" stroke="#e5484d" stroke-width="2.5"/><g transform="translate(103 19) scale(.65)">'+BUSH.replace(/^<svg[^>]*>|<\/svg>$/g,'')+'</g></svg>',x:'78%',y:'40%'}},
@@ -442,13 +442,13 @@ TG.add({id:'track',name:'따라보기',rule:'진짜 이랑이를 눈으로 쫓�
   function item(){q=A.q();var my=++it,o=sh(oth),j=0,T=TR.show+c.hops*c.hop+250;ready=false;
    U.forEach(function(u){u.classList.remove('on')});L.style.visibility='';
    L.innerHTML=q.kind.map(function(k,i){return '<span class="tg-tk'+(k==='real'?' real':'')+'" style="'+sz+'transform:'+at(q.path[0][i])+'"><span class="hero">'+hongSvg(k==='other'?o[j++]:me,'idle')+'</span></span>'}).join('');
-   K=[].slice.call(L.children);A.pause(T+200);A.msg('<b>진짜 이랑이</b>를 눈으로 따라가요!');
+   K=[].slice.call(L.children);A.pause(T+200);A._nm=Math.random()<.25;A.msg(A._nm?'<b>진짜 이랑이</b>를 눈으로 따라가요!':'<b>진짜</b> 친구를 눈으로 따라가요!');
    A.later(function(){if(my===it){K[0].classList.remove('real');A.msg('눈을 떼지 마요!')}},TR.show-150);
    for(var s=1;s<=c.hops;s++)(function(s){A.later(function(){if(my!==it)return;var P=q.path[s],Q=q.path[s-1];
     K.forEach(function(e,i){if(P[i]!==Q[i]){e.style.transform=at(P[i]);flash(e,'hop')}});TG.sfx('tap')},TR.show+(s-1)*c.hop)})(s);
-   A.later(function(){if(my!==it)return;U.forEach(function(u){u.classList.add('on')});L.style.visibility='hidden';ready=true;A.msg('이랑이는 어디 숨었을까?')},T)}
+   A.later(function(){if(my!==it)return;U.forEach(function(u){u.classList.add('on')});L.style.visibility='hidden';ready=true;A.msg(A._nm?'이랑이는 어디 숨었을까?':'진짜는 어디 숨었을까?')},T)}
   C.forEach(function(el,k){A.tap(el,function(){if(!ready)return;ready=false;it++;U.forEach(function(u){u.classList.remove('on')});L.style.visibility='';K[0].classList.add('real');
-   if(k===q.ans){if(!A.good(el))A.later(item,1000)}else{A.bad(el,[C[q.ans]]);A.msg('이랑이는 여기 있었어요');A.later(item,1700)}})});
+   if(k===q.ans){if(!A.good(el))A.later(item,1000)}else{A.bad(el,[C[q.ans]]);A.msg(A._nm?'이랑이는 여기 있었어요':'진짜는 여기 있었어요');A.later(item,1700)}})});
   item()}});
 
 /* =====================================================================
@@ -613,7 +613,7 @@ CSS+='\n'+[
 '.tg-tk,.tg-bu{position:absolute;left:0;top:0;display:flex;align-items:center;justify-content:center;pointer-events:none}',
 '.tg-tk{transition:transform var(--hop) ease-in-out}.tg-tk:first-child{z-index:2}.tg-tk .hero{width:76%;height:76%}.tg-tk.hop .hero{animation:tgHop var(--hop) ease-in-out}@keyframes tgHop{50%{transform:translateY(-28%)}}',
 '.tg-tk.real:before{content:"";position:absolute;left:5%;top:5%;right:5%;bottom:5%;border:4px solid #ffb400;border-radius:50%;box-sizing:border-box}',
-'.tg-tk.real:after{content:"이랑이!";position:absolute;top:-6px;left:50%;transform:translateX(-50%);font-family:var(--disp);font-size:15px;background:#e5484d;color:#fff;border-radius:999px;padding:0 8px;white-space:nowrap}',
+'.tg-tk.real:after{content:"진짜!";position:absolute;top:-6px;left:50%;transform:translateX(-50%);font-family:var(--disp);font-size:15px;background:#e5484d;color:#fff;border-radius:999px;padding:0 8px;white-space:nowrap}',
 '.tg-bu{opacity:1}.tg-bu.on{opacity:1}.tg-bu svg{width:92%;height:92%;transform:scale(.5);transform-origin:50% 96%;transition:transform .3s ease-out}.tg-bu.on svg{transform:none}',
 '.tg-sq{display:flex;align-items:center;justify-content:center;gap:2px;font-family:var(--disp);font-size:28px;color:#17324d}.tg-sq b{font-weight:400;width:20px;text-align:center}',
 '.tg-sf{display:flex;background:#fff;border:2.5px solid #bcdcf5;border-radius:12px;box-sizing:border-box;padding:3px}.tg-sf svg{width:100%;height:100%}',
