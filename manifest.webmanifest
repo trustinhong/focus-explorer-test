@@ -1,2 +1,2 @@
-{"name":"집중 탐험대","short_name":"집중탐험대","description":"초등 1학년 집중력·수 감각 게임","lang":"ko","start_url":"./index.html","scope":"./","display":"standalone","orientation":"portrait","background_color":"#eaf6ff","theme_color":"#2b7de9",
+{"id":"./","name":"홍선생의 각개격팡","short_name":"각개격팡","description":"홍선생의 각개격팡 - 초등 1학년 수학·집중력 게임 (수리각 키즈)","lang":"ko","start_url":"./index.html","scope":"./","display":"standalone","orientation":"portrait","background_color":"#eaf6ff","theme_color":"#2b7de9",
 "icons":[{"src":"icons/icon-192.png","sizes":"192x192","type":"image/png"},{"src":"icons/icon-512.png","sizes":"512x512","type":"image/png"},{"src":"icons/maskable-512.png","sizes":"512x512","type":"image/png","purpose":"maskable"}]}

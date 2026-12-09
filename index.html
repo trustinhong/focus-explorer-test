@@ -3,23 +3,44 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<title>집중 탐험대</title>
+<title>홍선생의 각개격팡</title>
+<meta name="claude:search" content="홍선생의 각개격팡: 초등 1학년용 수학·집중력 게임 모음. 탐험가를 만들고 1~5단계와 레벨을 올리며 숫자 몬스터 막기, 세 갈래 달리기, 계산 반응 같은 짧은 게임을 해요. 단계마다 바뀌는 연한 바탕색, 홍시 캐릭터, 하트, 시간 막대, 점수, 효과음이 있어요.">
 <meta name="theme-color" content="#2b7de9">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="집중탐험대">
+<meta name="apple-mobile-web-app-title" content="각개격팡">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;700&display=swap" rel="stylesheet">
-<style>#brandTag{position:fixed;left:0;right:0;bottom:6px;text-align:center;font-size:11px;color:#6b7c93;opacity:0;transition:opacity .8s;pointer-events:none;z-index:50}#brandTag.on{opacity:.8}html,body{touch-action:manipulation;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;overscroll-behavior:none}button,.card,[onclick]{touch-action:manipulation;user-select:none;-webkit-user-select:none}
+<style>#brandTag{position:fixed;left:0;right:0;bottom:4px;text-align:center;font-size:11px;color:#6b7c93;opacity:.7;pointer-events:none;z-index:50}body.playing #brandTag{opacity:.35}html,body{touch-action:manipulation;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;overscroll-behavior:none}button,.card,[onclick]{touch-action:manipulation;user-select:none;-webkit-user-select:none}
 /* 레이아웃: 한 화면 앱. 위에 제목, 가운데 게임판, 아래 큰 버튼. 밝은 하늘색 바탕에 노랑 포인트 */
 :root{--bg:#eaf6ff;--ink:#17324d;--card:#ffffff;--line:#bcdcf5;--accent:#ffb400;--accent-ink:#4a3200;--blue:#2b7de9;--green:#27ae60;--red:#e5484d;--disp:'Jua','Noto Sans KR',sans-serif;--body:'Noto Sans KR',system-ui,sans-serif;color-scheme:light}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 html,body{height:100%;margin:0}
+body.playing{position:fixed;inset:0;width:100%;overflow:hidden;overscroll-behavior:none;touch-action:manipulation}
+body.playing #app{height:100%;overflow-y:auto;overscroll-behavior:contain;padding-top:8px;padding-bottom:18px;gap:8px}
+body.playing #play{gap:8px;min-height:100%}
+#play{touch-action:manipulation}
+#play .board{position:relative;min-height:0}
+.board>.mfield,.board>.rwrap{align-self:stretch}
+@media(max-height:700px){.mpath{height:min(38vh,300px)}.road{height:min(42vh,340px)}.mfield .popts .popt{height:58px;font-size:26px}.mfield .popts.six .popt{height:50px}.hud .pill,.quit{font-size:15px}.hearts svg{width:24px;height:24px}.rq{min-height:52px}.rqs{font-size:24px}}
+@media(max-height:600px){.mpath{height:30vh}.road{height:36vh}.monster .mbody{width:84px}.msg{font-size:18px;min-height:24px}}
+.hud2{flex-wrap:nowrap}.hud2 .pill{white-space:nowrap;font-size:15px}.tiertag{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.fadd{position:absolute;left:50%;top:40%;transform:translate(-50%,0);font-family:var(--disp);font-size:28px;color:#1f9d55;pointer-events:none;animation:fadd .7s ease-out forwards;z-index:4;text-shadow:0 2px 0 #fff}
+@keyframes fadd{0%{opacity:0;transform:translate(-50%,10px) scale(.7)}20%{opacity:1;transform:translate(-50%,0) scale(1.15)}100%{opacity:0;transform:translate(-50%,-40px)}}
+.score.bump{animation:bump .25s}
+@keyframes bump{50%{transform:scale(1.18)}}
+#play.hurt{animation:hurt .35s}
+@keyframes hurt{20%{transform:translateX(-6px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(3px)}}
+.popt.good,.ocell.good,.ccard.good{animation:goodp .3s}
+@keyframes goodp{50%{transform:scale(1.08);box-shadow:0 0 0 6px rgba(31,157,85,.25)}}
+.fxrow{grid-column:1/3;display:flex;gap:8px;margin-top:4px}
+.fxrow button{flex:1;background:#f6fbff;border:2px solid var(--line);border-radius:12px;padding:6px;font-size:14px;font-weight:700}
+.fxrow button[aria-pressed="false"]{opacity:.55}
 body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:18px;line-height:1.5;-webkit-tap-highlight-color:transparent}
 h1,h2,h3{font-family:var(--disp);font-weight:400;margin:0;text-wrap:balance}
 button{font:inherit;color:inherit;cursor:pointer}
@@ -28,13 +49,82 @@ button{font:inherit;color:inherit;cursor:pointer}
 .screen[hidden],[hidden]{display:none!important}
 .screen{display:flex;flex-direction:column;gap:16px;flex:1}
 </style>
+<script>/*FX: 효과음(WebAudio, 파일 없음)·진동. 첫 터치 뒤에 켜지고, 설정은 이 기기에 저장*/
+window.FXcfg=(function(){try{var c=JSON.parse(localStorage.getItem('focus-fx')||'null');if(c)return c}catch(e){}return {snd:true,vib:true}})();
+window.FX=(function(){var AC=null;
+ function ctx(){if(!FXcfg.snd)return null;try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume()}catch(e){AC=null}return AC}
+ function t(type,f1,f2,dur,vol,delay){var a=ctx();if(!a)return;try{var o=a.createOscillator(),g=a.createGain(),s=a.currentTime+(delay||0);o.type=type;o.frequency.setValueAtTime(f1,s);if(f2!==f1)o.frequency.exponentialRampToValueAtTime(f2,s+dur);g.gain.setValueAtTime(0.0001,s);g.gain.exponentialRampToValueAtTime(vol,s+0.008);g.gain.exponentialRampToValueAtTime(0.0001,s+dur);o.connect(g);g.connect(a.destination);o.start(s);o.stop(s+dur+0.03)}catch(e){}}
+ function noise(dur,vol,delay){var a=ctx();if(!a)return;try{var n=Math.floor(a.sampleRate*dur),b=a.createBuffer(1,n,a.sampleRate),d=b.getChannelData(0);for(var i=0;i<n;i++)d[i]=(Math.random()*2-1)*(1-i/n);var src=a.createBufferSource(),g=a.createGain(),f=a.createBiquadFilter();f.type='lowpass';f.frequency.value=1800;src.buffer=b;g.gain.value=vol;src.connect(f);f.connect(g);g.connect(a.destination);src.start(a.currentTime+(delay||0))}catch(e){}}
+ function v(p){if(!FXcfg.vib)return;try{if(navigator.vibrate)navigator.vibrate(p)}catch(e){}}
+ return {
+  unlock:function(){if(!window.sfx)ctx()},
+  tap:function(){t('square',520,380,.035,.035);v(8)},
+  ok:function(combo){var k=Math.min(combo||1,8),b=660*Math.pow(1.06,k-1);t('triangle',b,b,.09,.12);t('triangle',b*1.5,b*1.5,.12,.11,.07);if(k>=3)t('sine',b*2,b*2,.1,.06,.14);v(15)},
+  hurt:function(){t('sawtooth',220,90,.25,.12);t('square',110,60,.25,.06);v([60,40,60])},
+  boom:function(){noise(.28,.35);t('square',300,60,.25,.1);t('triangle',880,1760,.15,.08,.12);v([20,30,40])},
+  coin:function(){t('square',988,988,.07,.07);t('square',1319,1319,.16,.07,.07);v(12)},
+  fanfare:function(){[523,659,784,1047].forEach(function(f,i){t('triangle',f,f,i===3?.35:.13,.13,i*.12)});v([30,40,30,40,80])},
+  fail:function(){t('triangle',392,330,.18,.1);t('triangle',330,262,.3,.1,.18)},
+  save:function(){try{localStorage.setItem('focus-fx',JSON.stringify(FXcfg))}catch(e){}}
+ }})();
+/* 소리 출입구 하나: 게임은 FX.tap/ok/hurt/boom/coin/fanfare/fail 만 부른다.
+   새 오디오 모듈(window.sfx.play(이름,값) / window.bgm.start(단계)·stop())이 들어오면 자동으로 그쪽 소리를 쓰고,
+   없으면 위의 기본 소리를 낸다. 진동은 그대로 여기서 낸다. */
+(function(){var base={};['tap','ok','hurt','boom','coin','fanfare','fail'].forEach(function(n){base[n]=FX[n];
+ FX[n]=function(x){var m=window.sfx;if(m&&typeof m.play==='function'){if(FXcfg.snd){try{m.play(n,x)}catch(e){}}
+   var vb={tap:8,ok:15,hurt:[60,40,60],boom:[20,30,40],coin:12,fanfare:[30,40,30,40,80]}[n];if(vb&&FXcfg.vib){try{navigator.vibrate&&navigator.vibrate(vb)}catch(e){}}return}
+  return base[n](x)}});
+ FX.bgm=function(tier){var m=window.bgm;if(m&&typeof m.start==='function'&&FXcfg.snd){try{m.start(tier)}catch(e){}}};
+ FX.bgmStop=function(){var m=window.bgm;if(m&&typeof m.stop==='function'){try{m.stop()}catch(e){}}};
+})();
+document.addEventListener('pointerdown',function(e){FX.unlock();var b=e.target.closest&&e.target.closest('button');if(b&&!b.disabled&&!b.matches('.popt,.ocell,.ncell,.ccard,.hbtn,.mcard,.spad,.rl,#beatBtn'))FX.tap()},true);
+</script>
+<script>/*홍시 캐릭터: SVG로 직접 그림. mood: idle·happy·sad·wow. legs=true면 달리기용 발*/
+window.HONGS=[
+ {id:'mal',name:'말랑이',d:'잘 웃는 말랑말랑 홍시',c:'#ff8a2a',c2:'#e5661a',acc:''},
+ {id:'cap',name:'홍반장',d:'모자 쓴 씩씩한 대장',c:'#f26a2e',c2:'#cf4d17',acc:'cap'},
+ {id:'gok',name:'곶감박사',d:'안경 쓴 똑똑이',c:'#c9772f',c2:'#a35a1c',acc:'glass'},
+ {id:'rib',name:'꼬마홍',d:'리본 단 귀염둥이',c:'#ffa53a',c2:'#ec8420',acc:'ribbon'},
+ {id:'band',name:'단단이',d:'머리띠 맨 운동왕',c:'#ff7a3d',c2:'#e05a20',acc:'band'},
+ {id:'king',name:'홍임금',d:'왕관 쓴 감나무 임금님',c:'#f5823a',c2:'#d4621f',acc:'crown'}];
+window.hongOf=function(id){for(var i=0;i<HONGS.length;i++)if(HONGS[i].id===id)return HONGS[i];return HONGS[0]};
+window.hongSvg=function(id,mood,legs){var h=hongOf(id),m=mood||'idle',e='',mo='',x='';
+ if(m==='happy'){e='<path d="M34 54 q6 -7 12 0 M58 54 q6 -7 12 0" stroke="#3a2416" stroke-width="3.6" fill="none" stroke-linecap="round"/>';mo='<path d="M42 66 q10 12 20 0 z" fill="#7a2a14"/><path d="M46 70 q6 4 12 0" fill="#ff8f8f"/>'}
+ else if(m==='sad'){e='<circle cx="40" cy="55" r="4" fill="#3a2416"/><circle cx="64" cy="55" r="4" fill="#3a2416"/><path d="M33 47 l10 3 M71 47 l-10 3" stroke="#3a2416" stroke-width="2.6" stroke-linecap="round"/><path d="M70 60 q3 6 0 9 q-3 -3 0 -9z" fill="#6fc3ff"/>';mo='<path d="M44 72 q8 -7 16 0" stroke="#3a2416" stroke-width="3.4" fill="none" stroke-linecap="round"/>'}
+ else if(m==='wow'){e='<circle cx="40" cy="54" r="6.5" fill="#fff"/><circle cx="64" cy="54" r="6.5" fill="#fff"/><circle cx="41" cy="55" r="4" fill="#3a2416"/><circle cx="65" cy="55" r="4" fill="#3a2416"/><circle cx="42.5" cy="53" r="1.4" fill="#fff"/><circle cx="66.5" cy="53" r="1.4" fill="#fff"/>';mo='<ellipse cx="52" cy="70" rx="5" ry="6" fill="#7a2a14"/>'}
+ else{e='<circle cx="40" cy="55" r="4.2" fill="#3a2416"/><circle cx="64" cy="55" r="4.2" fill="#3a2416"/><circle cx="41.4" cy="53.6" r="1.3" fill="#fff"/><circle cx="65.4" cy="53.6" r="1.3" fill="#fff"/>';mo='<path d="M45 66 q7 6 14 0" stroke="#3a2416" stroke-width="3.2" fill="none" stroke-linecap="round"/>'}
+ var a=h.acc;
+ if(a==='cap')x='<path d="M28 36 q24 -22 48 0 z" fill="#2b7de9"/><rect x="24" y="33" width="58" height="6" rx="3" fill="#1d5fb8"/><circle cx="52" cy="22" r="3" fill="#fff"/>';
+ else if(a==='glass')x='<circle cx="40" cy="55" r="9" fill="none" stroke="#3a2416" stroke-width="2.6"/><circle cx="64" cy="55" r="9" fill="none" stroke="#3a2416" stroke-width="2.6"/><path d="M49 55 h6" stroke="#3a2416" stroke-width="2.6"/>';
+ else if(a==='ribbon')x='<path d="M66 30 l12 -8 v16 z M66 30 l-12 -8 v16 z" fill="#ff5fa2"/><circle cx="66" cy="30" r="4" fill="#e23f86"/>';
+ else if(a==='band')x='<path d="M20 44 q32 -12 64 0" stroke="#e5484d" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M84 44 l8 -4 M84 44 l9 3" stroke="#e5484d" stroke-width="4" stroke-linecap="round"/>';
+ else if(a==='crown')x='<path d="M34 30 l4 -16 l9 10 l5 -14 l5 14 l9 -10 l4 16 z" fill="#ffc93a" stroke="#d99a00" stroke-width="2" stroke-linejoin="round"/>';
+ var leg=legs?'<rect x="36" y="88" width="9" height="13" rx="4.5" fill="#3a2416" class="lg1"/><rect x="59" y="88" width="9" height="13" rx="4.5" fill="#3a2416" class="lg2"/>':'';
+ return '<svg viewBox="0 0 104 104" aria-hidden="true">'+leg+'<ellipse cx="52" cy="60" rx="40" ry="34" fill="'+h.c+'"/><ellipse cx="52" cy="70" rx="34" ry="22" fill="'+h.c2+'" opacity=".35"/><ellipse cx="38" cy="44" rx="9" ry="6" fill="#fff" opacity=".35"/>'+
+  '<path d="M52 30 l-16 -2 q8 -9 16 -4 q8 -5 16 4 z" fill="#3f8f3a"/><path d="M52 30 l-9 -12 q9 2 9 12 q0 -10 9 -12z" fill="#57ad4c"/><rect x="50" y="14" width="4" height="9" rx="2" fill="#6b4a2b"/>'+
+  '<ellipse cx="30" cy="66" rx="6" ry="4" fill="#ff5f5f" opacity=".45"/><ellipse cx="74" cy="66" rx="6" ry="4" fill="#ff5f5f" opacity=".45"/>'+e+mo+x+'</svg>'};
+</script>
 </head>
 <body>
 <div id="app">
+<div id="instBar" hidden>
+<style>
+#instBar{background:#fff;border:3px solid var(--blue);border-radius:20px;padding:12px 14px;display:flex;flex-direction:column;gap:8px}
+#instBar .ih{display:flex;align-items:center;gap:10px}
+#instBar .ih img{width:44px;height:44px;border-radius:12px}
+#instBar .ih b{font-family:var(--disp);font-weight:400;font-size:21px;flex:1}
+#instBar .ix{background:none;border:0;font-size:15px;color:#4d6680;padding:4px 6px}
+#instBar p{margin:0;font-size:15px;line-height:1.5}
+#instBar .ib{background:var(--blue);color:#fff;border:0;border-radius:14px;padding:10px;font-family:var(--disp);font-size:21px}
+#instBar .sh{display:inline-block;vertical-align:-5px;width:22px;height:22px}
+</style>
+<div class="ih"><img src="icons/icon-192.png" alt=""><b>앱으로 설치하기</b><button class="ix" id="instX">닫기</button></div>
+<div id="instBody"></div>
+</div>
 
 <section id="who" class="screen" hidden>
 <style>
-.who h1{font-size:34px;text-align:center}
+.who h1{font-size:clamp(26px,8vw,34px);text-align:center}
 .plist{display:flex;flex-direction:column;gap:10px}
 .prow2{display:flex;gap:8px;align-items:stretch}
 .pbtn{flex:1;background:var(--card);border:3px solid var(--line);border-radius:20px;padding:12px 16px;display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left}
@@ -45,28 +135,68 @@ button{font:inherit;color:inherit;cursor:pointer}
 .tlist{display:flex;flex-direction:column;gap:8px}
 .tierb{border:3px solid var(--line);background:#f6fbff;border-radius:16px;padding:8px 14px;font-family:var(--disp);font-size:21px;display:flex;justify-content:space-between;align-items:center;gap:8px;text-align:left}
 .tierb small{font-family:var(--body);font-size:13px}
-.tierb[aria-pressed="true"]{border-color:var(--blue);background:#e3f0ff}
+.tierb{border-left:10px solid var(--sc)}
+@media(max-width:360px){.tierb{font-size:17px;padding:8px 10px}.tierb small{font-size:12px;white-space:nowrap}}
+.tierb[aria-pressed="true"]{border-color:var(--sc);background:#f4f8ff;box-shadow:0 0 0 2px var(--sc) inset}
+.hpick{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.hbt{background:#fff;border:3px solid var(--line);border-radius:16px;padding:6px 4px 8px;display:flex;flex-direction:column;align-items:center;gap:0}
+.hbt svg{width:64px;height:64px}
+.hbt b{font-family:var(--disp);font-weight:400;font-size:17px}
+.hbt small{font-size:11px;color:#4d6680;text-align:center;line-height:1.25}
+.hbt[aria-pressed="true"]{border-color:#ff8a2a;background:#fff4ea;box-shadow:0 0 0 2px #ff8a2a inset}
+.hbt[aria-pressed="true"] svg{animation:hhop .5s}
+@keyframes hhop{40%{transform:translateY(-8px) scale(1.06)}}
+.hero{display:inline-block;line-height:0}.hero svg{width:100%;height:100%}
+.hmini{width:34px;height:34px;flex:none}
+.pbar .hmini{width:32px;height:32px}
+.pbtn .hmini{width:40px;height:40px;float:left;margin-right:8px}
+.hres{width:96px;height:96px;margin:0 auto}
+.mhero{position:absolute;left:6px;bottom:2px;width:58px;height:58px;z-index:2}
 .pdel{background:none;border:0;color:var(--red);font-size:14px;align-self:center}
 </style>
-<h1>집중 탐험대</h1>
+<h1>홍선생의 각개격팡</h1>
 <div class="panel" id="pPick"><h2>누가 탐험할까요?</h2><div class="plist" id="plist"></div><button class="big alt" id="pNew">+ 새 탐험가</button></div>
 <div class="panel" id="pForm" hidden><h2 id="pfTitle">새 탐험가</h2>
 <p class="lab">이름</p><input class="pin" id="pName" maxlength="8" autocomplete="off" placeholder="이름을 써요">
+<p class="lab">내 홍시 친구 고르기</p><div class="hpick" id="hPick"></div>
 <p class="lab">다닐 초등학교 <small style="font-family:var(--body);font-size:13px;color:#4d6680">이 기기에만 저장돼요 · 비워 두면 '우리 학교'</small></p><input class="pin" id="pSchool" maxlength="12" autocomplete="off" placeholder="예: 한빛초등학교">
 <p class="lab">단계 (처음 한 번만 골라요)</p><div class="tlist" id="pTier"></div>
-<p class="note">레벨 5, 10, 15, 20이 될 때마다 한 단계씩 저절로 올라가요.</p>
+<p class="note">레벨 5마다 다음 단계에 도전해요. 3단계부터는 10문제 시험에서 8문제를 맞혀야 올라가요. 처음부터 3단계 이상을 고르면 그 단계 입장 시험(10문제 중 8문제)을 통과해야 그 단계로 시작해요. 못 깨도 2단계로 시작하고 나중에 다시 도전할 수 있어요.</p>
 <button class="big" id="pSave">탐험 시작!</button><button class="pdel" id="pDel" hidden>이 탐험가 지우기</button><button class="back" id="pCancel" style="align-self:center">취소</button></div>
 </section>
 
 <section id="home" class="screen">
 <style>
 .top{display:flex;align-items:center;justify-content:space-between;gap:12px}
-.top h1{font-size:34px}
+.top h1{font-size:clamp(24px,7.5vw,34px)}
 .total{background:var(--card);border:2px solid var(--line);border-radius:999px;padding:4px 14px;font-family:var(--disp);font-size:20px;display:flex;gap:6px;align-items:center}
 .lead{margin:0;font-size:17px}
-.pchip{background:var(--card);border:3px solid var(--line);border-radius:20px;padding:10px 14px;display:grid;grid-template-columns:1fr auto;gap:2px 10px;align-items:center;text-align:left;width:100%}
-.pchip b{font-family:var(--disp);font-weight:400;font-size:24px}
-.pchip .tg{font-size:14px;background:#e1f6e8;color:#1d7a43;border-radius:999px;padding:0 10px;font-weight:700}
+.pbar{display:flex;align-items:center;gap:8px;background:var(--card);border:3px solid var(--tc,#2b7de9);border-radius:999px;padding:4px 6px 4px 4px;width:100%;text-align:left}
+.pbar .bd{background:var(--tc,#2b7de9);color:#fff;border-radius:999px;padding:2px 12px;font-family:var(--disp);font-size:18px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:62%}
+.pbar .nm{flex:1;font-size:15px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pbar .ar{font-size:14px;color:#4d6680;padding-right:6px}
+.tbanner{background:var(--card);border:3px dashed var(--tc,#e67e22);border-radius:20px;padding:12px 14px;display:flex;flex-direction:column;gap:8px}
+.tbanner b{font-family:var(--disp);font-weight:400;font-size:21px}
+.tbanner p{margin:0;font-size:15px}
+.tbtn{background:var(--tc,#e67e22);color:#fff;border:0;border-radius:14px;padding:10px;font-family:var(--disp);font-size:21px}
+.sug{border:3px solid var(--tc,#2b7de9);border-radius:18px;padding:12px;display:flex;flex-direction:column;gap:8px;background:#fff;text-align:center}
+.sug b{font-family:var(--disp);font-weight:400;font-size:22px}
+.sug .row{display:flex;gap:8px}.sug .row button{flex:1}
+.sbtn2{border:0;border-radius:14px;padding:10px;font-family:var(--disp);font-size:19px;background:var(--tc,#2b7de9);color:#fff}
+.sbtn2.no{background:#eef3f8;color:var(--ink)}
+.pchip .pch{grid-column:1/3;background:#eef3f8;border:0;border-radius:12px;padding:8px;font-size:15px;font-weight:700;margin-top:4px}
+.pchip{box-sizing:border-box;background:var(--card);border:3px solid var(--line);border-radius:20px;padding:10px 14px;display:grid;grid-template-columns:1fr auto;gap:2px 10px;align-items:center;text-align:left;width:100%}
+.pchip .cn{font-family:var(--disp);font-size:18px;color:#4d6680}
+.pchip .cl{grid-column:1/3;font-family:var(--disp);font-size:27px;color:var(--tc,var(--blue));line-height:1.2}
+.pchip .lv2{grid-row:1;grid-column:2;font-family:var(--disp);font-size:20px;background:var(--accent);color:var(--accent-ink);border-radius:999px;padding:0 12px}
+.pchip .cs{grid-column:1/3;font-size:14px;font-weight:700;color:#1d7a43}
+.lad{grid-column:1/3;display:grid;grid-template-columns:repeat(5,1fr);gap:4px;margin:4px 0}
+.lad .st{background:#f1f6fb;border:2px solid #dbe7f3;border-radius:10px;padding:3px 2px;font-size:11px;line-height:1.2;text-align:center;display:flex;flex-direction:column;align-items:center;gap:1px;word-break:keep-all}
+.lad .st em{font-style:normal;font-family:var(--disp);font-size:16px}
+.lad .st{border-top:5px solid var(--sc)}
+.lad .st.done{opacity:.75}
+.lad .st.done em{color:var(--sc)}
+.lad .st.now{background:var(--sc);border-color:var(--sc);color:#fff;font-weight:700}
 .pchip .xp{grid-column:1/3;height:10px;background:#e5eef7;border-radius:99px;overflow:hidden}
 .pchip .xp i{display:block;height:100%;background:var(--accent);border-radius:99px}
 .pchip small{grid-column:1/3;font-size:13px;color:#4d6680}
@@ -99,8 +229,10 @@ button{font:inherit;color:inherit;cursor:pointer}
 .ctab table{border-collapse:collapse;width:100%;min-width:420px;font-size:14px}
 .ctab th,.ctab td{border-bottom:1px solid var(--line);padding:5px 6px;text-align:left;vertical-align:top}
 </style>
-<div class="top"><h1>집중 탐험대</h1><div class="total" aria-label="모은 별"><svg width="22" height="22" viewBox="0 0 24 24"><polygon fill="var(--accent)" points="12,1.8 15,8.6 22.4,9.3 16.8,14.2 18.5,21.5 12,17.7 5.5,21.5 7.2,14.2 1.6,9.3 9,8.6"/></svg><span id="totalStars">0</span></div></div>
-<button class="pchip" id="pchip" aria-label="탐험가 바꾸기"></button>
+<div class="top"><h1>홍선생의 각개격팡</h1><div class="total" aria-label="모은 별"><svg width="22" height="22" viewBox="0 0 24 24"><polygon fill="var(--accent)" points="12,1.8 15,8.6 22.4,9.3 16.8,14.2 18.5,21.5 12,17.7 5.5,21.5 7.2,14.2 1.6,9.3 9,8.6"/></svg><span id="totalStars">0</span></div></div>
+<button class="pbar" id="pbar" aria-expanded="false" aria-controls="pchip"></button>
+<div class="pchip" id="pchip" hidden></div>
+<div class="tbanner" id="tbanner" hidden></div>
 <div class="mission" id="mission"></div>
 <p class="lead">여러 가지 게임으로 눈과 마음을 모으고, 수 감각도 함께 길러요. 한 판은 1분 안쪽이에요.</p>
 <div class="cards">
@@ -119,7 +251,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 </div>
 <details class="cdet"><summary>교과 연결표 보기</summary><div class="ctab" id="ctab"></div>
 <p class="note">기준: 2022 개정 교육과정(교육부 고시 제2022-33호) 초등 수학 1~2학년군 성취기준. 오각형·육각형은 3~4학년군([4수03-11])이라 넣지 않았어요.</p></details>
-<p class="note">별과 기록은 이 기기의 브라우저에만 저장돼요. (판 v6)</p>
+<p class="note">별과 기록은 이 기기의 브라우저에만 저장돼요. (판 v11)</p>
 </section>
 
 <section id="intro" class="screen">
@@ -173,7 +305,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 @keyframes hlost{40%{transform:scale(1.5) rotate(-12deg)}}
 .hud2{display:flex;justify-content:space-between;align-items:center;gap:8px;font-family:var(--disp);font-size:17px}
 .hud2 .pill{font-size:17px}
-.tiertag{font-size:14px;font-family:var(--body);font-weight:700;color:#1d7a43}
+.tiertag{font-size:14px;font-family:var(--body);font-weight:700;color:#fff;background:var(--tc,#27ae60);border-radius:999px;padding:0 10px}
 .score{min-width:84px}
 .bar.low i{background:var(--red)}
 .pop{position:fixed;left:50%;top:34%;transform:translate(-50%,0);font-family:var(--disp);font-size:30px;color:var(--accent-ink);background:var(--accent);border-radius:999px;padding:2px 18px;opacity:0;pointer-events:none;z-index:60}
@@ -213,6 +345,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .popt svg{height:60px;width:60px}
 .popt.bad{animation:shake .3s;border-color:var(--red)}
 .popt.good{border-color:var(--green);background:#d7f3e0}
+.popt.no{border-color:#c9d6e3;opacity:.55}
 .expr{font-family:var(--disp);font-size:clamp(40px,13vw,64px);text-align:center;line-height:1.2}
 .clue{font-family:var(--disp);font-size:clamp(24px,7vw,34px);text-align:center;text-wrap:balance;line-height:1.35}
 .cwrap{width:100%;max-width:460px}
@@ -288,7 +421,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .mstrip{text-align:center;background:var(--accent);color:var(--accent-ink);border-radius:999px;font-family:var(--disp);font-size:16px;padding:2px 12px}
 </style>
 <div class="tophud">
-<div class="hud"><button class="quit" id="quitBtn">그만</button><div class="hearts" id="hearts" aria-label="목숨"></div><span class="pill score" id="hudS">0점</span></div>
+<div class="hud"><button class="quit" id="quitBtn">그만</button><span class="hero hmini" id="heroHud"></span><div class="hearts" id="hearts" aria-label="목숨"></div><span class="pill score" id="hudS">0점</span></div>
 <div class="bar" id="barWrap" aria-label="남은 시간"><i id="barI"></i></div>
 <div class="hud2"><span class="pill" id="hudA"></span><span class="tiertag" id="tierTag"></span><span class="pill" id="hudB"></span></div>
 </div>
@@ -300,10 +433,12 @@ button{font:inherit;color:inherit;cursor:pointer}
 
 <section id="result" class="screen">
 <div class="panel" style="text-align:center">
+<span class="hero hres" id="heroRes"></span>
 <h2 id="resTitle"></h2>
 <div class="stars" id="resStars" style="justify-content:center;gap:8px"></div>
 <p id="resText"></p>
 <div class="resrec" id="resRec"></div>
+<div class="sug" id="resSug" hidden></div>
 <button class="big" id="againBtn">한 번 더</button>
 <button class="big alt" id="homeBtn">다른 게임 고르기</button>
 </div>
@@ -590,25 +725,31 @@ try{var ps0=JSON.parse(localStorage.getItem(PKEY)||'null');if(ps0&&ps0.list)PS=p
 PS.list.forEach(function(p){if(!p.tv){p.tier0=[0,2,3][p.tier0]||0;p.tv=5}}); // 예전 3단계(새싹·나무·숲) → 5단계
 function persist(){try{localStorage.setItem(PKEY,JSON.stringify(PS))}catch(e){}}
 function mpersist(){persist()}
-function useProfile(id){var f=null;PS.list.forEach(function(p){if(p.id===id)f=p});if(!f)return false;P=f;PS.cur=id;save=P.save;M=P.M;if(!(M.week>=1&&M.week<=26))M.week=1;persist();return true}
+function useProfile(id){var f=null;PS.list.forEach(function(p){if(p.id===id)f=p});if(!f)return false;P=f;PS.cur=id;save=P.save;M=P.M;if(!(M.week>=1&&M.week<=26))M.week=1;if(P.tier==null)P.tier=tierAt(P.tier0,P.xp);if(!P.hist)P.hist=[];setTC();var pc=document.getElementById('pchip');if(pc)pc.hidden=true;persist();return true}
+function setTC(){var t=P?P.tier:0;document.documentElement.style.setProperty('--tc',TCOL[t]);setBG(t)}
 function newProfile(name,tier){
- var p={id:'p'+Date.now(),name:name,tier0:tier,tv:5,xp:0,save:{},M:{week:1,done:{}}};
+ var p={id:'p'+Date.now(),name:name,tier0:tier,tier:Math.min(tier,1),pendingTest:tier>=2?tier:null,hist:[],tv:5,xp:0,save:{},M:{week:1,done:{}}};
  if(!PS.migrated){ /* 예전 판(focus-v4) 기록은 첫 탐험가에게 옮겨 준다 */
   try{var o=JSON.parse(localStorage.getItem('focus-explorer-v2')||'null');if(o)p.save=o}catch(e){}
   try{var mm=JSON.parse(localStorage.getItem('focus-explorer-mission')||'null');if(mm&&mm.done)p.M=mm}catch(e){}
   PS.migrated=1}
  PS.list.push(p);useProfile(p.id);return p}
 /* 레벨과 수준: 맞힐 때마다 경험치 1. 레벨 n에서 n+1까지 30×n 이 필요. 레벨 5·10에서 수준이 하나씩 저절로 오른다 */
-var TIERS=[{n:'튜토리얼',d:'처음 연습'},{n:'동네 꼬마 학원',d:'쉬워요'},{n:'',d:'보통이에요'},{n:'대치동 불꽃 학원',d:'어려워요'},{n:'우주 최강 수학왕',d:'가장 어려워요'}];
+var TIERS=[{n:'처음이에요',d:'처음 연습'},{n:'동네 꼬마 학원',d:'쉬워요'},{n:'',d:'보통이에요'},{n:'대치동 불꽃 학원',d:'어려워요'},{n:'우주 최강 수학왕',d:'가장 어려워요'}];
 /* 3번째 단계 이름은 탐험가가 진학할 초등학교 이름(이 기기에만 저장). 비우면 '우리 학교' */
 function schoolOf(p){var x=(p&&p.school||'').trim();if(!x)return '우리 학교';return /학교$/.test(x)?x:x+'초등학교'}
 function tn(t,p){return t===2?schoolOf(p||P):TIERS[t].n}
 /* 단계별 설정: 문제 단계(gen), 시간 배율(spd), 문제 수 배율(rx), 대장 몬스터 체력(boss), 어려운 문제 섞는 비율(mix). 대치동 학원부터 선택지 6개·힘센 몬스터 */
+var TCOL=['#1f9d55','#2b7de9','#e8750c','#d93a4a','#7b3fc4'];
+var TBG=['#e8f8ee','#e6f2ff','#fff1e2','#ffeaec','#f1eaff']; // 단계별 바탕색(연하게, 글씨 대비 유지)
+function setBG(t){document.documentElement.style.setProperty('--bg',TBG[t]);var m=document.querySelector('meta[name=theme-color]');if(m)m.setAttribute('content',TCOL[t])} // 1~5단계 색: 초록·파랑·주황·빨강·보라
 var TCFG=[{gen:1,spd:.95,rx:1,boss:3,mix:0},{gen:1,spd:.8,rx:1.1,boss:3,mix:0},{gen:2,spd:.8,rx:1.2,boss:4,mix:0},{gen:2,spd:.65,rx:1.35,boss:5,mix:.25},{gen:2,spd:.5,rx:1.5,boss:6,mix:.5}];
 function lvInfo(xp){var n=1;while(xp>=30*n){xp-=30*n;n++}return {lv:n,cur:xp,need:30*n}}
 function tierAt(t0,xp){var l=lvInfo(xp).lv;return Math.min(4,t0+Math.floor(l/5))}
-function tierNow(){return P?tierAt(P.tier0,P.xp):0}
-function tierName(t,p){return tn(t,p)+' 단계'}
+function tierNow(){return P?P.tier:0}
+function tierName(t,p){return (t+1)+'단계 '+tn(t,p)}
+function toNext(p){if(p.tier>=4)return 0;var l=lvInfo(p.xp).lv;return (Math.floor(l/5)+1)*5-l}
+var TESTSET=[null,null,['add9','sub9','mk10','next','big','add2','sub2','clock','patn','even'],['add2','sub2','three','carry','borrow','mk10','big','clock','patn','even'],['carry','borrow','three','add2','sub2','big','clock','patn','even','mk10']];
 function key(g,t,l){return g+':'+t+':'+l}
 function getStars(g,t,l){return save[key(g,t,l)]||0}
 var STAR='<svg width="__S__" height="__S__" viewBox="0 0 24 24"><polygon fill="__C__" points="12,1.8 15,8.6 22.4,9.3 16.8,14.2 18.5,21.5 12,17.7 5.5,21.5 7.2,14.2 1.6,9.3 9,8.6"/></svg>';
@@ -725,7 +866,7 @@ function vkey(g,t,o,l){return g+':'+(t.opts?t.id+':'+t.opts.list[o].id:t.id)+':'
 var cur={cfg:null,tier:0,spd:1,rx:1,game:null,topic:0,opt:0,level:0,timers:[],raf:0,mission:null,lives:3,maxLives:3,score:0,combo:0,over:false,xp0:0};
 function clearTimers(){cur.timers.forEach(clearTimeout);cur.timers=[];cancelAnimationFrame(cur.raf)}
 function later(fn,ms){var t=setTimeout(fn,ms);cur.timers.push(t);return t}
-function show(id){['who','home','intro','play','result'].forEach(function(s){$('#'+s).hidden=(s!==id)});window.scrollTo(0,0)}
+function show(id){['who','home','intro','play','result'].forEach(function(s){$('#'+s).hidden=(s!==id)});document.body.classList.toggle('playing',id==='play');if(id==='play')FX.bgm(P?P.tier:0);else FX.bgmStop();window.scrollTo(0,0)}
 function curTopic(){return GAMES[cur.game].topics[cur.topic]}
 
 (function(){
@@ -744,9 +885,23 @@ function renderTable(){
  PUZ.list.forEach(function(pz){h+='<tr><td>몬스터 막기·달리기 · '+pz.name+'</td><td colspan="2">'+pz.std+'</td></tr>'});
  $('#ctab').innerHTML=h+'</tbody></table>';
 }
+function ladder(t,p){var h='<span class="lad">';for(var i=0;i<5;i++)h+='<span style="--sc:'+TCOL[i]+'" class="st'+(i<t?' done':i===t?' now':'')+'"><em>'+(i<t?'✓':i+1)+'</em>'+esc(tn(i,p))+'</span>';return h+'</span>'}
+/* 단계 카드: 평소에는 위쪽 작은 배지만 보이고, 누르면 펼쳐진다 */
+function cardHTML(){
+ var L=lvInfo(P.xp),t=tierNow(),nx=toNext(P);
+ return '<span class="cn"><span class="hero hmini" style="vertical-align:middle;width:44px;height:44px">'+hongSvg(P.chr||'mal','happy')+'</span> '+esc(P.name)+' · '+hongOf(P.chr).name+'</span><span class="cl">'+esc(tierName(t))+'</span><span class="lv2">레벨 '+L.lv+'</span><span class="cs">'+(t>=4?'가장 높은 단계예요!':nx+'레벨 더 오르면 다음 단계'+(t+1>=2?' 시험':'')+'에 도전해요')+'</span>'+ladder(t,P)+'<span class="xp"><i style="width:'+Math.round(L.cur/L.need*100)+'%"></i></span><small>다음 레벨까지 '+(L.need-L.cur)+'점</small>';
+}
 function renderChip(){
- var L=lvInfo(P.xp),t=tierNow();
- $('#pchip').innerHTML='<b>'+esc(P.name)+' · 레벨 '+L.lv+'</b><span class="tg">'+esc(tierName(t))+'</span><span class="xp"><i style="width:'+Math.round(L.cur/L.need*100)+'%"></i></span><small>다음 레벨까지 '+(L.need-L.cur)+'점 · 누르면 탐험가 바꾸기</small>';
+ var L=lvInfo(P.xp),t=tierNow();setTC();
+ $('#pbar').innerHTML='<span class="hero hmini">'+hongSvg(P.chr||'mal','idle')+'</span><span class="bd">'+esc(tierName(t))+'</span><span class="nm">'+esc(P.name)+' · 레벨 '+L.lv+'</span><span class="ar">'+($('#pchip').hidden?'▼':'▲')+'</span>';
+ $('#pchip').innerHTML=cardHTML()+'<div class="fxrow"><button id="fxS" aria-pressed="'+FXcfg.snd+'">소리 '+(FXcfg.snd?'켜짐':'꺼짐')+'</button><button id="fxV" aria-pressed="'+FXcfg.vib+'">진동 '+(FXcfg.vib?'켜짐':'꺼짐')+'</button></div><button class="pch" id="pchSwitch">탐험가 바꾸기</button>';
+ $('#fxS').onclick=function(){FXcfg.snd=!FXcfg.snd;FX.save();if(!FXcfg.snd)FX.bgmStop();else if(window.sfx&&sfx.play)sfx.play('tap');renderChip()};$('#fxV').onclick=function(){FXcfg.vib=!FXcfg.vib;FX.save();renderChip()};
+ $('#pchSwitch').onclick=function(){renderWho()};
+ var tb=$('#tbanner');
+ if(P.pendingTest!=null&&P.pendingTest>P.tier){tb.hidden=false;tb.style.setProperty('--tc',TCOL[P.pendingTest]);
+  tb.innerHTML='<b>'+esc(tierName(P.pendingTest))+' 시험</b><p>10문제 가운데 8문제를 맞히면 통과예요. 떨어져도 지금 단계 그대로이고, 언제든 다시 도전할 수 있어요.</p><button class="tbtn" id="tGo">시험 보기</button>';
+  $('#tGo').onclick=function(){startTest(P.pendingTest)}}
+ else tb.hidden=true;
 }
 function esc(x){return String(x).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 function renderHome(){
@@ -761,11 +916,13 @@ function renderHome(){
  show('home');
 }
 /* 탐험가 고르기 화면 */
-var pfEdit=null,pfTier=0,delArm=false;
+var pfEdit=null,pfTier=0,delArm=false,pfChr='mal';
+function drawHongs(){var h='';HONGS.forEach(function(c){h+='<button class="hbt" data-c="'+c.id+'" aria-pressed="'+(c.id===pfChr)+'">'+hongSvg(c.id,c.id===pfChr?'happy':'idle')+'<b>'+c.name+'</b><small>'+c.d+'</small></button>'});
+ $('#hPick').innerHTML=h;document.querySelectorAll('.hbt').forEach(function(b){b.onclick=function(){pfChr=b.dataset.c;drawHongs()}})}
 function renderWho(){
  clearTimers();$('#pForm').hidden=true;$('#pPick').hidden=false;
  if(!PS.list.length){openForm(null);show('who');return}
- var h='';PS.list.forEach(function(p){var L=lvInfo(p.xp);h+='<div class="prow2"><button class="pbtn" data-id="'+p.id+'"><b>'+esc(p.name)+'</b><span>레벨 '+L.lv+' · '+esc(tierName(tierAt(p.tier0,p.xp),p))+'</span></button><button class="pedit" data-e="'+p.id+'">고치기</button></div>'});
+ var h='';PS.list.forEach(function(p){var L=lvInfo(p.xp);h+='<div class="prow2"><button class="pbtn" data-id="'+p.id+'"><span class="hero hmini">'+hongSvg(p.chr||'mal','idle')+'</span><b>'+esc(p.name)+'</b><span>레벨 '+L.lv+' · '+esc(tierName(p.tier!=null?p.tier:tierAt(p.tier0,p.xp),p))+'</span></button><button class="pedit" data-e="'+p.id+'">고치기</button></div>'});
  $('#plist').innerHTML=h;
  document.querySelectorAll('.pbtn').forEach(function(b){b.onclick=function(){useProfile(b.dataset.id);renderHome()}});
  document.querySelectorAll('.pedit').forEach(function(b){b.onclick=function(){openForm(b.dataset.e)}});
@@ -775,13 +932,14 @@ function openForm(id){
  pfEdit=null;PS.list.forEach(function(p){if(p.id===id)pfEdit=p});delArm=false;
  $('#pPick').hidden=true;$('#pForm').hidden=false;
  $('#pfTitle').textContent=pfEdit?'탐험가 고치기':'새 탐험가';
+ pfChr=pfEdit?(pfEdit.chr||'mal'):'mal';drawHongs();
  $('#pName').value=pfEdit?pfEdit.name:'';$('#pSchool').value=pfEdit?(pfEdit.school||''):'';pfTier=pfEdit?pfEdit.tier0:0;
  $('#pSave').textContent=pfEdit?'저장':'탐험 시작!';$('#pDel').hidden=!pfEdit;$('#pDel').textContent='이 탐험가 지우기';
  $('#pCancel').hidden=!PS.list.length;
  drawTier();
 }
 function drawTier(){
- var h='';TIERS.forEach(function(t,i){h+='<button class="tierb" data-t="'+i+'" aria-pressed="'+(i===pfTier)+'">'+esc(i===2?schoolOf({school:$('#pSchool').value}):t.n)+'<small>'+t.d+'</small></button>'});
+ var h='';TIERS.forEach(function(t,i){h+='<button class="tierb" data-t="'+i+'" aria-pressed="'+(i===pfTier)+'">'+(i+1)+'단계 '+esc(i===2?schoolOf({school:$('#pSchool').value}):t.n)+'<small>'+t.d+'</small></button>'});
  $('#pTier').innerHTML=h;document.querySelectorAll('.tierb').forEach(function(b){b.onclick=function(){pfTier=+b.dataset.t;drawTier()}});
 }
 $('#pNew').onclick=function(){openForm(null)};
@@ -789,8 +947,8 @@ $('#pSchool').oninput=function(){drawTier()};
 $('#pCancel').onclick=function(){renderWho()};
 $('#pSave').onclick=function(){
  var nm=$('#pName').value.trim();if(!nm){$('#pName').focus();$('#pName').placeholder='이름을 먼저 써요';return}
- var sc=$('#pSchool').value.trim();
- if(pfEdit){pfEdit.name=nm;pfEdit.tier0=pfTier;pfEdit.school=sc;persist();useProfile(pfEdit.id)}else{newProfile(nm,pfTier);P.school=sc;persist()}
+ var sc=$('#pSchool').value.trim();if(pfEdit)pfEdit.chr=pfChr;
+ if(pfEdit){pfEdit.name=nm;pfEdit.school=sc;if(pfTier!==pfEdit.tier0){pfEdit.tier0=pfTier;if(pfTier<2||pfTier<=pfEdit.tier){pfEdit.tier=pfTier;pfEdit.pendingTest=null}else pfEdit.pendingTest=pfTier}persist();useProfile(pfEdit.id)}else{newProfile(nm,pfTier);P.school=sc;P.chr=pfChr;persist();if(pfTier>=2){startTest(pfTier,true);return}}
  renderHome();
 };
 $('#pDel').onclick=function(){
@@ -798,11 +956,11 @@ $('#pDel').onclick=function(){
  if(!delArm){delArm=true;$('#pDel').textContent='정말 지울까요? 기록이 모두 없어져요. 한 번 더 누르면 지워요';return}
  PS.list=PS.list.filter(function(p){return p!==pfEdit});if(P===pfEdit){P=null;PS.cur=null}persist();renderWho();
 };
-$('#pchip').onclick=function(){renderWho()};
+$('#pbar').onclick=function(){var c=$('#pchip');c.hidden=!c.hidden;$('#pbar').setAttribute('aria-expanded',String(!c.hidden));renderChip()};
 document.querySelectorAll('.gcard').forEach(function(b){b.addEventListener('click',function(){cur.mission=null;cur.game=b.dataset.game;renderIntro()})});
-$('#backHome').onclick=renderHome;$('#homeBtn').onclick=renderHome;
-$('#quitBtn').onclick=function(){clearTimers();persist();if(cur.mission)renderHome();else renderIntro()};
-$('#againBtn').onclick=function(){if(cur.mission){if((M.done[dkey(new Date())]||0)>=MTOTAL)renderHome();else startMission()}else start()};
+$('#backHome').onclick=renderHome;$('#homeBtn').onclick=function(){cur.testEnd=null;renderHome()};
+$('#quitBtn').onclick=function(){clearTimers();persist();if(cur.test||cur.mission)renderHome();else renderIntro()};
+$('#againBtn').onclick=function(){if(cur.testEnd){var te=cur.testEnd;cur.testEnd=null;if(te.pass)renderHome();else if(te.entry&&te.T>2)startTest(te.T-1,true);else startTest(te.T,te.entry);return}if(cur.mission){if((M.done[dkey(new Date())]||0)>=MTOTAL)renderHome();else startMission()}else start()};
 
 /* 게임 고르기: 주제·범위를 누르면 바로 시작. 수준은 탐험가 수준을 따른다 */
 function renderIntro(){
@@ -826,29 +984,98 @@ function renderIntro(){
 var HEART='<svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.6-9.2C1 8.6 3 5 6.4 5c2.1 0 3.4 1.2 4.1 2.4l1.5 2 1.5-2C14.2 6.2 15.5 5 17.6 5 21 5 23 8.6 21.6 11.8 19.5 16.4 12 21 12 21z" fill="__C__" stroke="#b8323a" stroke-width="__W__"/></svg>';
 function drawHearts(lost){var h='';for(var i=0;i<cur.maxLives;i++)h+=HEART.replace('__C__',i<cur.lives?'#e5484d':'#f1d4d6').replace('__W__',i<cur.lives?'1':'0');$('#hearts').innerHTML=h;
  if(lost){var sv=$('#hearts').children[cur.lives];if(sv)sv.classList.add('lost')}}
+function floatAdd(t){var b=$('#board');if(!b)return;var e=document.createElement('div');e.className='fadd';e.textContent=t;b.appendChild(e);setTimeout(function(){if(e.parentNode)e.parentNode.removeChild(e)},700)}
 function popText(t){var p=$('#pop');p.textContent=t;p.classList.remove('on');void p.offsetWidth;p.classList.add('on')}
 /* 맞힘·실수는 모든 게임이 이 두 함수로 알린다 */
 function RR(n){return Math.round(n*(cur.rx||1))}
+var heroT=0;
+function heroMood(m,ms){var id=P?P.chr||'mal':'mal';document.querySelectorAll('#play .hero').forEach(function(el){el.innerHTML=hongSvg(id,m,el.classList.contains('legs'))});clearTimeout(heroT);if(ms)heroT=setTimeout(function(){heroMood('idle')},ms)}
 function hit(){
  if(cur.over)return;cur.combo++;var add=10+Math.min(cur.combo-1,5)*2;cur.score+=add;P.xp+=1;
- $('#hudS').textContent=cur.score+'점';
+ var hs=$('#hudS');hs.textContent=cur.score+'점';hs.classList.remove('bump');void hs.offsetWidth;hs.classList.add('bump');
+ FX.ok(cur.combo);floatAdd('+'+add);heroMood(cur.combo>=3?'wow':'happy',700);
  if(cur.combo>=3)popText(cur.combo+'연속! +'+add);
 }
 function miss(){ // 목숨 하나를 잃는다. 다 잃으면 true
- if(cur.over)return true;cur.combo=0;cur.lives--;drawHearts(true);
+ if(cur.over)return true;cur.combo=0;cur.lives--;drawHearts(true);FX.hurt();heroMood('sad',900);var pl=$('#play');pl.classList.remove('hurt');void pl.offsetWidth;pl.classList.add('hurt');
  if(cur.lives<=0){cur.over=true;clearTimers();persist();later(function(){endPlay('하트를 다 썼어요','다시 도전하면 더 잘할 수 있어요!',0,true)},900);return true}
  return false;
 }
 function finish(text,stars){if(cur.over)return;cur.over=true;endPlay(null,text,stars,false)}
+/* 너무 쉽거나 어려울 때만 단계 이동을 제안. 아이가 '좋아요'를 눌러야 바뀐다 */
+function showSug(stars,dead){
+ var box=$('#resSug');box.hidden=true;if(cur.test)return;
+ P.hist=(P.hist||[]).concat([{s:stars,d:dead?1:0,l:cur.lives}]).slice(-4);
+ var h=P.hist,k=null;
+ if(P.tier<4&&h.length>=3&&h.slice(-3).every(function(x){return x.s===3&&x.l>=3}))k='up';
+ else if(P.tier>0&&((h.length>=2&&h.slice(-2).every(function(x){return x.d}))||(h.length>=3&&h.slice(-3).every(function(x){return x.s<=1}))))k='down';
+ if(!k)return;
+ var to=k==='up'?P.tier+1:P.tier-1;box.style.setProperty('--tc',TCOL[to]);
+ box.innerHTML=(k==='up'?'<b>요즘 아주 잘하고 있어요!</b><span>한 단계 올라가 볼까요? \''+esc(tierName(to))+'\''+(to>=2?' 시험부터 봐요.':'')+'</span>':'<b>조금 어려웠죠?</b><span>한 단계 쉬운 \''+esc(tierName(to))+'\'에서 다시 해 볼까요? 거기서 실력을 키우면 또 올라갈 수 있어요.</span>')+
+  '<div class="pchip" style="border:0;padding:0">'+ladder(P.tier,P)+'</div><div class="row"><button class="sbtn2" id="sgYes">좋아요</button><button class="sbtn2 no" id="sgNo">지금이 좋아요</button></div>';
+ box.hidden=false;
+ $('#sgNo').onclick=function(){P.hist=[];persist();box.hidden=true};
+ $('#sgYes').onclick=function(){P.hist=[];
+  if(k==='up'&&to>=2){P.pendingTest=Math.max(P.pendingTest||0,to);persist();startTest(to);return}
+  P.tier=to;if(k==='down'&&P.pendingTest!=null&&P.pendingTest>to+1)P.pendingTest=null;setTC();persist();
+  box.innerHTML='<b>이제 \''+esc(tierName(to))+'\' 단계예요!</b>'};
+}
+/* 승급 시험: 그 단계 수준 문제 10개, 8개 이상 맞히면 통과. 하트 없음, 문제마다 한 번만 답함 */
+function startTest(T,entry){
+ clearTimers();cur.mission=null;cur.testEnd=null;cur.test={T:T,entry:!!entry};
+ var C=TCFG[T];cur.tier=T;cur.cfg=C;cur.level=C.gen;cur.spd=C.spd;cur.rx=1;cur.maxLives=0;cur.lives=0;cur.score=0;cur.combo=0;cur.over=false;cur.xp0=P.xp;cur.keyH=null;
+ show('play');FX.bgm('boss');drawHearts(false);$('#hudS').textContent='시험';heroMood('idle');$('#mstrip').hidden=true;
+ setBG(T);var tt=$('#tierTag');tt.textContent=tierName(T)+(entry?' 입장 시험':' 시험');tt.style.setProperty('--tc',TCOL[T]);
+ var ids=Core.shuffle(TESTSET[T]),R=ids.length,round=0,right=0;
+ $('#hudA').textContent='1 / '+R;$('#hudB').textContent='맞힘 0';
+ function next(){
+  if(round>=R){end();return}
+  var q=PUZ.make(PUZ.get(ids[round]),C.gen);round++;
+  $('#hudA').textContent=round+' / '+R;$('#msg').textContent=(entry&&round===1?'입장 시험! 10문제 중 8문제를 맞히면 이 단계로 시작해요. ':'')+q.ask;
+  $('#board').innerHTML='<div class="pwrap"><div class="expr" style="font-size:clamp(30px,10vw,52px)">'+q.show+'</div><div class="popts">'+q.options.map(function(o){return '<button class="popt" data-v="'+o.v+'">'+o.html+'</button>'}).join('')+'</div></div>';
+  var done=false;cancelAnimationFrame(cur.raf);setBar(1);
+  function mark(){var c=document.querySelector('.popt[data-v="'+q.answer+'"]');if(c)c.classList.add('good')}
+  runBar(15000,function(){if(done)return;done=true;$('#msg').textContent='시간이 다 됐어요';mark();later(next,1100)});
+  document.querySelectorAll('#board .popt').forEach(function(c){c.onclick=function(){
+   if(done)return;done=true;cancelAnimationFrame(cur.raf);
+   if(c.dataset.v===String(q.answer)){right++;hit();$('#hudB').textContent='맞힘 '+right;$('#msg').textContent='맞아요!';mark();later(next,600)}
+   else{c.classList.add('no');$('#msg').textContent='정답은 여기예요';mark();later(next,1100)}
+  }});
+ }
+ function end(){
+  clearTimers();var pass=right>=8;cur.test=null;cur.testEnd={T:T,pass:pass,entry:!!entry};
+  setTimeout(function(){pass?FX.fanfare('exam'):FX.fail()},250);
+  if(pass){P.tier=Math.max(P.tier,T);if(P.pendingTest!=null&&P.pendingTest<=T)P.pendingTest=null;else if(P.pendingTest>T+1)P.pendingTest=T+1;setTC()}
+  persist();
+  $('#heroRes').innerHTML=hongSvg(P.chr||'mal',pass?'wow':'sad');
+  $('#resTitle').textContent=pass?'시험 통과!':'아쉬워요, 조금만 더!';
+  $('#resStars').innerHTML=starRow(right>=10?3:right>=8?2:right>=5?1:0,52);
+  $('#resText').textContent=R+'문제 가운데 '+right+'문제를 맞혔어요. '+(pass?'이제 \''+tierName(T)+'\' 단계예요!':'8문제를 맞히면 통과예요. 지금 단계에서 연습하고 언제든 다시 도전해요.');
+  $('#resRec').innerHTML='<div class="pchip" style="border:0;padding:0">'+ladder(P.tier,P)+'</div>';$('#resSug').hidden=true;
+  $('#againBtn').textContent=pass?'게임하러 가기':'다시 도전';$('#homeBtn').textContent='처음으로';
+  if(entry&&!pass){ /* 입장 시험에서 못 깨면: 2단계로 시작하고, 고른 단계 시험은 나중에 다시 볼 수 있게 남겨 둔다. 3단계보다 위였다면 한 단계 아래 시험을 바로 볼 수 있다 */
+   $('#resTitle').textContent='괜찮아요, 차근차근 가요!';
+   $('#resText').textContent=R+'문제 가운데 '+right+'문제를 맞혔어요. '+(T>2?'한 단계 아래 \''+tierName(T-1)+'\' 입장 시험을 볼 수도 있고, ':'')+'\''+tierName(1)+'\'에서 먼저 시작해도 돼요. 실력이 쌓이면 언제든 다시 도전할 수 있어요.';
+   $('#againBtn').textContent=T>2?'\''+tierName(T-1)+'\' 시험 보기':'한 번 더 도전';$('#homeBtn').textContent='\''+tierName(1)+'\'에서 시작하기';
+  }
+  show('result');
+ }
+ later(next,500);
+}
 function endPlay(title,text,stars,dead){
  clearTimers();
  var k=vkey(cur.game,curTopic(),cur.opt,cur.tier),rec='';
  if(stars>(save[k]||0))save[k]=stars;
  var bk='b:'+k,old=save[bk]||0;
  if(cur.score>old){save[bk]=cur.score;rec+='<div class="up">새 최고 기록 '+cur.score+'점!</div>'}else rec+='<div>점수 '+cur.score+'점 · 최고 기록 '+old+'점</div>';
- var L0=lvInfo(cur.xp0).lv,L1=lvInfo(P.xp).lv,t0=tierAt(P.tier0,cur.xp0),t1=tierNow();
+ var L0=lvInfo(cur.xp0).lv,L1=lvInfo(P.xp).lv;
  if(L1>L0)rec+='<div class="up">레벨 '+L1+'에 올랐어요!</div>';
- if(t1>t0)rec+='<div class="up">\''+tn(t1)+'\' 단계로 올라갔어요! 문제가 조금 어려워져요.</div>';
+ /* 레벨 5·10·15·20을 넘으면 한 단계 위로. 3단계부터는 시험을 통과해야 올라간다 */
+ if(Math.floor(L1/5)>Math.floor(L0/5)&&P.tier<4){var nt=P.tier+1;
+  if(nt>=2){if(P.pendingTest==null||P.pendingTest<nt)P.pendingTest=nt;rec+='<div class="up">\''+tierName(nt)+'\' 시험에 도전할 수 있어요! 처음 화면에서 시험 보기를 눌러요.</div>'}
+  else{P.tier=nt;setTC();rec+='<div class="up">\''+tierName(nt)+'\'에 올라갔어요! 문제가 조금 어려워져요.</div>'}}
+ showSug(stars,dead);
+ if(rec.indexOf('올라갔어요')>=0)setTimeout(function(){FX.fanfare('tier')},250);else if(rec.indexOf('레벨 '+L1+'에 올랐어요')>=0||rec.indexOf('도전할 수 있어요')>=0)setTimeout(function(){FX.fanfare('level')},250);else if(dead)setTimeout(FX.fail,200);
  $('#resTitle').textContent=title||(stars===3?'대단해요!':stars===2?'잘했어요!':'끝까지 해냈어요!');
  $('#resStars').innerHTML=starRow(stars,52);
  $('#resText').textContent=text;
@@ -860,6 +1087,7 @@ function endPlay(title,text,stars,dead){
   $('#againBtn').textContent=n>=MTOTAL?'오늘은 끝! 처음으로':'다음 라운드 ('+(n+1)+'/'+MTOTAL+')';$('#homeBtn').textContent='오늘은 여기까지';
  }else{$('#againBtn').textContent=dead?'다시 도전':'한 번 더';$('#homeBtn').textContent='다른 게임 고르기'}
  persist();
+ $('#heroRes').innerHTML=hongSvg(P.chr||'mal',dead?'sad':rec.indexOf('올라갔어요')>=0||rec.indexOf('도전할 수 있어요')>=0?'wow':stars>=2?'happy':'idle');
  show('result');
 }
 function setBar(f){f=Math.max(0,Math.min(1,f));$('#barI').style.transform='scaleX('+f+')';$('#barWrap').classList.toggle('low',f<.25)}
@@ -868,15 +1096,15 @@ function runBar(ms,onEnd,onTick){
  (function tick(now){var f=1-(now-t0)/ms;setBar(f);onTick&&onTick(Math.max(0,Math.min(1,1-f)));if(f<=0){onEnd&&onEnd();return}cur.raf=requestAnimationFrame(tick)})(t0);
 }
 function start(){
- clearTimers();cur.keyH=null;show('play');$('#msg').textContent='';$('#board').innerHTML='';setBar(1);
+ clearTimers();cur.keyH=null;cur.test=null;cur.testEnd=null;$('#tierTag').style.removeProperty('--tc');setTC();show('play');$('#msg').textContent='';$('#board').innerHTML='';setBar(1);
  var tr=tierNow(),LV=lvInfo(P.xp).lv;cur.tier=tr;
  var C=TCFG[tr];cur.cfg=C;
  cur.level=C.gen;                                              // 문제 만드는 단계(0~2)
  cur.spd=C.spd*Math.max(0.75,1-0.025*(LV-1));                  // 시간제한 배율. 레벨마다 2.5%씩 짧아짐(최대 25%)
  cur.rx=C.rx;                                                  // 한 판의 문제 수 배율
  cur.maxLives=3;cur.lives=3;cur.score=0;cur.combo=0;cur.over=false;cur.xp0=P.xp;
- drawHearts(false);$('#hudS').textContent='0점';
- var T0=curTopic();$('#tierTag').textContent=tn(cur.tier)+' · '+T0.sub[cur.level];
+ drawHearts(false);$('#hudS').textContent='0점';heroMood('idle');
+ var T0=curTopic();$('#tierTag').textContent=(cur.tier+1)+'단계 '+tn(cur.tier)+' · 레벨 '+LV;
  var g=cur.game;
  var ms=$('#mstrip');if(cur.mission){ms.hidden=false;ms.textContent='오늘의 미션 · '+cur.mission.pan+'판 · 전체 '+(cur.mission.n+1)+'/'+MTOTAL}else ms.hidden=true;
  if(g==='mon')startMon();else if(g==='run')startRun();else if(g==='num')startNum();else if(g==='odd')startOdd();else if(g==='go')startGo();else if(g==='calc')startCalc();else if(g==='solid')startSolid();else if(g==='cmp')startCmp();else if(g==='fun')startFun();else startPat();
@@ -901,7 +1129,7 @@ var CASTLE='<svg viewBox="0 0 300 60" preserveAspectRatio="none" aria-hidden="tr
 function startMon(){
  var T=curTopic(),src=PUZ.get(T.opts.list[cur.opt].id),lvl=cur.level,R=RR(10),round=0,right=0,walk0=[11000,9000,7000][lvl],q,hp,boss,walk;
  $('#hudA').textContent='몬스터 1 / '+R;$('#hudB').textContent='물리침 0';
- $('#board').innerHTML='<div class="mfield"><div class="mpath"><div class="monster" id="mon"><div class="mbody" id="mbody"></div><div class="mq" id="mq"></div><div class="mhp" id="mhp"></div></div></div><div class="castle" id="castle">'+CASTLE+'</div><div class="popts" id="mopts"></div></div>';
+ $('#board').innerHTML='<div class="mfield"><div class="mpath"><div class="monster" id="mon"><div class="mbody" id="mbody"></div><div class="mq" id="mq"></div><div class="mhp" id="mhp"></div></div></div><div class="castle" id="castle" style="position:relative">'+CASTLE+'<span class="hero mhero"></span></div><div class="popts" id="mopts"></div></div>';
  var mon=$('#mon'),busy=false;
  function place(f){mon.style.top=(f*68).toFixed(2)+'%'}
  function walkOn(){cancelAnimationFrame(cur.raf);runBar(walk,function(){
@@ -918,7 +1146,7 @@ function startMon(){
    if(busy||cur.over)return;
    if(c.dataset.v===String(q.answer)){hit();c.classList.add('good');hp--;
     if(hp>0){busy=true;cancelAnimationFrame(cur.raf);mon.classList.add('ouch');$('#msg').textContent='흔들려요! '+hp+'번 더!';later(function(){mon.classList.remove('ouch');busy=false;place(0);newQ();walkOn()},600)}
-    else{busy=true;cancelAnimationFrame(cur.raf);right++;$('#hudB').textContent='물리침 '+right;mon.classList.add('boom');$('#msg').textContent=boss?'대장 몬스터를 물리쳤어요!':'펑!';later(nextMon,boss?1000:650)}}
+    else{busy=true;cancelAnimationFrame(cur.raf);right++;$('#hudB').textContent='물리침 '+right;mon.classList.add('boom');FX.boom(!!boss);$('#msg').textContent=boss?'대장 몬스터를 물리쳤어요!':'펑!';later(nextMon,boss?1000:650)}}
    else{c.classList.remove('bad');void c.offsetWidth;c.classList.add('bad');if(miss())return;$('#msg').textContent='다시 풀어 봐요! 몬스터가 오고 있어요'}
   }});
  }
@@ -930,7 +1158,7 @@ function startMon(){
   mon.className='monster'+(boss?' boss':'');$('#mbody').innerHTML=monSvg(boss?'#c0392b':MONC[round%MONC.length],boss);place(0);
   newQ();walkOn();
  }
- later(nextMon,400);
+ heroMood('idle');later(nextMon,400);
 }
 
 /* ---- 새 게임 B. 세 갈래 달리기 (길 바꾸기 달리기 방식) ---- */
@@ -938,10 +1166,10 @@ var RUNNER='<svg viewBox="0 0 60 80" aria-hidden="true"><ellipse cx="30" cy="76"
 function startRun(){
  var T=curTopic(),src=PUZ.get(T.opts.list[cur.opt].id),lvl=cur.level,R=RR(12),round=0,right=0,coins=0,dur0=[8000,6500,5000][lvl],lane=1,q,ansLane,opts3;
  $('#hudA').textContent='문 1 / '+R;$('#hudB').textContent='동전 0';
- $('#board').innerHTML='<div class="rwrap"><div class="rq" id="rq"></div><div class="road" id="road"><div class="rlanes"><button class="rl" data-l="0" aria-label="왼쪽 길"></button><button class="rl" data-l="1" aria-label="가운데 길"></button><button class="rl" data-l="2" aria-label="오른쪽 길"></button></div><div class="gates" id="gates"></div><div class="runner" id="runner">'+RUNNER+'</div></div><p class="rhelp">길을 누르면 그쪽으로 옮겨 가요</p></div>';
+ $('#board').innerHTML='<div class="rwrap"><div class="rq" id="rq"></div><div class="road" id="road"><div class="rlanes"><button class="rl" data-l="0" aria-label="왼쪽 길"></button><button class="rl" data-l="1" aria-label="가운데 길"></button><button class="rl" data-l="2" aria-label="오른쪽 길"></button></div><div class="gates" id="gates"></div><div class="runner hero legs" id="runner"></div></div><p class="rhelp">길을 누르면 그쪽으로 옮겨 가요</p></div>';
  var road=$('#road'),gates=$('#gates'),runner=$('#runner');
  function setLane(l){lane=l;runner.style.left=(16.6+33.3*l)+'%'}
- setLane(1);
+ setLane(1);heroMood('idle');
  document.querySelectorAll('.rl').forEach(function(b){b.onpointerdown=function(e){e.preventDefault();if(!cur.over)setLane(+b.dataset.l)}});
  cur.keyH=function(e){if(e.key==='ArrowLeft')setLane(Math.max(0,lane-1));else if(e.key==='ArrowRight')setLane(Math.min(2,lane+1))};
  function place(f){var y=f*72,sc=.45+.55*f;gates.style.top=y+'%';gates.style.transform='translateX(-50%) scale('+sc.toFixed(3)+')'}
@@ -958,8 +1186,8 @@ function startRun(){
   runBar(dur,function(){
    road.classList.add('stop');
    var g=gates.children[lane];
-   if(lane===ansLane){right++;coins+=1+Math.min(cur.combo,4);hit();g.classList.add('pass');$('#hudB').textContent='동전 '+coins;$('#msg').textContent='통과! 동전을 얻었어요';later(nextGate,650)}
-   else{g.classList.add('crash');gates.children[ansLane].classList.add('pass');runner.classList.remove('bump');void runner.offsetWidth;runner.classList.add('bump');runner.classList.add('bad');later(function(){runner.classList.remove('bad')},300);
+   if(lane===ansLane){right++;coins+=1+Math.min(cur.combo,4);hit();FX.coin();g.classList.add('pass');$('#hudB').textContent='동전 '+coins;$('#msg').textContent='통과! 동전을 얻었어요';later(nextGate,650)}
+   else{g.classList.add('crash');gates.children[ansLane].classList.add('pass');heroMood('sad',1000);runner.classList.remove('bump');void runner.offsetWidth;runner.classList.add('bump');runner.classList.add('bad');later(function(){runner.classList.remove('bad')},300);
     $('#msg').textContent='쿵! 정답 문은 다른 길이었어요';if(miss())return;later(nextGate,1100)}
   },place);
  }
@@ -1259,7 +1487,7 @@ function startCmp(){
 
 /* ---- 8. 집중 놀이 ---- */
 var AC=null;
-function beep(f){try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();var o=AC.createOscillator(),g=AC.createGain();o.frequency.value=f;o.connect(g);g.connect(AC.destination);g.gain.value=.08;o.start();o.stop(AC.currentTime+.12)}catch(e){}}
+function beep(f){if(!FXcfg.snd)return;try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();var o=AC.createOscillator(),g=AC.createGain();o.frequency.value=f;o.connect(g);g.connect(AC.destination);g.gain.value=.08;o.start();o.stop(AC.currentTime+.12)}catch(e){}}
 var SHK=['circle','square','tri','star','diamond'];
 function pic(s,c,size){return '<svg viewBox="0 0 100 100" aria-hidden="true"'+(size?' width="'+size+'" height="'+size+'"':'')+'>'+SHAPES[SHK[s]](COLS[c])+'</svg>'}
 function startFun(){
@@ -1429,16 +1657,18 @@ if(!(PS.cur&&useProfile(PS.cur)))P=null;
 renderHome();
 })();
 </script>
-<script>/*zoom-guard*/['gesturestart','gesturechange','gestureend'].forEach(function(e){document.addEventListener(e,function(x){x.preventDefault()})});var _lt=0;document.addEventListener('touchend',function(x){var n=Date.now();if(n-_lt<350)x.preventDefault();_lt=n},{passive:false});document.addEventListener('dblclick',function(x){x.preventDefault()});</script><script>/*brand*/(function(){var d=document.createElement('div');d.id='brandTag';d.textContent='제이홍의 학습게임';document.body.appendChild(d);function show(){d.classList.add('on');setTimeout(function(){d.classList.remove('on')},3500)}setTimeout(show,1200);setInterval(show,100000)})();</script><style>#ost{position:fixed;inset:0;z-index:90;pointer-events:none;display:none}#ost.on{display:block}#ost .bk{position:absolute;inset:0;background:#000;opacity:0;transition:opacity .15s}#ost.t3 .bk{opacity:.55}#ost.t2 .bk{opacity:.25}#ost svg{position:absolute;transform-origin:50% 100%}#ost.t1 svg{right:-4px;bottom:-4px;width:34vw;max-width:150px;animation:ostpeek 1s ease-out forwards}#ost.t2 svg{left:50%;bottom:0;width:62vw;max-width:290px;margin-left:-31vw;animation:ostrise .9s ease-out forwards}#ost.t3 svg{left:50%;bottom:0;width:96vw;max-width:460px;margin-left:-48vw;animation:ostbig 1.7s ease-out forwards}@keyframes ostpeek{0%{transform:translate(60%,60%) rotate(8deg)}25%,70%{transform:translate(0,0) rotate(-4deg)}100%{transform:translate(60%,60%)}}@keyframes ostrise{0%{transform:translateY(100%)}20%{transform:translateY(0) scale(1.05)}35%,75%{transform:translateY(0) rotate(-3deg)}55%{transform:translateY(0) rotate(3deg)}100%{transform:translateY(105%)}}@keyframes ostbig{0%{transform:translateY(100%) scale(.8)}12%{transform:translateY(0) scale(1.18)}25%{transform:translateY(0) scale(1.05) rotate(-4deg)}40%{transform:translateY(0) scale(1.15) rotate(4deg)}55%{transform:translateY(0) scale(1.05) rotate(-3deg)}75%{transform:translateY(0) scale(1.12)}100%{transform:translateY(105%) scale(1)}}#ost.t3 .bk{animation:ostflash .25s 3}@keyframes ostflash{50%{background:#900}}</style>
+<script>/*play-guard*/document.addEventListener('touchmove',function(e){if(!document.body.classList.contains('playing'))return;var a=document.getElementById('app');if(a.scrollHeight<=a.clientHeight+2)e.preventDefault()},{passive:false});</script>
+<script>/*zoom-guard*/['gesturestart','gesturechange','gestureend'].forEach(function(e){document.addEventListener(e,function(x){x.preventDefault()})});var _lt=0,_lx=0,_ly=0;document.addEventListener('touchend',function(x){var n=Date.now(),t=x.changedTouches&&x.changedTouches[0],cx=t?t.clientX:0,cy=t?t.clientY:0;if(n-_lt<300&&Math.abs(cx-_lx)<24&&Math.abs(cy-_ly)<24&&!(x.target.closest&&x.target.closest('#play')))x.preventDefault();_lt=n;_lx=cx;_ly=cy},{passive:false});document.addEventListener('dblclick',function(x){x.preventDefault()});</script><script>/*brand*/(function(){var d=document.createElement('div');d.id='brandTag';d.textContent='수리각 키즈';document.body.appendChild(d)})();</script><style>#ost{position:fixed;inset:0;z-index:90;pointer-events:none;display:none}#ost.on{display:block}#ost .bk{position:absolute;inset:0;background:#000;opacity:0;transition:opacity .15s}#ost.t3 .bk{opacity:.55}#ost.t2 .bk{opacity:.25}#ost svg{position:absolute;transform-origin:50% 100%}#ost.t1 svg{right:-4px;bottom:-4px;width:34vw;max-width:150px;animation:ostpeek 1s ease-out forwards}#ost.t2 svg{left:50%;bottom:0;width:62vw;max-width:290px;margin-left:-31vw;animation:ostrise .9s ease-out forwards}#ost.t3 svg{left:50%;bottom:0;width:96vw;max-width:460px;margin-left:-48vw;animation:ostbig 1.7s ease-out forwards}@keyframes ostpeek{0%{transform:translate(60%,60%) rotate(8deg)}25%,70%{transform:translate(0,0) rotate(-4deg)}100%{transform:translate(60%,60%)}}@keyframes ostrise{0%{transform:translateY(100%)}20%{transform:translateY(0) scale(1.05)}35%,75%{transform:translateY(0) rotate(-3deg)}55%{transform:translateY(0) rotate(3deg)}100%{transform:translateY(105%)}}@keyframes ostbig{0%{transform:translateY(100%) scale(.8)}12%{transform:translateY(0) scale(1.18)}25%{transform:translateY(0) scale(1.05) rotate(-4deg)}40%{transform:translateY(0) scale(1.15) rotate(4deg)}55%{transform:translateY(0) scale(1.05) rotate(-3deg)}75%{transform:translateY(0) scale(1.12)}100%{transform:translateY(105%) scale(1)}}#ost.t3 .bk{animation:ostflash .25s 3}@keyframes ostflash{50%{background:#900}}</style>
 <div id="ost"><div class="bk"></div><svg viewBox="0 0 200 300" xmlns="http://www.w3.org/2000/svg"><path d="M70 300 C60 200 90 150 98 118 L112 118 C116 160 150 210 150 300Z" fill="#3a2d2a"/><ellipse cx="100" cy="285" rx="80" ry="40" fill="#2a201e"/><path d="M82 125 C70 80 78 50 92 38 L112 38 C122 52 124 85 114 125Z" fill="#e7b9a0"/><ellipse cx="104" cy="40" rx="42" ry="34" fill="#e7b9a0"/><path d="M80 14 C84 0 92 6 90 16 M96 10 C100 -4 108 2 104 14 M112 14 C118 2 124 8 120 18" stroke="#3a2d2a" stroke-width="5" fill="none" stroke-linecap="round"/><circle cx="86" cy="36" r="17" fill="#fff"/><circle cx="124" cy="36" r="17" fill="#fff"/><circle cx="88" cy="38" r="8" fill="#c00"/><circle cx="122" cy="38" r="8" fill="#c00"/><circle cx="89" cy="38" r="3.5" fill="#000"/><circle cx="121" cy="38" r="3.5" fill="#000"/><path d="M66 22 L98 32 M144 22 L112 32" stroke="#2a201e" stroke-width="6" stroke-linecap="round"/><path d="M92 56 L150 52 L96 66Z" fill="#f0a020"/><path d="M92 70 L146 78 L94 64Z" fill="#d98510"/><path d="M96 66 L140 66" stroke="#700" stroke-width="3"/></svg></div>
 <script>/*ostrich*/(function(){var AC,hist=[],el=document.getElementById('ost'),hide=0;
-function ctx(){try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume()}catch(e){}return AC}
+function ctx(){if(window.FXcfg&&!FXcfg.snd)return null;try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume()}catch(e){}return AC}
 function tone(type,f1,f2,dur,vol,delay){var a=ctx();if(!a)return;try{var o=a.createOscillator(),g=a.createGain(),t=a.currentTime+(delay||0);o.type=type;o.frequency.setValueAtTime(f1,t);o.frequency.exponentialRampToValueAtTime(f2,t+dur);g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.001,t+dur);o.connect(g);g.connect(a.destination);o.start(t);o.stop(t+dur+.02)}catch(e){}}
-function vib(p){try{if(navigator.vibrate)navigator.vibrate(p)}catch(e){}}
+function vib(p){if(window.FXcfg&&!FXcfg.vib)return;try{if(navigator.vibrate)navigator.vibrate(p)}catch(e){}}
 function wrong(){var n=Date.now();hist=hist.filter(function(x){return n-x<12000});hist.push(n);var c=hist.length,t=c>=6?3:c>=3?2:1;
- if(t===1){tone('sine',260,150,.14,.05);vib(25)}
- else if(t===2){tone('sawtooth',420,110,.4,.12);tone('square',90,60,.4,.08);vib([80,40,80])}
- else{tone('sawtooth',520,70,.9,.28);tone('square',130,40,.9,.2);tone('sawtooth',300,80,.5,.2,.35);vib([200,60,200,60,300])}
+ /* 오답 소리는 FX.hurt(새 오디오 모듈)가 맡음. 여기서는 진동만 */
+ if(t===1){vib(25)}
+ else if(t===2){vib([80,40,80])}
+ else{vib([200,60,200,60,300])}
  el.className='on t'+t;clearTimeout(hide);hide=setTimeout(function(){el.className=''},t===3?1750:t===2?950:1050)}
 var mo=new MutationObserver(function(rs){for(var i=0;i<rs.length;i++){var r=rs[i],t=r.target;if(!t.classList)continue;var was=(r.oldValue||'').split(/\s+/);var bad=function(l){return l.indexOf('bad')>-1||l.indexOf('stage-flash-bad')>-1};if(!bad(was)&&bad(Array.prototype.slice.call(t.classList))){wrong();return}}});
 mo.observe(document.body,{attributes:true,attributeFilter:['class'],attributeOldValue:true,subtree:true})})();</script>
@@ -1456,5 +1686,33 @@ var h='<h3>게임별 안내 <small style="font-size:13px;font-family:var(--body)
 I.forEach(function(g){h+='<details><summary><span class="gn">'+g[1]+'</span><span class="gl">'+g[2]+'</span><span class="gm">'+g[3]+'</span></summary><div class="gd"><div><b>효과</b> '+g[4]+'</div><div><b>교과 연결</b> '+g[5]+'</div><div><b>학습 목표</b> '+g[6]+'</div></div></details>'});
 h+='<p class="gnote">집중력이 좋아진다고 보장하는 것은 아니에요. 놀이로 연습해 보는 구성이에요. 교과 기준은 2022 개정 교육과정 1~2학년군이에요.</p>';
 var d=document.createElement('div');d.id='ginfo';d.innerHTML=h;var c=document.querySelector('.cdet');if(c&&c.parentNode)c.parentNode.insertBefore(d,c)})();</script>
+<script>/*install-guide: 앱으로 설치 안내. 설치된 앱으로 열렸거나 '닫기'를 누르면 다시 안 보임*/(function(){
+var bar=document.getElementById('instBar'),body=document.getElementById('instBody'),KEY='focus-install-hide',deferred=null,mode='';
+var ua=navigator.userAgent||'';
+function standalone(){try{return window.matchMedia('(display-mode: standalone)').matches||window.matchMedia('(display-mode: fullscreen)').matches||navigator.standalone===true}catch(e){return false}}
+function hidden(){try{return localStorage.getItem(KEY)==='1'}catch(e){return false}}
+var isIOS=/iPhone|iPad|iPod/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1);
+var inApp=/KAKAOTALK|NAVER\(inapp|Instagram|FBAN|FBAV|FB_IAB|Line\/|DaumApps|everytimeApp|BAND\/|; wv\)/i.test(ua);
+var isKakao=/KAKAOTALK/i.test(ua);
+var SHARE='<svg class="sh" viewBox="0 0 24 24" aria-label="공유 버튼"><path d="M12 3v12M7 8l5-5 5 5" stroke="#2b7de9" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M5 11v9h14v-9" stroke="#2b7de9" stroke-width="2.2" fill="none" stroke-linejoin="round"/></svg>';
+function render(){
+ if(inApp){mode='inapp';body.innerHTML='<p>지금은 '+(isKakao?'카카오톡':'다른 앱')+' 안에서 열려 있어서 설치가 안 돼요. '+(isIOS?'사파리로':'크롬으로')+' 열어 주세요.</p>'+(isKakao?'<button class="ib" id="instGo">'+(isIOS?'사파리로':'크롬으로')+' 열기</button>':'<p>오른쪽 위나 아래의 메뉴(⋮ 또는 공유)에서 \'다른 브라우저로 열기\'를 눌러요.</p>');
+  var g=document.getElementById('instGo');if(g)g.onclick=function(){location.href='kakaotalk://web/openExternal?url='+encodeURIComponent(location.href)};return}
+ if(isIOS){mode='ios';body.innerHTML='<p>① 사파리 아래쪽(아이패드는 위쪽)의 공유 버튼 '+SHARE+' 을 눌러요.<br>② 목록을 내려 <b>\'홈 화면에 추가\'</b>를 눌러요.<br>③ 오른쪽 위 \'추가\'를 누르면 끝!</p>'+(/CriOS|FxiOS|EdgiOS/.test(ua)?'<p>크롬에서는 주소창 옆 공유 버튼에서 \'홈 화면에 추가\'를 찾아요.</p>':'');return}
+ if(deferred){mode='btn';body.innerHTML='<p>홈 화면에 아이콘이 생기고, 인터넷이 없어도 열려요.</p><button class="ib" id="instGo">앱으로 설치</button>';
+  document.getElementById('instGo').onclick=function(){var d=deferred;deferred=null;d.prompt();(d.userChoice||Promise.resolve({})).then(function(r){if(r&&r.outcome==='accepted')hideBar(true);else render()})};return}
+ mode='menu';body.innerHTML='<p>브라우저 메뉴(⋮)에서 <b>\'앱 설치\'</b> 또는 <b>\'홈 화면에 추가\'</b>를 눌러요.</p>';
+}
+function want(){if(standalone()||hidden())return false;var w=document.getElementById('who'),h=document.getElementById('home');return (w&&!w.hidden)||(h&&!h.hidden)}
+function sync(){var v=!want();if(bar.hidden!==v)bar.hidden=v}
+function hideBar(save){if(save){try{localStorage.setItem(KEY,'1')}catch(e){}}bar.hidden=true}
+document.getElementById('instX').onclick=function(){hideBar(true)};
+window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();deferred=e;render();sync()});
+window.addEventListener('appinstalled',function(){hideBar(true)});
+new MutationObserver(sync).observe(document.getElementById('app'),{attributes:true,attributeFilter:['hidden'],subtree:true});
+render();sync();
+window.FocusInstall={mode:function(){return mode},shown:function(){return !bar.hidden}};
+})();</script>
+<script src="hong-audio.js"></script>
 </body>
 </html>
