@@ -32,12 +32,42 @@ button{font:inherit;color:inherit;cursor:pointer}
 <body>
 <div id="app">
 
+<section id="who" class="screen" hidden>
+<style>
+.who h1{font-size:34px;text-align:center}
+.plist{display:flex;flex-direction:column;gap:10px}
+.prow2{display:flex;gap:8px;align-items:stretch}
+.pbtn{flex:1;background:var(--card);border:3px solid var(--line);border-radius:20px;padding:12px 16px;display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left}
+.pbtn b{font-family:var(--disp);font-weight:400;font-size:26px}
+.pbtn span{font-size:15px}
+.pedit{background:#f6fbff;border:2px solid var(--line);border-radius:16px;font-size:14px;padding:0 10px}
+.pin{font:inherit;font-size:24px;padding:10px 14px;border:3px solid var(--line);border-radius:16px;width:100%;box-sizing:border-box;font-family:var(--disp)}
+.tierb{border:3px solid var(--line);background:#f6fbff;border-radius:18px;padding:12px 6px;font-family:var(--disp);font-size:22px;display:flex;flex-direction:column;align-items:center;gap:2px}
+.tierb small{font-family:var(--body);font-size:13px}
+.tierb[aria-pressed="true"]{border-color:var(--blue);background:#e3f0ff}
+.pdel{background:none;border:0;color:var(--red);font-size:14px;align-self:center}
+</style>
+<h1>집중 탐험대</h1>
+<div class="panel" id="pPick"><h2>누가 탐험할까요?</h2><div class="plist" id="plist"></div><button class="big alt" id="pNew">+ 새 탐험가</button></div>
+<div class="panel" id="pForm" hidden><h2 id="pfTitle">새 탐험가</h2>
+<p class="lab">이름</p><input class="pin" id="pName" maxlength="8" autocomplete="off" placeholder="이름을 써요">
+<p class="lab">수준 (처음 한 번만 골라요)</p><div class="lv" id="pTier"></div>
+<p class="note">레벨 5가 되면 한 수준, 레벨 10이 되면 또 한 수준이 저절로 올라가요.</p>
+<button class="big" id="pSave">탐험 시작!</button><button class="pdel" id="pDel" hidden>이 탐험가 지우기</button><button class="back" id="pCancel" style="align-self:center">취소</button></div>
+</section>
+
 <section id="home" class="screen">
 <style>
 .top{display:flex;align-items:center;justify-content:space-between;gap:12px}
 .top h1{font-size:34px}
 .total{background:var(--card);border:2px solid var(--line);border-radius:999px;padding:4px 14px;font-family:var(--disp);font-size:20px;display:flex;gap:6px;align-items:center}
 .lead{margin:0;font-size:17px}
+.pchip{background:var(--card);border:3px solid var(--line);border-radius:20px;padding:10px 14px;display:grid;grid-template-columns:1fr auto;gap:2px 10px;align-items:center;text-align:left;width:100%}
+.pchip b{font-family:var(--disp);font-weight:400;font-size:24px}
+.pchip .tg{font-size:14px;background:#e1f6e8;color:#1d7a43;border-radius:999px;padding:0 10px;font-weight:700}
+.pchip .xp{grid-column:1/3;height:10px;background:#e5eef7;border-radius:99px;overflow:hidden}
+.pchip .xp i{display:block;height:100%;background:var(--accent);border-radius:99px}
+.pchip small{grid-column:1/3;font-size:13px;color:#4d6680}
 .cards{display:grid;gap:12px}
 .gcard{background:var(--card);border:3px solid var(--line);border-radius:22px;padding:14px;display:grid;grid-template-columns:72px 1fr;gap:14px;align-items:center;text-align:left;width:100%;transition:transform .12s,border-color .12s}
 .gcard:hover,.gcard:focus-visible{border-color:var(--blue);transform:translateY(-2px)}
@@ -68,6 +98,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .ctab th,.ctab td{border-bottom:1px solid var(--line);padding:5px 6px;text-align:left;vertical-align:top}
 </style>
 <div class="top"><h1>집중 탐험대</h1><div class="total" aria-label="모은 별"><svg width="22" height="22" viewBox="0 0 24 24"><polygon fill="var(--accent)" points="12,1.8 15,8.6 22.4,9.3 16.8,14.2 18.5,21.5 12,17.7 5.5,21.5 7.2,14.2 1.6,9.3 9,8.6"/></svg><span id="totalStars">0</span></div></div>
+<button class="pchip" id="pchip" aria-label="탐험가 바꾸기"></button>
 <div class="mission" id="mission"></div>
 <p class="lead">여러 가지 게임으로 눈과 마음을 모으고, 수 감각도 함께 길러요. 한 판은 1분 안쪽이에요.</p>
 <div class="cards">
@@ -107,6 +138,12 @@ button{font:inherit;color:inherit;cursor:pointer}
 .lvb small{font-family:var(--body);font-size:13px;line-height:1.3;text-align:center}
 .lvb[aria-pressed="true"]{border-color:var(--blue);background:#e3f0ff}
 .stars{display:flex;gap:2px}
+.slist{display:flex;flex-direction:column;gap:10px}
+.sbtn{background:#f6fbff;border:3px solid var(--line);border-radius:18px;padding:10px 14px;display:grid;grid-template-columns:1fr auto;gap:2px 8px;text-align:left;align-items:center}
+.sbtn b{font-family:var(--disp);font-weight:400;font-size:21px}
+.sbtn small{font-size:13px;color:#4d6680}
+.sbtn .go{grid-row:1/3;grid-column:2;font-family:var(--disp);font-size:22px;color:var(--blue)}
+.sbtn:active{transform:translateY(2px)}
 .big{background:var(--accent);color:var(--accent-ink);border:0;border-radius:20px;padding:16px;font-family:var(--disp);font-size:28px;box-shadow:0 5px 0 #c98f00}
 .big:active{transform:translateY(3px);box-shadow:0 2px 0 #c98f00}
 .big.alt{background:#e3f0ff;color:var(--ink);box-shadow:0 5px 0 var(--line)}
@@ -114,13 +151,9 @@ button{font:inherit;color:inherit;cursor:pointer}
 <button class="back" id="backHome">← 처음으로</button>
 <div class="panel">
 <h2 id="introTitle"></h2>
-<div id="topicBox"><p class="lab">주제</p><div class="tchips" id="topicRow"></div></div>
-<div id="optBox"><p class="lab" id="optLab"></p><div class="tchips" id="optRow"></div></div>
-<p id="introText"></p>
+<p class="lab" style="font-size:16px">누르면 바로 시작해요 · <span id="introTier"></span></p>
+<div class="slist" id="stageList"></div>
 <div class="curbox" id="curBox"></div>
-<div><p class="lab">단계</p></div>
-<div class="lv" id="lvRow"></div>
-<button class="big" id="startBtn">시작!</button>
 </div>
 </section>
 
@@ -131,7 +164,20 @@ button{font:inherit;color:inherit;cursor:pointer}
 .quit{background:var(--card);border:2px solid var(--line);border-radius:999px;padding:2px 14px;font-size:16px}
 .msg{text-align:center;min-height:30px;font-family:var(--disp);font-size:22px;text-wrap:balance}
 .board{flex:1;display:flex;align-items:center;justify-content:center;min-height:0}
-.bar{height:12px;background:#d5e9fa;border-radius:99px;overflow:hidden}
+.tophud{position:sticky;top:0;z-index:5;background:var(--bg);display:flex;flex-direction:column;gap:6px;padding-bottom:4px}
+.hearts{display:flex;gap:4px}
+.hearts svg{width:30px;height:30px;transition:transform .2s}
+.hearts svg.lost{animation:hlost .5s}
+@keyframes hlost{40%{transform:scale(1.5) rotate(-12deg)}}
+.hud2{display:flex;justify-content:space-between;align-items:center;gap:8px;font-family:var(--disp);font-size:17px}
+.hud2 .pill{font-size:17px}
+.tiertag{font-size:14px;font-family:var(--body);font-weight:700;color:#1d7a43}
+.score{min-width:84px}
+.bar.low i{background:var(--red)}
+.pop{position:fixed;left:50%;top:34%;transform:translate(-50%,0);font-family:var(--disp);font-size:30px;color:var(--accent-ink);background:var(--accent);border-radius:999px;padding:2px 18px;opacity:0;pointer-events:none;z-index:60}
+.pop.on{animation:popup .8s ease-out}
+@keyframes popup{0%{opacity:0;transform:translate(-50%,10px) scale(.8)}20%{opacity:1;transform:translate(-50%,0) scale(1.1)}80%{opacity:1}100%{opacity:0;transform:translate(-50%,-30px)}}
+.bar{height:16px;background:#d5e9fa;border-radius:99px;overflow:hidden}
 .bar i{display:block;height:100%;width:100%;background:var(--blue);transform-origin:left;border-radius:99px}
 .ngrid{display:grid;gap:10px;width:100%;max-width:460px}
 .ncell{aspect-ratio:1;border-radius:20px;border:3px solid var(--line);background:var(--card);font-family:var(--disp);font-size:clamp(28px,9vw,44px);color:var(--ink);transition:background .15s,transform .15s}
@@ -190,11 +236,61 @@ button{font:inherit;color:inherit;cursor:pointer}
 .hbtn svg{width:100%;height:100%}
 .hbtn.bad{animation:shake .3s}
 .hbtn.good{outline:4px solid var(--green);border-radius:50%}
+.resrec{display:flex;flex-direction:column;gap:6px;font-family:var(--disp);font-size:20px}
+.resrec .up{background:#fff3d1;border-radius:14px;padding:6px 10px;color:var(--accent-ink)}
+
+.mfield{width:100%;max-width:460px;display:flex;flex-direction:column;gap:10px}
+.mpath{position:relative;height:min(46vh,340px);background:linear-gradient(#d9f0d0,#bfe3b0);border:3px solid #a8d39a;border-radius:22px 22px 0 0;overflow:hidden}
+.monster{position:absolute;left:50%;top:0;transform:translateX(-50%);width:150px;display:flex;flex-direction:column;align-items:center;transition:opacity .3s}
+.monster{width:250px}.monster .mbody{width:110px;animation:wob .6s infinite alternate}
+.monster.boss .mbody{width:150px}
+@keyframes wob{to{transform:translateY(3px) rotate(2deg)}}
+.monster .mq{margin-top:-26px;position:relative;background:#fff;border-radius:14px;padding:2px 10px;font-family:var(--disp);font-size:24px;white-space:nowrap;box-shadow:0 2px 0 rgba(0,0,0,.15);max-width:240px}
+.mhp{display:flex;gap:4px;margin-top:2px}.mhp i{width:18px;height:8px;border-radius:4px;background:#e5484d}
+.monster.boom{animation:boom .6s forwards}
+@keyframes boom{50%{transform:translateX(-50%) scale(1.3);filter:brightness(2)}100%{transform:translateX(-50%) scale(0);opacity:0}}
+.monster.ouch{animation:ouch .3s 2}
+@keyframes ouch{50%{transform:translateX(-46%)}}
+.castle{height:46px;margin-top:-10px}.castle svg{width:100%;height:100%}
+.castle.hitc{animation:shake .4s}
+.mfield .popts .popt{height:72px;font-size:30px}
+.pzrow{display:inline-flex;gap:1px;align-items:center}.pzrow svg{width:22px;height:22px}.pzrow b{font-size:22px;color:var(--blue)}
+.pzclk{display:inline-block;width:86px;height:86px}.pzclk svg{width:100%;height:100%}
+.monster .mq .pzclk{width:64px;height:64px}
+.pzclue{font-size:16px;white-space:normal;display:block;max-width:220px;text-align:center;line-height:1.3}
+.pzt{font-size:24px}
+.popt svg{max-height:60px}
+.rwrap{width:100%;max-width:460px;display:flex;flex-direction:column;gap:8px;align-items:center}
+.rq{background:var(--card);border:3px solid var(--accent);border-radius:18px;padding:6px 14px;display:flex;flex-direction:column;align-items:center;font-family:var(--disp);min-height:64px;justify-content:center}
+.rqa{font-size:16px;color:#4d6680}.rqs{font-size:30px;line-height:1.2}
+.road{position:relative;width:100%;height:min(52vh,400px);border-radius:22px;overflow:hidden;background:#a7d47f;clip-path:polygon(28% 0,72% 0,100% 100%,0 100%)}
+.road::before{content:'';position:absolute;inset:0;background:repeating-linear-gradient(180deg,#c9a36b 0 40px,#bf9960 40px 80px);animation:roadmv .5s linear infinite}
+.road.stop::before{animation-play-state:paused}
+@keyframes roadmv{to{background-position:0 80px}}
+.rlanes{position:absolute;inset:0;display:grid;grid-template-columns:1fr 1fr 1fr;z-index:1}
+.rl{background:none;border:0;border-left:3px dashed rgba(255,255,255,.6)}.rl:first-child{border-left:0}
+.gates{position:absolute;left:50%;top:0;width:100%;display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;transform-origin:50% 0;z-index:2;pointer-events:none;padding:0 4px;box-sizing:border-box}
+.gate{background:#fff;border:4px solid #8e5cd9;border-radius:16px 16px 4px 4px;height:70px;display:flex;align-items:center;justify-content:center;font-family:var(--disp);font-size:32px;transition:opacity .3s}
+.gate svg{width:52px;height:52px}
+.gate.pass{border-color:var(--green);background:#d7f3e0}
+.gate.crash{border-color:var(--red);background:#ffe1e1}
+.runner{position:absolute;bottom:4%;width:64px;transform:translateX(-50%);transition:left .15s;z-index:3;pointer-events:none}
+.runner svg{width:100%}
+.road:not(.stop) .runner .lg1{animation:leg .3s infinite alternate}.road:not(.stop) .runner .lg2{animation:leg .3s infinite alternate-reverse}
+@keyframes leg{to{transform:translateY(-6px)}}
+.runner.bump{animation:shake .35s}
+.rhelp{margin:0;font-size:14px;color:#4d6680}
+.newg{border-color:var(--accent)}
+.nbadge{font-family:var(--body);font-size:12px;background:var(--accent);color:var(--accent-ink);border-radius:999px;padding:1px 8px;vertical-align:4px}
 .mstrip{text-align:center;background:var(--accent);color:var(--accent-ink);border-radius:999px;font-family:var(--disp);font-size:16px;padding:2px 12px}
 </style>
+<div class="tophud">
+<div class="hud"><button class="quit" id="quitBtn">그만</button><div class="hearts" id="hearts" aria-label="목숨"></div><span class="pill score" id="hudS">0점</span></div>
+<div class="bar" id="barWrap" aria-label="남은 시간"><i id="barI"></i></div>
+<div class="hud2"><span class="pill" id="hudA"></span><span class="tiertag" id="tierTag"></span><span class="pill" id="hudB"></span></div>
+</div>
 <div class="mstrip" id="mstrip" hidden></div>
-<div class="hud"><button class="quit" id="quitBtn">그만하기</button><span class="pill" id="hudA"></span><span class="pill" id="hudB"></span></div>
-<div class="bar" id="barWrap" aria-hidden="true"><i id="barI"></i></div>
+<div class="pop" id="pop" aria-hidden="true"></div>
 <div class="msg" id="msg" aria-live="polite"></div>
 <div class="board" id="board"></div>
 </section>
@@ -204,6 +300,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 <h2 id="resTitle"></h2>
 <div class="stars" id="resStars" style="justify-content:center;gap:8px"></div>
 <p id="resText"></p>
+<div class="resrec" id="resRec"></div>
 <button class="big" id="againBtn">한 번 더</button>
 <button class="big alt" id="homeBtn">다른 게임 고르기</button>
 </div>
@@ -484,14 +581,76 @@ var Core=(function(){
 (function(){
 var $=function(s){return document.querySelector(s)};
 var rnd=Core.rnd,pick=Core.pick,shuffle=Core.shuffle;
-var STORE='focus-explorer-v2', save={};
-try{save=JSON.parse(localStorage.getItem(STORE)||'{}')}catch(e){save={}}
-function persist(){try{localStorage.setItem(STORE,JSON.stringify(save))}catch(e){}}
+/* 탐험가(프로필): 이름, 처음 고른 수준(tier0), 경험치(xp), 별·최고 기록(save), 오늘의 미션(M). 모두 이 기기 브라우저에만 저장 */
+var PKEY='focus-explorer-profiles',PS={cur:null,list:[]},P=null,save={},M={week:1,done:{}};
+try{var ps0=JSON.parse(localStorage.getItem(PKEY)||'null');if(ps0&&ps0.list)PS=ps0}catch(e){}
+function persist(){try{localStorage.setItem(PKEY,JSON.stringify(PS))}catch(e){}}
+function mpersist(){persist()}
+function useProfile(id){var f=null;PS.list.forEach(function(p){if(p.id===id)f=p});if(!f)return false;P=f;PS.cur=id;save=P.save;M=P.M;if(!(M.week>=1&&M.week<=26))M.week=1;persist();return true}
+function newProfile(name,tier){
+ var p={id:'p'+Date.now(),name:name,tier0:tier,xp:0,save:{},M:{week:1,done:{}}};
+ if(!PS.migrated){ /* 예전 판(focus-v4) 기록은 첫 탐험가에게 옮겨 준다 */
+  try{var o=JSON.parse(localStorage.getItem('focus-explorer-v2')||'null');if(o)p.save=o}catch(e){}
+  try{var mm=JSON.parse(localStorage.getItem('focus-explorer-mission')||'null');if(mm&&mm.done)p.M=mm}catch(e){}
+  PS.migrated=1}
+ PS.list.push(p);useProfile(p.id);return p}
+/* 레벨과 수준: 맞힐 때마다 경험치 1. 레벨 n에서 n+1까지 30×n 이 필요. 레벨 5·10에서 수준이 하나씩 저절로 오른다 */
+var TIERS=[{n:'새싹',d:'쉬움'},{n:'나무',d:'보통'},{n:'숲',d:'어려움'}];
+function lvInfo(xp){var n=1;while(xp>=30*n){xp-=30*n;n++}return {lv:n,cur:xp,need:30*n}}
+function tierAt(t0,xp){var l=lvInfo(xp).lv;return Math.min(2,t0+(l>=10?2:l>=5?1:0))}
+function tierNow(){return P?tierAt(P.tier0,P.xp):0}
+function tierName(t){return TIERS[t].n+' 수준('+TIERS[t].d+')'}
 function key(g,t,l){return g+':'+t+':'+l}
 function getStars(g,t,l){return save[key(g,t,l)]||0}
 var STAR='<svg width="__S__" height="__S__" viewBox="0 0 24 24"><polygon fill="__C__" points="12,1.8 15,8.6 22.4,9.3 16.8,14.2 18.5,21.5 12,17.7 5.5,21.5 7.2,14.2 1.6,9.3 9,8.6"/></svg>';
 function starSvg(on,size){return STAR.replace(/__S__/g,size).replace('__C__',on?'#ffb400':'#cfe0ee')}
 function starRow(n,size){var h='';for(var i=1;i<=3;i++)h+=starSvg(i<=n,size);return h}
+
+/* ===== 퍼즐 꽂기 틀 =====
+ 새 퍼즐은 PUZ.add({...}) 한 번이면 '몬스터 막기'와 '세 갈래 달리기'에 함께 나온다.
+ make(수준 0~2) 가 돌려줄 것:
+   ask     : 위에 띄울 짧은 말 (예: '답은?')
+   show    : 몬스터 몸·문제판에 보일 내용 (글자나 SVG)
+   options : [{v:값, html:보일 모양}, ...] 3~4개, 값은 서로 달라야 함
+   answer  : 정답 값 (options 가운데 하나)
+   check   : 정답을 다른 방법으로 다시 확인한 결과 (true 여야 씀)
+ std: 화면 '교과 연결'에 보일 한 줄 */
+var PUZ={list:[],add:function(p){this.list.push(p)},get:function(id){for(var i=0;i<this.list.length;i++)if(this.list[i].id===id)return this.list[i];return this.list[0]},
+ make:function(src,lvl){for(var t=0;t<30;t++){var q=src.make(lvl);if(q&&q.check&&q.options.some(function(o){return o.v===q.answer}))return q}return q}};
+function numOpts(ans,arr){return arr.map(function(v){return {v:v,html:String(v)}})}
+function nearOpts(ans,lo,hi,n){var c=[ans],d=[1,-1,2,-2,3,-3,4,-4,5,-5],i;d=Core.shuffle(d.slice(0,6)).concat(d.slice(6));for(i=0;i<d.length&&c.length<n;i++){var v=ans+d[i];if(v>=lo&&v<=hi&&c.indexOf(v)<0)c.push(v)}return Core.shuffle(c)}
+[['add9','합이 9 이하 덧셈','[2수01-05·06]'],['sub9','한 자리 뺄셈','[2수01-05·06]'],['add2','(몇십몇)+(몇)','[2수01-06]'],['sub2','(몇십몇)−(몇)','[2수01-06]'],['three','세 수 계산','[2수01-08], □ 식은 2학년 맛보기'],['carry','받아올림 있는 덧셈','[2수01-06]'],['borrow','받아내림 있는 뺄셈','[2수01-06]']].forEach(function(c){
+ PUZ.add({id:c[0],name:c[1],std:'수와 연산 '+c[2],make:function(l){var q=Core.calcQ(c[0],l);return {ask:q.text.indexOf('□')>=0?'□에 들어갈 수는?':'답은?',show:q.text.replace(' = ?',''),options:numOpts(q.answer,q.options),answer:q.answer,check:q.check}}})});
+PUZ.add({id:'next',name:'수의 순서 (앞·뒤의 수)',std:'수와 연산 [2수01-01] 수의 순서',make:function(l){
+ var hi=[9,50,100][l],fw=Math.random()<.5,n=Core.rnd(fw?(l===0?0:1):(l===0?1:2),fw?hi-1:hi),ans=fw?n+1:n-1;
+ return {ask:n+(fw?' 바로 뒤의 수는?':' 바로 앞의 수는?'),show:fw?n+' 뒤는?':n+' 앞은?',options:numOpts(ans,nearOpts(ans,0,100,4)),answer:ans,check:fw?ans-n===1:n-ans===1}}});
+PUZ.add({id:'mk10',name:'10 만들기·가르기',std:'수와 연산 [2수01-04] 가르기와 모으기',make:function(l){
+ var g=l===0?10:Core.rnd(5,10),a=Core.rnd(1,g-1),ans=g-a,text=(l===2&&Math.random()<.5)?'□ + '+a+' = '+g:a+' + □ = '+g;
+ var hits=[];for(var x=0;x<=10;x++){if((text.indexOf('□ +')===0?x+a:a+x)===g)hits.push(x)}
+ return {ask:'□에 들어갈 수는?',show:text,options:numOpts(ans,nearOpts(ans,0,10,4)),answer:ans,check:hits.length===1&&hits[0]===ans}}});
+PUZ.add({id:'big',name:'가장 큰 수 찾기',std:'수와 연산 [2수01-03] 수의 크기 비교',make:function(l){
+ var hi=[9,50,100][l],small=Math.random()<.5&&l>0,v=[];while(v.length<4){var x=Core.rnd(l===0?0:1,hi);if(v.indexOf(x)<0)v.push(x)}
+ var ans=small?Math.min.apply(null,v):Math.max.apply(null,v),m=v[0];v.forEach(function(x){if(small?x<m:x>m)m=x});
+ return {ask:small?'가장 작은 수는?':'가장 큰 수는?',show:small?'작은 수?':'큰 수?',options:numOpts(ans,v),answer:ans,check:m===ans}}});
+PUZ.add({id:'even',name:'짝수·홀수',std:'수와 연산 [2수01-01] 짝수와 홀수',make:function(l){
+ var hi=[20,50,99][l],ev=Math.random()<.5,v=[],ans;
+ do{ans=Core.rnd(1,hi)}while((ans%2===0)!==ev);v.push(ans);
+ while(v.length<4){var x=Core.rnd(1,hi);if((x%2===0)!==ev&&v.indexOf(x)<0)v.push(x)}
+ var d='02468'.indexOf(String(ans).slice(-1))>=0;
+ return {ask:(ev?'짝수':'홀수')+'는?',show:ev?'짝수?':'홀수?',options:numOpts(ans,Core.shuffle(v)),answer:ans,check:d===ev}}});
+PUZ.add({id:'patn',name:'수 규칙',std:'변화와 관계 [2수02-01] 수의 배열 규칙',make:function(l){
+ var q=Core.pattern(l,0,'num');return {ask:'?에 들어갈 수는?',show:q.shown.join(', ')+', ?',options:numOpts(q.answer,q.options),answer:q.answer,check:q.check}}});
+PUZ.add({id:'pats',name:'모양 규칙',std:'변화와 관계 [2수02-01] 무늬의 규칙',make:function(l){
+ var q=Core.pattern(l,0,'shape');return {ask:'다음에 올 모양은?',show:'<span class="pzrow">'+q.shown.map(function(v){return iconSvg(v)}).join('')+'<b>?</b></span>',options:q.options.slice(0,4).map(function(v){return {v:v,html:iconSvg(v)}}),answer:q.answer,check:q.check}}});
+PUZ.add({id:'clock',name:'시계 보기',std:'도형과 측정 [2수03-07] 몇 시, 몇 시 30분',make:function(l){
+ var lv=Math.min(l,1),t=Core.clockTarget(lv),c=[t],g=0;
+ while(c.length<4&&g++<200){var n=Core.clockNon(t,lv);if(!c.some(function(x){return Core.sameT(x,n)}))c.push(n)}
+ var opts=Core.shuffle(c),k=function(x){return x.h*100+x.m};
+ return {ask:'시계가 가리키는 시각은?',show:'<span class="pzclk">'+clockSvg(t.h,t.m)+'</span>',options:opts.map(function(x){return {v:k(x),html:'<span class="pzt">'+timeText(x)+'</span>'}}),answer:k(t),check:Core.clockOK(t)&&c.length===4}}});
+PUZ.add({id:'solid',name:'입체 모양 특징',std:'도형과 측정 [2수03-01] 상자, 둥근 기둥, 공 모양',make:function(l){
+ var q=Core.solidClue(l);return {ask:'어떤 모양일까요?',show:'<span class="pzclue">'+q.clue+'</span>',options:q.options.map(function(t){return {v:t,html:solidSvg(t,SFIX[t],0)}}),answer:q.answer,check:q.check}}});
+window.FocusPUZ=PUZ; // 밖에서 퍼즐을 확인·추가할 때 쓰는 이름
+function puzOpts(){return PUZ.list.map(function(p){return {id:p.id,name:p.name}})}
 
 var LEVELS=['쉬움','보통','어려움'];
 var GAMES={
@@ -520,17 +679,17 @@ var GAMES={
    std:{area:'도형과 측정',codes:'2수03-07',what:'시계를 보고 시각 읽기. 1학년은 몇 시, 몇 시 30분이에요.'}}]},
  calc:{name:'계산 반응',topics:[
   {id:'main',name:'덧셈·뺄셈',text:'식을 보고 알맞은 답을 눌러요. 10문제예요. 시간이 줄어들기 전에 눌러요.',sub:['쉬운 수, 10초','보통 수, 8초','어려운 수, 6초'],
-   opts:{label:'계산',list:[{id:'add9',name:'합이 9 이하 덧셈'},{id:'sub9',name:'한 자리 뺄셈'},{id:'add2',name:'(몇십몇)+(몇), 받아올림 없음'},{id:'sub2',name:'(몇십몇)−(몇), 받아내림 없음'},{id:'three',name:'세 수 계산, □가 있는 식'},{id:'carry',name:'받아올림이 있는 덧셈'},{id:'borrow',name:'받아내림이 있는 뺄셈'}]},
-   std:{area:'수와 연산',codes:'2수01-05~09',what:'덧셈과 뺄셈 계산. 받아올림, 받아내림, 세 수 계산, □가 있는 식까지 이어져요. 세부 성취기준 번호는 고시 원문과 대조가 필요해요.'}}]},
+   opts:{label:'계산',list:[{id:'add9',name:'합이 9 이하 덧셈'},{id:'sub9',name:'한 자리 뺄셈'},{id:'add2',name:'(몇십몇)+(몇), 받아올림 없음'},{id:'sub2',name:'(몇십몇)−(몇), 받아내림 없음'},{id:'three',name:'세 수 계산, □가 있는 식(2학년 맛보기)'},{id:'carry',name:'받아올림이 있는 덧셈'},{id:'borrow',name:'받아내림이 있는 뺄셈'}]},
+   std:{area:'수와 연산',codes:'2수01-05·06·08',what:'덧셈과 뺄셈의 뜻과 계산, 세 수의 덧셈과 뺄셈. 받아올림, 받아내림까지 이어져요. □가 있는 식은 2학년 [2수01-09]를 미리 맛보는 문제예요.'}}]},
  solid:{name:'입체 모양 찾기',topics:[
   {id:'find',name:'모양 찾기',text:'말한 모양을 모두 찾아서 눌러요. 상자 모양, 둥근 기둥 모양, 공 모양이 나와요. 6번이에요.',sub:['6개 중에서, 모양마다 색이 같아요','9개 중에서, 색이 섞여요','9개 중에서, 길쭉하거나 누워 있어요'],
-   std:{area:'도형과 측정',codes:'2수03-01',what:'상자(직육면체), 둥근 기둥(원기둥), 공(구) 모양을 찾기. 성취기준 번호는 고시 원문과 대조가 필요해요.'}},
+   std:{area:'도형과 측정',codes:'2수03-01',what:'상자(직육면체), 둥근 기둥(원기둥), 공(구) 모양을 찾기.'}},
   {id:'clue',name:'특징 맞히기',text:'모양의 특징을 읽고 어떤 모양인지 눌러요. 8문제예요.',sub:['16초','12초','9초'],
-   std:{area:'도형과 측정',codes:'2수03-01',what:'상자, 둥근 기둥, 공 모양의 특징(평평한 면, 둥근 면, 굴러감)을 알기. 성취기준 번호는 고시 원문과 대조가 필요해요.'}}]},
+   std:{area:'도형과 측정',codes:'2수03-01',what:'상자, 둥근 기둥, 공 모양의 특징(평평한 면, 둥근 면, 굴러감)을 알기.'}}]},
  cmp:{name:'비교하기',topics:[
   {id:'main',name:'길이·무게·넓이·양',text:'두 가지를 비교해서 말한 쪽을 눌러요. 8문제예요.',sub:['차이가 아주 커요','차이가 보통이에요','차이가 작아요'],
    opts:{label:'비교할 것',list:[{id:'len',name:'길이'},{id:'hei',name:'높이'},{id:'area',name:'넓이'},{id:'wgt',name:'무게 (시소)'},{id:'cap',name:'담을 수 있는 양'},{id:'mix',name:'섞어서'}]},
-   std:{area:'도형과 측정',codes:'',what:'길이, 높이, 무게, 넓이, 담을 수 있는 양을 직접 비교하기. 성취기준 번호는 확인 전이에요.'}}]},
+   std:{area:'도형과 측정',codes:'2수03-06',what:'길이, 높이, 무게, 넓이, 담을 수 있는 양을 직접 비교하고 \'더 길다, 더 무겁다\'처럼 말하기 (1학년 1학기 비교하기 단원).'}}]},
  fun:{name:'집중 놀이',topics:[
   {id:'pair',name:'짝 맞추기',text:'카드를 두 장씩 뒤집어서 같은 그림을 찾아요. 어디에 무슨 그림이 있었는지 기억해요.',sub:['3쌍','4쌍','6쌍'],
    std:{area:'집중력 훈련',codes:'',what:'수학 성취기준과 직접 이어지는 주제는 아니에요. 보고 기억하는 힘(작업 기억)을 길러요.'}},
@@ -545,12 +704,16 @@ var GAMES={
    opts:{label:'규칙',list:[{id:'shape',name:'모양 규칙'},{id:'num',name:'수 규칙'},{id:'mix',name:'섞어서'}]},
    std:{area:'변화와 관계',codes:'2수02-01',what:'물체, 무늬, 수의 배열에서 반복되거나 늘어나는 규칙 찾기.'}}]}
 };
+GAMES.mon={name:'숫자 몬스터 막기',puz:true,topics:[{id:'main',name:'몬스터 막기',text:'몬스터가 성으로 걸어와요. 몬스터 몸에 있는 문제를 풀고 정답을 누르면 몬스터가 펑! 사라져요. 성에 닿거나 틀리면 하트가 줄어요. 마지막에는 대장 몬스터가 나와요.',sub:['천천히 걸어와요','조금 빨라요','빨리 달려와요'],
+ opts:{label:'문제',list:puzOpts()},std:{area:'고른 문제에 따라 달라요',codes:'',what:''}}]};
+GAMES.run={name:'세 갈래 달리기',puz:true,topics:[{id:'main',name:'달리기',text:'탐험가가 세 갈래 길을 달려요. 위의 문제를 보고, 정답이 적힌 문이 있는 길을 눌러 옮겨 가요. 문을 통과하면 동전을 얻어요.',sub:['천천히 달려요','조금 빨라요','아주 빨라요'],
+ opts:{label:'문제',list:puzOpts()},std:{area:'고른 문제에 따라 달라요',codes:'',what:''}}]};
 function variants(t){return t.opts?t.opts.list.map(function(o){return t.id+':'+o.id}):[t.id]}
 function vkey(g,t,o,l){return g+':'+(t.opts?t.id+':'+t.opts.list[o].id:t.id)+':'+l}
-var cur={game:null,topic:0,opt:0,level:0,timers:[],raf:0,mission:null};
+var cur={game:null,topic:0,opt:0,level:0,timers:[],raf:0,mission:null,lives:3,maxLives:3,score:0,combo:0,over:false,xp0:0};
 function clearTimers(){cur.timers.forEach(clearTimeout);cur.timers=[];cancelAnimationFrame(cur.raf)}
 function later(fn,ms){var t=setTimeout(fn,ms);cur.timers.push(t);return t}
-function show(id){['home','intro','play','result'].forEach(function(s){$('#'+s).hidden=(s!==id)});window.scrollTo(0,0)}
+function show(id){['who','home','intro','play','result'].forEach(function(s){$('#'+s).hidden=(s!==id)});window.scrollTo(0,0)}
 function curTopic(){return GAMES[cur.game].topics[cur.topic]}
 
 (function(){
@@ -559,76 +722,144 @@ function curTopic(){return GAMES[cur.game].topics[cur.topic]}
   ['fun','집중 놀이','짝 맞추기, 기억, 박자, 숨은 그림','<svg viewBox="0 0 72 72" aria-hidden="true"><rect x="4" y="4" width="64" height="64" rx="16" fill="#fff0f6"/><rect x="12" y="12" width="20" height="20" rx="5" fill="#e5484d"/><rect x="40" y="12" width="20" height="20" rx="5" fill="#27ae60"/><rect x="12" y="40" width="20" height="20" rx="5" fill="#2b7de9"/><rect x="40" y="40" width="20" height="20" rx="5" fill="#ffb400"/></svg>'],
   ['cmp','비교하기','길이, 무게, 넓이, 담는 양','<svg viewBox="0 0 72 72" aria-hidden="true"><rect x="4" y="4" width="64" height="64" rx="16" fill="#fdeedd"/><rect x="14" y="20" width="44" height="10" rx="5" fill="#2b7de9"/><rect x="14" y="40" width="28" height="10" rx="5" fill="#e5484d"/></svg>']];
  var box=document.querySelector('#home .cards');
+ var NEWG=[['run','세 갈래 달리기','정답 문이 있는 길로 달려요','<svg viewBox="0 0 72 72" aria-hidden="true"><rect x="4" y="4" width="64" height="64" rx="16" fill="#ffe9c7"/><polygon points="28,12 44,12 62,64 10,64" fill="#b9d98a"/><line x1="31" y1="14" x2="26" y2="62" stroke="#fff" stroke-width="2" stroke-dasharray="5 4"/><line x1="41" y1="14" x2="46" y2="62" stroke="#fff" stroke-width="2" stroke-dasharray="5 4"/><circle cx="36" cy="50" r="8" fill="#ff8a3d"/><circle cx="36" cy="40" r="5" fill="#ffd8b0"/></svg>'],['mon','숫자 몬스터 막기','문제를 풀어 몬스터를 막아요','<svg viewBox="0 0 72 72" aria-hidden="true"><rect x="4" y="4" width="64" height="64" rx="16" fill="#efe3ff"/><ellipse cx="36" cy="40" rx="22" ry="20" fill="#8e5cd9"/><polygon points="20,24 16,10 28,20" fill="#ffb400"/><polygon points="52,24 56,10 44,20" fill="#ffb400"/><circle cx="28" cy="36" r="6" fill="#fff"/><circle cx="44" cy="36" r="6" fill="#fff"/><circle cx="29" cy="37" r="3" fill="#17324d"/><circle cx="45" cy="37" r="3" fill="#17324d"/><path d="M28 49 Q36 55 44 49" stroke="#fff" stroke-width="3" fill="none"/></svg>']];
+ NEWG.forEach(function(d){var b=document.createElement('button');b.className='gcard newg';b.dataset.game=d[0];b.innerHTML=d[3]+'<div><h2>'+d[1]+' <span class="nbadge">새 게임</span></h2><p>'+d[2]+'</p><div class="mini" id="mini-'+d[0]+'"></div></div>';box.insertBefore(b,box.firstChild)});
  defs.forEach(function(d){var b=document.createElement('button');b.className='gcard';b.dataset.game=d[0];b.innerHTML=d[3]+'<div><h2>'+d[1]+'</h2><p>'+d[2]+'</p><div class="mini" id="mini-'+d[0]+'"></div></div>';box.appendChild(b)});
 })();
 function renderTable(){
  var h='<table><thead><tr><th>게임 · 주제</th><th>영역</th><th>성취기준</th></tr></thead><tbody>';
- Object.keys(GAMES).forEach(function(g){GAMES[g].topics.forEach(function(t){h+='<tr><td>'+GAMES[g].name+' · '+t.name+(t.opts?' ('+t.opts.list.map(function(o){return o.name}).join(' / ')+')':'')+'</td><td>'+t.std.area+'</td><td>'+(t.std.codes?'['+t.std.codes+'] ':'')+t.std.what+'</td></tr>'})});
+ Object.keys(GAMES).forEach(function(g){if(GAMES[g].puz)return;GAMES[g].topics.forEach(function(t){h+='<tr><td>'+GAMES[g].name+' · '+t.name+(t.opts?' ('+t.opts.list.map(function(o){return o.name}).join(' / ')+')':'')+'</td><td>'+t.std.area+'</td><td>'+(t.std.codes?'['+t.std.codes+'] ':'')+t.std.what+'</td></tr>'})});
+ PUZ.list.forEach(function(pz){h+='<tr><td>몬스터 막기·달리기 · '+pz.name+'</td><td colspan="2">'+pz.std+'</td></tr>'});
  $('#ctab').innerHTML=h+'</tbody></table>';
 }
+function renderChip(){
+ var L=lvInfo(P.xp),t=tierNow();
+ $('#pchip').innerHTML='<b>'+esc(P.name)+' · 레벨 '+L.lv+'</b><span class="tg">'+tierName(t)+'</span><span class="xp"><i style="width:'+Math.round(L.cur/L.need*100)+'%"></i></span><small>다음 레벨까지 '+(L.need-L.cur)+'점 · 누르면 탐험가 바꾸기</small>';
+}
+function esc(x){return String(x).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 function renderHome(){
- clearTimers();cur.mission=null;renderTable();renderMission();
+ if(!P){renderWho();return}
+ clearTimers();cur.mission=null;renderTable();renderMission();renderChip();
  var tot=0;
  Object.keys(GAMES).forEach(function(g){
   var s=0,max=0;
   GAMES[g].topics.forEach(function(t){variants(t).forEach(function(v){max+=3;for(var l=0;l<3;l++)s+=save[g+':'+v+':'+l]||0})});
-  tot+=s;$('#mini-'+g).innerHTML='<span>주제 '+GAMES[g].topics.length+'개</span><span>별 '+s+'/'+max+'</span>'});
+  tot+=s;$('#mini-'+g).innerHTML='<span>'+(GAMES[g].puz?'문제 '+PUZ.list.length+'종':'주제 '+GAMES[g].topics.length+'개')+'</span><span>별 '+s+'</span>'});
  $('#totalStars').textContent=tot;
  show('home');
 }
-document.querySelectorAll('.gcard').forEach(function(b){b.addEventListener('click',function(){cur.mission=null;cur.game=b.dataset.game;cur.topic=0;cur.opt=0;cur.level=0;renderIntro()})});
+/* 탐험가 고르기 화면 */
+var pfEdit=null,pfTier=0,delArm=false;
+function renderWho(){
+ clearTimers();$('#pForm').hidden=true;$('#pPick').hidden=false;
+ if(!PS.list.length){openForm(null);show('who');return}
+ var h='';PS.list.forEach(function(p){var L=lvInfo(p.xp);h+='<div class="prow2"><button class="pbtn" data-id="'+p.id+'"><b>'+esc(p.name)+'</b><span>레벨 '+L.lv+' · '+tierName(tierAt(p.tier0,p.xp))+'</span></button><button class="pedit" data-e="'+p.id+'">고치기</button></div>'});
+ $('#plist').innerHTML=h;
+ document.querySelectorAll('.pbtn').forEach(function(b){b.onclick=function(){useProfile(b.dataset.id);renderHome()}});
+ document.querySelectorAll('.pedit').forEach(function(b){b.onclick=function(){openForm(b.dataset.e)}});
+ show('who');
+}
+function openForm(id){
+ pfEdit=null;PS.list.forEach(function(p){if(p.id===id)pfEdit=p});delArm=false;
+ $('#pPick').hidden=true;$('#pForm').hidden=false;
+ $('#pfTitle').textContent=pfEdit?'탐험가 고치기':'새 탐험가';
+ $('#pName').value=pfEdit?pfEdit.name:'';pfTier=pfEdit?pfEdit.tier0:0;
+ $('#pSave').textContent=pfEdit?'저장':'탐험 시작!';$('#pDel').hidden=!pfEdit;$('#pDel').textContent='이 탐험가 지우기';
+ $('#pCancel').hidden=!PS.list.length;
+ drawTier();
+}
+function drawTier(){
+ var h='';TIERS.forEach(function(t,i){h+='<button class="tierb" data-t="'+i+'" aria-pressed="'+(i===pfTier)+'">'+t.n+'<small>'+t.d+'</small></button>'});
+ $('#pTier').innerHTML=h;document.querySelectorAll('.tierb').forEach(function(b){b.onclick=function(){pfTier=+b.dataset.t;drawTier()}});
+}
+$('#pNew').onclick=function(){openForm(null)};
+$('#pCancel').onclick=function(){renderWho()};
+$('#pSave').onclick=function(){
+ var nm=$('#pName').value.trim();if(!nm){$('#pName').focus();$('#pName').placeholder='이름을 먼저 써요';return}
+ if(pfEdit){pfEdit.name=nm;pfEdit.tier0=pfTier;persist();useProfile(pfEdit.id)}else newProfile(nm,pfTier);
+ renderHome();
+};
+$('#pDel').onclick=function(){
+ if(!pfEdit)return;
+ if(!delArm){delArm=true;$('#pDel').textContent='정말 지울까요? 기록이 모두 없어져요. 한 번 더 누르면 지워요';return}
+ PS.list=PS.list.filter(function(p){return p!==pfEdit});if(P===pfEdit){P=null;PS.cur=null}persist();renderWho();
+};
+$('#pchip').onclick=function(){renderWho()};
+document.querySelectorAll('.gcard').forEach(function(b){b.addEventListener('click',function(){cur.mission=null;cur.game=b.dataset.game;renderIntro()})});
 $('#backHome').onclick=renderHome;$('#homeBtn').onclick=renderHome;
-$('#quitBtn').onclick=function(){clearTimers();if(cur.mission)renderHome();else renderIntro()};
+$('#quitBtn').onclick=function(){clearTimers();persist();if(cur.mission)renderHome();else renderIntro()};
 $('#againBtn').onclick=function(){if(cur.mission){if((M.done[dkey(new Date())]||0)>=MTOTAL)renderHome();else startMission()}else start()};
-$('#startBtn').onclick=function(){start()};
 
+/* 게임 고르기: 주제·범위를 누르면 바로 시작. 수준은 탐험가 수준을 따른다 */
 function renderIntro(){
- clearTimers();var G=GAMES[cur.game],T=curTopic();
- if(!T.opts)cur.opt=0;
- $('#introTitle').textContent=G.name;$('#introText').textContent=T.text;
- $('#topicBox').hidden=G.topics.length<2;
- var h='';G.topics.forEach(function(t,i){h+='<button class="tchip" data-t="'+i+'" aria-pressed="'+(i===cur.topic)+'">'+t.name+'</button>'});
- $('#topicRow').innerHTML=h;
- document.querySelectorAll('#topicRow .tchip').forEach(function(b){b.onclick=function(){cur.topic=+b.dataset.t;cur.opt=0;renderIntro()}});
- $('#optBox').hidden=!T.opts;
- if(T.opts){$('#optLab').textContent=T.opts.label;var oh='';T.opts.list.forEach(function(o,i){oh+='<button class="tchip" data-o="'+i+'" aria-pressed="'+(i===cur.opt)+'">'+o.name+'</button>'});$('#optRow').innerHTML=oh;
-  document.querySelectorAll('#optRow .tchip').forEach(function(b){b.onclick=function(){cur.opt=+b.dataset.o;renderIntro()}})}
- var l='';LEVELS.forEach(function(n,i){l+='<button class="lvb" data-l="'+i+'" aria-pressed="'+(i===cur.level)+'">'+n+'<small>'+T.sub[i]+'</small><span class="stars">'+starRow(save[vkey(cur.game,T,cur.opt,i)]||0,16)+'</span></button>'});
- $('#lvRow').innerHTML=l;
- document.querySelectorAll('.lvb').forEach(function(b){b.onclick=function(){cur.level=+b.dataset.l;renderIntro()}});
- var sd=T.std,cb='<b>교과 연결</b>';
- if(sd.codes){cb+='<span>초등 수학 1~2학년군 · '+sd.area+' · ['+sd.codes+']</span><span>'+sd.what+'</span>';if(sd.lv)cb+='<span class="lvn">이 단계: '+sd.lv[cur.level]+'</span>'}
- else{cb+='<span>'+sd.area+'</span><span>'+sd.what+'</span>'}
- $('#curBox').innerHTML=cb;
+ clearTimers();var G=GAMES[cur.game],t=tierNow();
+ $('#introTitle').textContent=G.name;$('#introTier').textContent=tierName(t);
+ var h='',cb='<b>교과 연결</b>';
+ G.topics.forEach(function(T,ti){
+  var list=T.opts?T.opts.list:[null];
+  list.forEach(function(o,oi){
+   var k=vkey(cur.game,T,oi,t),best=save['b:'+k]||0;
+   h+='<button class="sbtn" data-t="'+ti+'" data-o="'+oi+'"><b>'+T.name+(o?' · '+o.name:'')+'</b><span class="go">▶</span><small><span class="stars" style="display:inline-flex;vertical-align:-3px">'+starRow(save[k]||0,14)+'</span>'+(best?' 최고 '+best+'점':' 아직 기록 없음')+'</small></button>';
+  });
+  if(G.puz){PUZ.list.forEach(function(pz){cb+='<span>'+pz.name+': '+pz.std+'</span>'});return}
+  cb+='<span>'+T.name+': '+(T.std.codes?T.std.area+' ['+T.std.codes+'] ':T.std.area+'. ')+T.std.what+'</span>';
+ });
+ $('#stageList').innerHTML=h;$('#curBox').innerHTML=cb;
+ document.querySelectorAll('.sbtn').forEach(function(b){b.onclick=function(){cur.topic=+b.dataset.t;cur.opt=+b.dataset.o;start()}});
  show('intro');
 }
 
-function finish(text,stars){
+var HEART='<svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.6-9.2C1 8.6 3 5 6.4 5c2.1 0 3.4 1.2 4.1 2.4l1.5 2 1.5-2C14.2 6.2 15.5 5 17.6 5 21 5 23 8.6 21.6 11.8 19.5 16.4 12 21 12 21z" fill="__C__" stroke="#b8323a" stroke-width="__W__"/></svg>';
+function drawHearts(lost){var h='';for(var i=0;i<cur.maxLives;i++)h+=HEART.replace('__C__',i<cur.lives?'#e5484d':'#f1d4d6').replace('__W__',i<cur.lives?'1':'0');$('#hearts').innerHTML=h;
+ if(lost){var sv=$('#hearts').children[cur.lives];if(sv)sv.classList.add('lost')}}
+function popText(t){var p=$('#pop');p.textContent=t;p.classList.remove('on');void p.offsetWidth;p.classList.add('on')}
+/* 맞힘·실수는 모든 게임이 이 두 함수로 알린다 */
+function hit(){
+ if(cur.over)return;cur.combo++;var add=10+Math.min(cur.combo-1,5)*2;cur.score+=add;P.xp+=1;
+ $('#hudS').textContent=cur.score+'점';
+ if(cur.combo>=3)popText(cur.combo+'연속! +'+add);
+}
+function miss(){ // 목숨 하나를 잃는다. 다 잃으면 true
+ if(cur.over)return true;cur.combo=0;cur.lives--;drawHearts(true);
+ if(cur.lives<=0){cur.over=true;clearTimers();persist();later(function(){endPlay('하트를 다 썼어요','다시 도전하면 더 잘할 수 있어요!',0,true)},900);return true}
+ return false;
+}
+function finish(text,stars){if(cur.over)return;cur.over=true;endPlay(null,text,stars,false)}
+function endPlay(title,text,stars,dead){
  clearTimers();
- var k=vkey(cur.game,curTopic(),cur.opt,cur.level);
- if(stars>(save[k]||0)){save[k]=stars;persist()}
- $('#resTitle').textContent=stars===3?'대단해요!':stars===2?'잘했어요!':'끝까지 해냈어요!';
+ var k=vkey(cur.game,curTopic(),cur.opt,cur.level),rec='';
+ if(stars>(save[k]||0))save[k]=stars;
+ var bk='b:'+k,old=save[bk]||0;
+ if(cur.score>old){save[bk]=cur.score;rec+='<div class="up">새 최고 기록 '+cur.score+'점!</div>'}else rec+='<div>점수 '+cur.score+'점 · 최고 기록 '+old+'점</div>';
+ var L0=lvInfo(cur.xp0).lv,L1=lvInfo(P.xp).lv,t0=tierAt(P.tier0,cur.xp0),t1=tierNow();
+ if(L1>L0)rec+='<div class="up">레벨 '+L1+'에 올랐어요!</div>';
+ if(t1>t0)rec+='<div class="up">'+TIERS[t1].n+' 수준으로 올라갔어요! 문제가 조금 어려워져요.</div>';
+ $('#resTitle').textContent=title||(stars===3?'대단해요!':stars===2?'잘했어요!':'끝까지 해냈어요!');
  $('#resStars').innerHTML=starRow(stars,52);
  $('#resText').textContent=text;
+ $('#resRec').innerHTML=rec;
  if(cur.mission){
-  var dk=dkey(new Date());M.done[dk]=Math.min(MTOTAL,(M.done[dk]||0)+1);mpersist();
+  var dk=dkey(new Date());M.done[dk]=Math.min(MTOTAL,(M.done[dk]||0)+1);
   var n=M.done[dk],sun=new Date().getDay()===0;
   if(n>=MTOTAL||(sun&&n===3)){$('#resTitle').textContent='오늘의 도장을 받았어요!';$('#resText').textContent=text+' 연속 '+streak()+'일째예요.'}
   $('#againBtn').textContent=n>=MTOTAL?'오늘은 끝! 처음으로':'다음 라운드 ('+(n+1)+'/'+MTOTAL+')';$('#homeBtn').textContent='오늘은 여기까지';
- }else{$('#againBtn').textContent='한 번 더';$('#homeBtn').textContent='다른 게임 고르기'}
+ }else{$('#againBtn').textContent=dead?'다시 도전':'한 번 더';$('#homeBtn').textContent='다른 게임 고르기'}
+ persist();
  show('result');
 }
-function setBar(f){$('#barI').style.transform='scaleX('+Math.max(0,Math.min(1,f))+')'}
-function runBar(ms,onEnd){
+function setBar(f){f=Math.max(0,Math.min(1,f));$('#barI').style.transform='scaleX('+f+')';$('#barWrap').classList.toggle('low',f<.25)}
+function runBar(ms,onEnd,onTick){
  var t0=performance.now();
- (function tick(now){var f=1-(now-t0)/ms;setBar(f);if(f<=0){onEnd&&onEnd();return}cur.raf=requestAnimationFrame(tick)})(t0);
+ (function tick(now){var f=1-(now-t0)/ms;setBar(f);onTick&&onTick(Math.max(0,Math.min(1,1-f)));if(f<=0){onEnd&&onEnd();return}cur.raf=requestAnimationFrame(tick)})(t0);
 }
 function start(){
- clearTimers();show('play');$('#msg').textContent='';$('#board').innerHTML='';setBar(1);
- $('#barWrap').style.visibility='hidden';
+ clearTimers();cur.keyH=null;show('play');$('#msg').textContent='';$('#board').innerHTML='';setBar(1);
+ cur.level=tierNow();cur.maxLives=3;cur.lives=3;cur.score=0;cur.combo=0;cur.over=false;cur.xp0=P.xp;
+ drawHearts(false);$('#hudS').textContent='0점';
+ var T0=curTopic();$('#tierTag').textContent=TIERS[cur.level].n+' · '+T0.sub[cur.level];
  var g=cur.game;
  var ms=$('#mstrip');if(cur.mission){ms.hidden=false;ms.textContent='오늘의 미션 · '+cur.mission.pan+'판 · 전체 '+(cur.mission.n+1)+'/'+MTOTAL}else ms.hidden=true;
- if(g==='num')startNum();else if(g==='odd')startOdd();else if(g==='go')startGo();else if(g==='calc')startCalc();else if(g==='solid')startSolid();else if(g==='cmp')startCmp();else if(g==='fun')startFun();else startPat();
+ if(g==='mon')startMon();else if(g==='run')startRun();else if(g==='num')startNum();else if(g==='odd')startOdd();else if(g==='go')startGo();else if(g==='calc')startCalc();else if(g==='solid')startSolid();else if(g==='cmp')startCmp();else if(g==='fun')startFun();else startPat();
 }
 
 /* 그림 조각 */
@@ -642,6 +873,76 @@ var SHAPES={
 };
 var ICONS=[SHAPES.circle('#2b7de9'),SHAPES.square('#e5484d'),SHAPES.tri('#27ae60'),SHAPES.star('#e0a000')];
 function iconSvg(i){return '<svg viewBox="0 0 100 100" aria-hidden="true">'+ICONS[i]+'</svg>'}
+
+/* ---- 새 게임 A. 숫자 몬스터 막기 (막기·디펜스 방식) ---- */
+var MONC=['#8e5cd9','#e5484d','#27ae60','#2b7de9','#e67e22'];
+function monSvg(c,boss){return '<svg viewBox="0 0 120 110" aria-hidden="true"><polygon points="26,30 16,'+(boss?0:8)+' 40,22" fill="#ffb400"/><polygon points="94,30 104,'+(boss?0:8)+' 80,22" fill="#ffb400"/>'+(boss?'<polygon points="44,14 52,0 60,12 68,0 76,14" fill="#ffd34d"/>':'')+'<ellipse cx="60" cy="62" rx="52" ry="44" fill="'+c+'"/><ellipse cx="60" cy="76" rx="38" ry="22" fill="#fff" opacity=".2"/><circle cx="40" cy="44" r="10" fill="#fff"/><circle cx="80" cy="44" r="10" fill="#fff"/><circle cx="42" cy="46" r="5" fill="#17324d"/><circle cx="78" cy="46" r="5" fill="#17324d"/><rect x="18" y="100" width="18" height="10" rx="5" fill="'+c+'"/><rect x="84" y="100" width="18" height="10" rx="5" fill="'+c+'"/></svg>'}
+var CASTLE='<svg viewBox="0 0 300 60" preserveAspectRatio="none" aria-hidden="true"><rect x="0" y="18" width="300" height="42" fill="#9fb6cc"/><g fill="#9fb6cc">'+[0,1,2,3,4,5,6,7,8,9].map(function(i){return '<rect x="'+(i*31)+'" y="6" width="18" height="14"/>'}).join('')+'</g><rect x="130" y="30" width="40" height="30" rx="18" fill="#5b7189"/></svg>';
+function startMon(){
+ var T=curTopic(),src=PUZ.get(T.opts.list[cur.opt].id),lvl=cur.level,R=10,round=0,right=0,walk0=[11000,9000,7000][lvl],q,hp,boss,walk;
+ $('#hudA').textContent='몬스터 1 / '+R;$('#hudB').textContent='물리침 0';
+ $('#board').innerHTML='<div class="mfield"><div class="mpath"><div class="monster" id="mon"><div class="mbody" id="mbody"></div><div class="mq" id="mq"></div><div class="mhp" id="mhp"></div></div></div><div class="castle" id="castle">'+CASTLE+'</div><div class="popts" id="mopts"></div></div>';
+ var mon=$('#mon'),busy=false;
+ function place(f){mon.style.top=(f*68).toFixed(2)+'%'}
+ function walkOn(){cancelAnimationFrame(cur.raf);runBar(walk,function(){
+   busy=true;$('#castle').classList.remove('hitc');void $('#castle').offsetWidth;$('#castle').classList.add('hitc');
+   $('#msg').textContent='몬스터가 성에 닿았어요!';if(miss())return;
+   if(boss){later(function(){busy=false;place(0);newQ()},700)}else later(nextMon,800)},place)}
+ function newQ(){
+  q=PUZ.make(src,lvl);$('#mq').innerHTML=q.show;$('#msg').textContent=q.ask;
+  $('#mhp').innerHTML=boss?Array(hp+1).join('<i></i>'):'';
+  $('#mopts').innerHTML=q.options.map(function(o){return '<button class="popt" data-v="'+o.v+'">'+o.html+'</button>'}).join('');
+  document.querySelectorAll('#mopts .popt').forEach(function(c){c.onclick=function(){
+   if(busy||cur.over)return;
+   if(c.dataset.v===String(q.answer)){hit();c.classList.add('good');hp--;
+    if(hp>0){busy=true;cancelAnimationFrame(cur.raf);mon.classList.add('ouch');$('#msg').textContent='대장이 흔들려요! '+hp+'번 더!';later(function(){mon.classList.remove('ouch');busy=false;place(0);newQ();walkOn()},600)}
+    else{busy=true;cancelAnimationFrame(cur.raf);right++;$('#hudB').textContent='물리침 '+right;mon.classList.add('boom');$('#msg').textContent=boss?'대장 몬스터를 물리쳤어요!':'펑!';later(nextMon,boss?1000:650)}}
+   else{c.classList.remove('bad');void c.offsetWidth;c.classList.add('bad');if(miss())return;$('#msg').textContent='다시 풀어 봐요! 몬스터가 오고 있어요'}
+  }});
+ }
+ function nextMon(){
+  if(round>=R){finish('몬스터 '+R+'마리 가운데 '+right+'마리를 물리쳤어요. 남은 하트 '+cur.lives+'개.',cur.lives>=3&&right>=9?3:right>=7?2:1);return}
+  round++;boss=round===R;hp=boss?3:1;walk=Math.round(walk0*(1-0.03*(round-1))*(boss?1.2:1));busy=false;
+  $('#hudA').textContent=boss?'대장 몬스터!':'몬스터 '+round+' / '+R;
+  mon.className='monster'+(boss?' boss':'');$('#mbody').innerHTML=monSvg(boss?'#c0392b':MONC[round%MONC.length],boss);place(0);
+  newQ();walkOn();
+ }
+ later(nextMon,400);
+}
+
+/* ---- 새 게임 B. 세 갈래 달리기 (길 바꾸기 달리기 방식) ---- */
+var RUNNER='<svg viewBox="0 0 60 80" aria-hidden="true"><ellipse cx="30" cy="76" rx="18" ry="4" fill="#000" opacity=".15"/><rect x="14" y="30" width="32" height="30" rx="12" fill="#ff8a3d"/><rect x="10" y="34" width="12" height="20" rx="5" fill="#2b7de9"/><circle cx="30" cy="20" r="15" fill="#ffd8b0"/><path d="M14 18 Q30 -2 46 18 Z" fill="#27ae60"/><circle cx="25" cy="22" r="2.4" fill="#17324d"/><circle cx="35" cy="22" r="2.4" fill="#17324d"/><rect x="17" y="58" width="9" height="16" rx="4" fill="#17324d" class="lg1"/><rect x="34" y="58" width="9" height="16" rx="4" fill="#17324d" class="lg2"/></svg>';
+function startRun(){
+ var T=curTopic(),src=PUZ.get(T.opts.list[cur.opt].id),lvl=cur.level,R=12,round=0,right=0,coins=0,dur0=[8000,6500,5000][lvl],lane=1,q,ansLane,opts3;
+ $('#hudA').textContent='문 1 / '+R;$('#hudB').textContent='동전 0';
+ $('#board').innerHTML='<div class="rwrap"><div class="rq" id="rq"></div><div class="road" id="road"><div class="rlanes"><button class="rl" data-l="0" aria-label="왼쪽 길"></button><button class="rl" data-l="1" aria-label="가운데 길"></button><button class="rl" data-l="2" aria-label="오른쪽 길"></button></div><div class="gates" id="gates"></div><div class="runner" id="runner">'+RUNNER+'</div></div><p class="rhelp">길을 누르면 그쪽으로 옮겨 가요</p></div>';
+ var road=$('#road'),gates=$('#gates'),runner=$('#runner');
+ function setLane(l){lane=l;runner.style.left=(16.6+33.3*l)+'%'}
+ setLane(1);
+ document.querySelectorAll('.rl').forEach(function(b){b.onpointerdown=function(e){e.preventDefault();if(!cur.over)setLane(+b.dataset.l)}});
+ cur.keyH=function(e){if(e.key==='ArrowLeft')setLane(Math.max(0,lane-1));else if(e.key==='ArrowRight')setLane(Math.min(2,lane+1))};
+ function place(f){var y=f*72,sc=.45+.55*f;gates.style.top=y+'%';gates.style.transform='translateX(-50%) scale('+sc.toFixed(3)+')'}
+ function nextGate(){
+  if(round>=R){finish(R+'개 문 가운데 '+right+'개를 통과했어요. 동전 '+coins+'개!',right>=11&&cur.lives>=3?3:right>=8?2:1);return}
+  round++;$('#hudA').textContent='문 '+round+' / '+R;road.classList.remove('stop');
+  q=PUZ.make(src,lvl);
+  var others=q.options.filter(function(o){return o.v!==q.answer});var ansO=q.options.filter(function(o){return o.v===q.answer})[0];
+  opts3=Core.shuffle([ansO].concat(Core.shuffle(others).slice(0,2)));ansLane=opts3.indexOf(ansO);
+  $('#rq').innerHTML='<span class="rqa">'+q.ask+'</span><span class="rqs">'+q.show+'</span>';$('#msg').textContent='';
+  gates.innerHTML=opts3.map(function(o,i){return '<div class="gate g'+i+'">'+o.html+'</div>'}).join('');
+  var dur=Math.round(dur0*(1-0.025*(round-1)));
+  cancelAnimationFrame(cur.raf);place(0);
+  runBar(dur,function(){
+   road.classList.add('stop');
+   var g=gates.children[lane];
+   if(lane===ansLane){right++;coins+=1+Math.min(cur.combo,4);hit();g.classList.add('pass');$('#hudB').textContent='동전 '+coins;$('#msg').textContent='통과! 동전을 얻었어요';later(nextGate,650)}
+   else{g.classList.add('crash');gates.children[ansLane].classList.add('pass');runner.classList.remove('bump');void runner.offsetWidth;runner.classList.add('bump');runner.classList.add('bad');later(function(){runner.classList.remove('bad')},300);
+    $('#msg').textContent='쿵! 정답 문은 다른 길이었어요';if(miss())return;later(nextGate,1100)}
+  },place);
+ }
+ later(nextGate,500);
+}
+document.addEventListener('keydown',function(e){if(cur.keyH&&!$('#play').hidden)cur.keyH(e)});
 
 /* ---- 1. 숫자 순서 ---- */
 function startNum(){
@@ -659,17 +960,20 @@ function startNum(){
  var pos=0,wrong=0,t0=0;
  function hud(){$('#hudA').textContent=id==='basic'?'다음 '+order[pos]:pos+' / '+total}
  hud();$('#hudB').textContent='0.0초';$('#msg').textContent=msg;
+ var lim0=Math.round(total*par*1.8*1000);
+ (function numTimer(){runBar(lim0,function(){if(miss())return;$('#msg').textContent='시간이 다 됐어요! 하트 하나가 줄었어요';numTimer()})})();
  function tick(){$('#hudB').textContent=((performance.now()-t0)/1000).toFixed(1)+'초';later(tick,100)}
  document.querySelectorAll('.ncell').forEach(function(c){
   c.onclick=function(){
    if(!t0){t0=performance.now();tick()}
    var n=+c.dataset.n;
-   if(n===order[pos]){c.classList.add('done');c.disabled=true;pos++;
+   if(cur.over)return;
+   if(n===order[pos]){c.classList.add('done');c.disabled=true;pos++;hit();
     if(pos>=total){var sec=(performance.now()-t0)/1000,lim=total*par;
      var stars=wrong<=1&&sec<=lim?3:(wrong<=3&&sec<=lim*1.6)?2:1;
      finish(total+'개를 '+sec.toFixed(1)+'초에 눌렀어요. 틀린 횟수는 '+wrong+'번이에요.',stars)}
     else{hud();$('#msg').textContent=id==='basic'?'':msg}}
-   else{wrong++;c.classList.remove('bad');void c.offsetWidth;c.classList.add('bad');$('#msg').textContent=id==='basic'?'찾는 숫자는 '+order[pos]+'이에요':'다시 찾아봐요'}
+   else{wrong++;c.classList.remove('bad');void c.offsetWidth;c.classList.add('bad');if(miss())return;$('#msg').textContent=id==='basic'?'찾는 숫자는 '+order[pos]+'이에요':'다시 찾아봐요'}
   }});
 }
 
@@ -707,11 +1011,11 @@ function startOdd(){
   $('#board').innerHTML='<div class="ogrid" style="grid-template-columns:repeat('+grid+',1fr)">'+h+'</div>';
   var done=false;cancelAnimationFrame(cur.raf);setBar(1);
   function mark(i){var c=document.querySelector('.ocell[data-i="'+i+'"]');if(c)c.classList.add('good')}
-  runBar(limit,function(){if(done)return;done=true;$('#msg').textContent='시간이 다 됐어요. 다음 문제!';mark(oddAt);later(nextRound,1100)});
+  runBar(limit,function(){if(done)return;done=true;if(miss())return;$('#msg').textContent='시간이 다 됐어요. 다음 문제!';mark(oddAt);later(nextRound,1100)});
   document.querySelectorAll('.ocell').forEach(function(c){c.onclick=function(){
    if(done)return;
-   if(+c.dataset.i===oddAt){done=true;right++;cancelAnimationFrame(cur.raf);$('#hudB').textContent='맞힘 '+right;$('#msg').textContent='맞아요!';mark(oddAt);later(nextRound,700)}
-   else{c.classList.remove('bad');void c.offsetWidth;c.classList.add('bad');$('#msg').textContent='다시 찾아봐요'}
+   if(+c.dataset.i===oddAt){done=true;right++;hit();cancelAnimationFrame(cur.raf);$('#hudB').textContent='맞힘 '+right;$('#msg').textContent='맞아요!';mark(oddAt);later(nextRound,700)}
+   else{c.classList.remove('bad');void c.offsetWidth;c.classList.add('bad');if(miss())return;$('#msg').textContent='다시 찾아봐요'}
   }});
  }
  nextRound();
@@ -748,8 +1052,8 @@ function startGo(){
  function tap(e){
   if(e&&e.preventDefault)e.preventDefault();
   if(state!=='show'||tapped)return;tapped=true;
-  if(seq[idx]==='G'){good++;flash(true);blob.className='blob none';blob.textContent='좋아요'}
-  else{wrongTap++;flash(false);blob.className='blob none';blob.textContent='참아야 해요'}
+  if(seq[idx]==='G'){good++;hit();flash(true);blob.className='blob none';blob.textContent='좋아요'}
+  else{wrongTap++;flash(false);blob.className='blob none';blob.textContent='참아야 해요';if(miss())return}
   $('#hudB').textContent='맞힘 '+good;
  }
  stage.addEventListener('pointerdown',tap);
@@ -759,10 +1063,11 @@ function startGo(){
   if(idx>=T_){var pct=good/T_;finish(T_+'번 가운데 '+good+'번을 알맞게 했어요. 누르지 말아야 할 때 누른 횟수는 '+wrongTap+'번이에요.',pct>=.9?3:pct>=.7?2:1);return}
   state='gap';tapped=false;blob.className='blob none';blob.textContent='…';
   later(function(){
-   state='show';var r=render(seq[idx]);blob.className='blob '+r.cls;blob.innerHTML=r.html;
+   state='show';var r=render(seq[idx]);blob.className='blob '+r.cls;blob.innerHTML=r.html;cancelAnimationFrame(cur.raf);runBar(dur);
    later(function(){
-    if(!tapped&&seq[idx]==='N'){good++;$('#hudB').textContent='맞힘 '+good}
-    state='gap';$('#hudA').textContent=(idx+1)+' / '+T;step();
+    if(!tapped&&seq[idx]==='N'){good++;hit();$('#hudB').textContent='맞힘 '+good}
+    if(!tapped&&seq[idx]==='G'){$('#msg').textContent='놓쳤어요! '+rule;if(miss())return}
+    state='gap';$('#hudA').textContent=(idx+1)+' / '+T_;step();
    },dur);
   },gap);
  }
@@ -785,11 +1090,11 @@ function startPat(){
   $('#board').innerHTML='<div class="pwrap"><div class="prow">'+row+'</div><div class="popts">'+opts+'</div></div>';
   var done=false;cancelAnimationFrame(cur.raf);setBar(1);
   function mark(){var c=document.querySelector('.popt[data-v="'+q.answer+'"]');if(c)c.classList.add('good')}
-  runBar(limit,function(){if(done)return;done=true;$('#msg').textContent='시간이 다 됐어요. 다음 문제!';mark();later(nextRound,1200)});
+  runBar(limit,function(){if(done)return;done=true;if(miss())return;$('#msg').textContent='시간이 다 됐어요. 다음 문제!';mark();later(nextRound,1200)});
   document.querySelectorAll('.popt').forEach(function(c){c.onclick=function(){
    if(done)return;
-   if(+c.dataset.v===q.answer){done=true;right++;cancelAnimationFrame(cur.raf);$('#hudB').textContent='맞힘 '+right;$('#msg').textContent='맞아요!';mark();later(nextRound,800)}
-   else{c.classList.remove('bad');void c.offsetWidth;c.classList.add('bad');$('#msg').textContent='규칙을 다시 살펴봐요'}
+   if(+c.dataset.v===q.answer){done=true;right++;hit();cancelAnimationFrame(cur.raf);$('#hudB').textContent='맞힘 '+right;$('#msg').textContent='맞아요!';mark();later(nextRound,800)}
+   else{c.classList.remove('bad');void c.offsetWidth;c.classList.add('bad');if(miss())return;$('#msg').textContent='규칙을 다시 살펴봐요'}
   }});
  }
  nextRound();
@@ -808,11 +1113,11 @@ function startCalc(){
   $('#board').innerHTML='<div class="pwrap"><div class="expr">'+q.text+'</div><div class="popts">'+opts+'</div></div>';
   var done=false;cancelAnimationFrame(cur.raf);setBar(1);
   function mark(){var c=document.querySelector('.popt[data-v="'+q.answer+'"]');if(c)c.classList.add('good')}
-  runBar(limit,function(){if(done)return;done=true;$('#msg').textContent='시간이 다 됐어요. 답은 '+q.answer;mark();later(nextRound,1200)});
+  runBar(limit,function(){if(done)return;done=true;if(miss())return;$('#msg').textContent='시간이 다 됐어요. 답은 '+q.answer;mark();later(nextRound,1200)});
   document.querySelectorAll('.popt').forEach(function(c){c.onclick=function(){
    if(done)return;
-   if(+c.dataset.v===q.answer){done=true;right++;cancelAnimationFrame(cur.raf);$('#hudB').textContent='맞힘 '+right;$('#msg').textContent='맞아요!';mark();later(nextRound,600)}
-   else{c.classList.remove('bad');void c.offsetWidth;c.classList.add('bad');$('#msg').textContent='다시 계산해 봐요'}
+   if(+c.dataset.v===q.answer){done=true;right++;hit();cancelAnimationFrame(cur.raf);$('#hudB').textContent='맞힘 '+right;$('#msg').textContent='맞아요!';mark();later(nextRound,600)}
+   else{c.classList.remove('bad');void c.offsetWidth;c.classList.add('bad');if(miss())return;$('#msg').textContent='다시 계산해 봐요'}
   }});
  }
  nextRound();
@@ -851,23 +1156,23 @@ function startSolid(){
    $('#msg').textContent='어떤 모양일까요?';
    $('#board').innerHTML='<div class="pwrap"><div class="clue">'+q.clue+'</div><div class="popts" style="grid-template-columns:repeat(3,1fr)">'+opts+'</div></div>';
    var mark=function(){var c=document.querySelector('.popt[data-v="'+q.answer+'"]');if(c)c.classList.add('good')};
-   runBar([16000,12000,9000][lvl],function(){if(done)return;done=true;$('#msg').textContent='시간이 다 됐어요. 답은 '+SNAME[q.answer];mark();later(nextRound,1400)});
+   runBar([16000,12000,9000][lvl],function(){if(done)return;done=true;if(miss())return;$('#msg').textContent='시간이 다 됐어요. 답은 '+SNAME[q.answer];mark();later(nextRound,1400)});
    document.querySelectorAll('.popt').forEach(function(c){c.onclick=function(){
     if(done)return;
-    if(c.dataset.v===q.answer){done=true;right++;cancelAnimationFrame(cur.raf);$('#hudB').textContent='맞힘 '+right;$('#msg').textContent='맞아요! '+SNAME[q.answer];mark();later(nextRound,900)}
-    else{c.classList.remove('bad');void c.offsetWidth;c.classList.add('bad');$('#msg').textContent='다시 생각해 봐요'}
+    if(c.dataset.v===q.answer){done=true;right++;hit();cancelAnimationFrame(cur.raf);$('#hudB').textContent='맞힘 '+right;$('#msg').textContent='맞아요! '+SNAME[q.answer];mark();later(nextRound,900)}
+    else{c.classList.remove('bad');void c.offsetWidth;c.classList.add('bad');if(miss())return;$('#msg').textContent='다시 생각해 봐요'}
    }});
   }else{
    var f=Core.solidFind(lvl),h='',found=0,wrong=0;
    f.cells.forEach(function(t,i){h+='<button class="ocell" data-i="'+i+'" data-t="'+t+'" aria-label="모양">'+solidSvg(t,colOf(t),lvl)+'</button>'});
    $('#msg').textContent='\''+SNAME[f.target]+'\'을 모두 눌러요 ('+f.count+'개)';
    $('#board').innerHTML='<div class="ogrid" style="grid-template-columns:repeat(3,1fr)">'+h+'</div>';
-   runBar([25000,22000,18000][lvl],function(){if(done)return;done=true;$('#msg').textContent='시간이 다 됐어요. 다음 문제!';document.querySelectorAll('.ocell').forEach(function(c){if(c.dataset.t===f.target)c.classList.add('good')});later(nextRound,1400)});
+   runBar([25000,22000,18000][lvl],function(){if(done)return;done=true;if(miss())return;$('#msg').textContent='시간이 다 됐어요. 다음 문제!';document.querySelectorAll('.ocell').forEach(function(c){if(c.dataset.t===f.target)c.classList.add('good')});later(nextRound,1400)});
    document.querySelectorAll('.ocell').forEach(function(c){c.onclick=function(){
     if(done||c.classList.contains('good'))return;
-    if(c.dataset.t===f.target){c.classList.add('good');found++;
+    if(c.dataset.t===f.target){c.classList.add('good');found++;hit();
      if(found>=f.count){done=true;cancelAnimationFrame(cur.raf);if(wrong===0){right++;$('#hudB').textContent='완벽 '+right}$('#msg').textContent=wrong===0?'모두 찾았어요!':'다 찾았어요. 다음에는 틀리지 않게!';later(nextRound,900)}}
-    else{wrong++;c.classList.remove('bad');void c.offsetWidth;c.classList.add('bad');$('#msg').textContent='다른 모양이에요. 다시 찾아봐요'}
+    else{wrong++;c.classList.remove('bad');void c.offsetWidth;c.classList.add('bad');if(miss())return;$('#msg').textContent='다른 모양이에요. 다시 찾아봐요'}
    }});
   }
  }
@@ -918,11 +1223,11 @@ function startCmp(){
   $('#board').innerHTML='<div class="cwrap">'+cmpBoard(q)+'</div>';
   var done=false;cancelAnimationFrame(cur.raf);setBar(1);
   function mark(){var c=document.querySelector('.ccard[data-i="'+q.answer+'"]');if(c)c.classList.add('good')}
-  runBar(limit,function(){if(done)return;done=true;$('#msg').textContent='시간이 다 됐어요. 다음 문제!';mark();later(nextRound,1200)});
+  runBar(limit,function(){if(done)return;done=true;if(miss())return;$('#msg').textContent='시간이 다 됐어요. 다음 문제!';mark();later(nextRound,1200)});
   document.querySelectorAll('.ccard').forEach(function(c){c.onclick=function(){
    if(done)return;
-   if(+c.dataset.i===q.answer){done=true;right++;cancelAnimationFrame(cur.raf);$('#hudB').textContent='맞힘 '+right;$('#msg').textContent='맞아요!';mark();later(nextRound,800)}
-   else{c.classList.remove('bad');void c.offsetWidth;c.classList.add('bad');$('#msg').textContent='다시 비교해 봐요'}
+   if(+c.dataset.i===q.answer){done=true;right++;hit();cancelAnimationFrame(cur.raf);$('#hudB').textContent='맞힘 '+right;$('#msg').textContent='맞아요!';mark();later(nextRound,800)}
+   else{c.classList.remove('bad');void c.offsetWidth;c.classList.add('bad');if(miss())return;$('#msg').textContent='다시 비교해 봐요'}
   }});
  }
  nextRound();
@@ -938,7 +1243,8 @@ function startFun(){
  if(id==='pair')funPair();else if(id==='seq')funSeq();else if(id==='beat')funBeat();else funHid();
 }
 function funPair(){
- var lvl=cur.level,n=[3,4,6][lvl],d=Core.pairDeal(n),cols=n===3?3:4,open=[],matched=0,moves=0,lock=false;
+ var lvl=cur.level,n=[3,4,6][lvl],d=Core.pairDeal(n),cols=n===3?3:4,open=[],matched=0,moves=0,lock=false,seen={};
+ (function pt(){runBar([45000,55000,75000][lvl],function(){if(miss())return;$('#msg').textContent='시간이 다 됐어요! 하트 하나가 줄었어요';pt()})})();
  $('#hudA').textContent='짝 0 / '+n;$('#hudB').textContent='뒤집기 0';$('#msg').textContent='같은 그림 두 장을 찾아요';
  var h='';d.cards.forEach(function(v,i){h+='<button class="mcard" data-i="'+i+'" aria-label="카드">?</button>'});
  $('#board').innerHTML='<div class="ngrid" style="grid-template-columns:repeat('+cols+',1fr)">'+h+'</div>';
@@ -946,12 +1252,15 @@ function funPair(){
  document.querySelectorAll('.mcard').forEach(function(c){c.onclick=function(){
   var i=+c.dataset.i;if(lock||c.classList.contains('open')||c.classList.contains('done'))return;
   c.classList.add('open');c.innerHTML=face(i);open.push(i);
+  if(open.length===1){var v0=d.cards[i];c.dataset.known=Object.keys(seen).some(function(j){return +j!==i&&d.cards[+j]===v0})?'1':''}
+  seen[i]=1;
   if(open.length===2){
    moves++;$('#hudB').textContent='뒤집기 '+moves;lock=true;
    var a=open[0],b=open[1],ca=document.querySelector('.mcard[data-i="'+a+'"]'),cb=document.querySelector('.mcard[data-i="'+b+'"]');
-   if(d.cards[a]===d.cards[b]){later(function(){ca.classList.add('done');cb.classList.add('done');matched++;open=[];lock=false;$('#hudA').textContent='짝 '+matched+' / '+n;$('#msg').textContent='맞아요!';
+   if(d.cards[a]===d.cards[b]){hit();later(function(){ca.classList.add('done');cb.classList.add('done');matched++;open=[];lock=false;$('#hudA').textContent='짝 '+matched+' / '+n;$('#msg').textContent='맞아요!';
     if(matched===n)finish(n+'쌍을 '+moves+'번 뒤집어서 찾았어요.',moves<=Math.round(n*1.6)?3:moves<=n*2.6?2:1)},400)}
-   else later(function(){[ca,cb].forEach(function(x){x.classList.remove('open');x.textContent='?'});open=[];lock=false;$('#msg').textContent='다른 그림이에요. 잘 기억해요'},[1000,800,600][lvl]);
+   else{var knew=ca.dataset.known==='1';if(knew){$('#msg').textContent='짝을 본 적 있었는데! 잘 기억해요';if(miss())return}
+    later(function(){[ca,cb].forEach(function(x){x.classList.remove('open');x.textContent='?'});open=[];lock=false;if(!knew)$('#msg').textContent='다른 그림이에요. 잘 기억해요'},[1000,800,600][lvl])}
   }
  }});
 }
@@ -968,11 +1277,12 @@ function funSeq(){
   $('#msg').textContent='잘 보세요 ('+len+'개)';
   pads.forEach(function(p){p.disabled=true});
   q.seq.forEach(function(k,i){later(function(){light(k,gap*.7)},900+i*gap)});
-  later(function(){$('#msg').textContent='같은 순서로 눌러요';pads.forEach(function(p){p.disabled=false});ok=true},900+len*gap+200);
+  later(function(){$('#msg').textContent='같은 순서로 눌러요';pads.forEach(function(p){p.disabled=false});ok=true;
+   runBar(len*1500+3000,function(){if(!ok)return;ok=false;pads.forEach(function(x){x.disabled=true});if(miss())return;$('#msg').textContent='시간이 다 됐어요. 다음 판!';later(nextRound,1000)})},900+len*gap+200);
   pads.forEach(function(p){p.onclick=function(){
    if(!ok)return;var k=+p.dataset.k;light(k,200);
-   if(k===q.seq[pos]){pos++;if(pos>=len){ok=false;right++;$('#hudB').textContent='성공 '+right;$('#msg').textContent='잘했어요!';pads.forEach(function(x){x.disabled=true});later(nextRound,900)}}
-   else{ok=false;$('#msg').textContent='아쉬워요. 다음 판!';pads.forEach(function(x){x.disabled=true});later(nextRound,1100)}
+   if(k===q.seq[pos]){pos++;if(pos>=len){ok=false;right++;hit();cancelAnimationFrame(cur.raf);$('#hudB').textContent='성공 '+right;$('#msg').textContent='잘했어요!';pads.forEach(function(x){x.disabled=true});later(nextRound,900)}}
+   else{ok=false;cancelAnimationFrame(cur.raf);$('#msg').textContent='아쉬워요. 다음 판!';pads.forEach(function(x){x.disabled=true});if(miss())return;later(nextRound,1100)}
   }});
  }
  later(nextRound,500);
@@ -990,12 +1300,13 @@ function funBeat(){
   $('#msg').textContent='박자를 잘 보고 들어요';btn.disabled=true;
   q.onsets.forEach(function(t){later(function(){flash(180)},800+t)});
   later(function(){$('#msg').textContent='똑같은 박자로 '+q.onsets.length+'번 눌러요';ok=true;btn.disabled=false;
-   later(function(){if(ok){ok=false;btn.disabled=true;$('#msg').textContent='시간이 다 됐어요. 다음 판!';later(nextRound,1000)}},total*2+4000)},800+total+700);
+   runBar(total*2+4000,function(){if(ok){ok=false;btn.disabled=true;if(miss())return;$('#msg').textContent='시간이 다 됐어요. 다음 판!';later(nextRound,1000)}})},800+total+700);
   btn.onpointerdown=function(e){
    e.preventDefault();if(!ok)return;taps.push(performance.now());flash(120);
    if(taps.length>=q.onsets.length){ok=false;btn.disabled=true;
-    if(Core.beatJudge(q.onsets,taps,lvl)){right++;$('#hudB').textContent='성공 '+right;$('#msg').textContent='박자가 딱 맞아요!'}
-    else $('#msg').textContent='조금 달랐어요. 다시 들어 봐요';
+    cancelAnimationFrame(cur.raf);
+    if(Core.beatJudge(q.onsets,taps,lvl)){right++;hit();$('#hudB').textContent='성공 '+right;$('#msg').textContent='박자가 딱 맞아요!'}
+    else{$('#msg').textContent='조금 달랐어요. 다시 들어 봐요';if(miss())return}
     later(nextRound,1200)}
   };
  }
@@ -1012,20 +1323,18 @@ function funHid(){
   $('#board').innerHTML='<div class="pwrap"><div class="tgt">'+pic(sc.target.s,sc.target.c)+'</div><div class="field">'+h+'</div></div>';
   var done=false;cancelAnimationFrame(cur.raf);setBar(1);
   function mark(){var c=document.querySelector('.hbtn[data-i="'+sc.idx+'"]');if(c)c.classList.add('good')}
-  runBar(limit,function(){if(done)return;done=true;$('#msg').textContent='시간이 다 됐어요. 여기 있었어요!';mark();later(nextRound,1400)});
+  runBar(limit,function(){if(done)return;done=true;if(miss())return;$('#msg').textContent='시간이 다 됐어요. 여기 있었어요!';mark();later(nextRound,1400)});
   document.querySelectorAll('.hbtn').forEach(function(c){c.onclick=function(){
    if(done)return;
-   if(+c.dataset.i===sc.idx){done=true;right++;cancelAnimationFrame(cur.raf);$('#hudB').textContent='찾음 '+right;$('#msg').textContent='찾았어요!';mark();later(nextRound,800)}
-   else{c.classList.remove('bad');void c.offsetWidth;c.classList.add('bad');$('#msg').textContent='다른 그림이에요. 다시 찾아봐요'}
+   if(+c.dataset.i===sc.idx){done=true;right++;hit();cancelAnimationFrame(cur.raf);$('#hudB').textContent='찾음 '+right;$('#msg').textContent='찾았어요!';mark();later(nextRound,800)}
+   else{c.classList.remove('bad');void c.offsetWidth;c.classList.add('bad');if(miss())return;$('#msg').textContent='다른 그림이에요. 다시 찾아봐요'}
   }});
  }
  nextRound();
 }
 
 /* ---- 오늘의 미션: 하루 3판 x 3라운드 = 약 10분 ---- */
-var MKEY='focus-explorer-mission',M={week:1,done:{}},MTOTAL=9;
-try{var mm=JSON.parse(localStorage.getItem(MKEY)||'null');if(mm&&mm.done){M=mm;if(!(M.week>=1&&M.week<=26))M.week=1}}catch(e){}
-function mpersist(){try{localStorage.setItem(MKEY,JSON.stringify(M))}catch(e){}}
+var MTOTAL=9;
 function dkey(d){return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2)}
 function goalOf(d){return d.getDay()===0?3:MTOTAL}
 function stamped(d){return (M.done[dkey(d)]||0)>=goalOf(d)}
@@ -1058,14 +1367,16 @@ var WEEKS=[null,
  ['규칙 찾기: 수 배열',[['pat','main','num']]],
  ['덧셈과 뺄셈(3): 받아올림이 있는 계산',[['calc','main','carry']]],
  ['덧셈과 뺄셈(3): 받아내림, 총정리',[['calc','main','carry'],['calc','main','borrow'],['calc','main','three'],['go','sum10','tri']]]];
+var PUZMAP={'num:basic:c5':'next','num:basic:c9':'next','num:basic:c50':'next','num:basic:c100':'next','solid:find':'solid','calc:main:add9':'add9','calc:main:sub9':'sub9','calc:main:add2':'add2','calc:main:sub2':'sub2','calc:main:three':'three','calc:main:carry':'carry','calc:main:borrow':'borrow','go:sum10:t10':'mk10','go:sum10:t9':'mk10','num:size:r9':'big','num:size:r50':'big','num:size:r100':'big','go:parity:even':'even','go:parity:odd':'even','pat:main:num':'patn','pat:main:shape':'pats','go:clock':'clock','solid:clue':'solid'};
 function resolve(p){var G=GAMES[p[0]],ti=0,oi=0;G.topics.forEach(function(t,i){if(t.id===p[1])ti=i});var T=G.topics[ti];if(T.opts&&p[2])T.opts.list.forEach(function(o,i){if(o.id===p[2])oi=i});return {game:p[0],topic:ti,opt:oi}}
-function baseLevel(r){var T=GAMES[r.game].topics[r.topic];for(var l=0;l<3;l++){if((save[vkey(r.game,T,r.opt,l)]||0)<3)return l}return 2}
 function dayIndex(){var d=new Date();return Math.floor(new Date(d.getFullYear(),d.getMonth(),d.getDate(),12).getTime()/86400000)}
 function todayPlan(){
- var di=dayIndex(),w=WEEKS[M.week],a=resolve(w[1][di%w[1].length]),L=baseLevel(a),f=resolve([['go','basic'],['fun','pair'],['odd','basic'],['fun','seq'],['fun','hid'],['fun','beat']][di%6]),plays=[],i;
- for(i=0;i<3;i++)plays.push({game:a.game,topic:a.topic,opt:a.opt,level:L,pan:1});
- for(i=0;i<3;i++)plays.push({game:a.game,topic:a.topic,opt:a.opt,level:Math.min(L+1,2),pan:2});
- for(i=0;i<3;i++)plays.push({game:f.game,topic:f.topic,opt:f.opt,level:1,pan:3});
+ var di=dayIndex(),w=WEEKS[M.week],a=resolve(w[1][di%w[1].length]),f=resolve([['go','basic'],['fun','pair'],['odd','basic'],['fun','seq'],['fun','hid'],['fun','beat']][di%6]),plays=[],i;
+ for(i=0;i<3;i++)plays.push({game:a.game,topic:a.topic,opt:a.opt,pan:1});
+ var wk=w[1][di%w[1].length],pk=PUZMAP[wk.join(':')],b2=a;
+ if(pk){var ng=di%2===0?'mon':'run';b2={game:ng,topic:0,opt:PUZ.list.map(function(x){return x.id}).indexOf(pk)}}
+ for(i=0;i<3;i++)plays.push({game:b2.game,topic:b2.topic,opt:b2.opt,pan:2});
+ for(i=0;i<3;i++)plays.push({game:f.game,topic:f.topic,opt:f.opt,pan:3});
  return plays;
 }
 function playName(p){var T=GAMES[p.game].topics[p.topic];return GAMES[p.game].name+' · '+T.name+(T.opts?' · '+T.opts.list[p.opt].name:'')}
@@ -1075,7 +1386,7 @@ function renderMission(){
  var label=n>=MTOTAL?'오늘 미션 완료!':n===0?'오늘의 미션 시작':'이어서 하기 ('+n+'/'+MTOTAL+')';
  $('#mission').innerHTML='<div class="mhead"><b>오늘의 미션</b><span>연속 '+streak()+'일 · 도장 '+stampCount()+'개'+(stamped(d)?' · 오늘 도장 완료':'')+'</span></div>'+
   '<div class="wk"><button id="wkPrev" aria-label="이전 주">‹</button><div><b>'+M.week+'주차</b><small>'+WEEKS[M.week][0]+'</small></div><button id="wkNext" aria-label="다음 주">›</button></div>'+
-  '<p class="mtext">1판·2판: '+playName(plan[0])+'<br>3판: 집중 놀이 · '+playName(plan[6])+'</p>'+
+  '<p class="mtext">1판: '+playName(plan[0])+'<br>2판: '+playName(plan[3])+'<br>3판: '+playName(plan[6])+'</p>'+
   '<div class="dots" aria-label="오늘 라운드 '+n+'/'+MTOTAL+'">'+dots+'</div>'+
   '<p class="note">한 판은 3라운드예요. 하루 3판을 끝내면 도장 하나!'+(sun?' 일요일은 1판만 해도 도장을 줘요.':'')+'</p>'+
   '<button class="big" id="mStart"'+(n>=MTOTAL?' disabled':'')+'>'+label+'</button>';
@@ -1086,10 +1397,11 @@ function renderMission(){
 function startMission(){
  var plan=todayPlan(),n=M.done[dkey(new Date())]||0;
  if(n>=plan.length){renderHome();return}
- var p=plan[n];cur.mission={pan:p.pan,n:n};cur.game=p.game;cur.topic=p.topic;cur.opt=p.opt;cur.level=p.level;start();
+ var p=plan[n];cur.mission={pan:p.pan,n:n};cur.game=p.game;cur.topic=p.topic;cur.opt=p.opt;start();
 }
 
 try{if('serviceWorker' in navigator&&/^https?:/.test(location.protocol))navigator.serviceWorker.register('sw.js')}catch(e){}
+if(!(PS.cur&&useProfile(PS.cur)))P=null;
 renderHome();
 })();
 </script>
@@ -1112,9 +1424,9 @@ mo.observe(document.body,{attributes:true,attributeFilter:['class'],attributeOld
 ['odd','다른 하나 찾기','비슷한 그림 중 혼자 다른 하나를 찾아요.','집중력 · 도형','눈으로 비교하고 구별하는 힘(시각 변별)을 길러요.','색·모양 찾기는 수학 성취기준과 직접 이어지지 않는 집중력 훈련이에요. 도형 주제는 도형과 측정 영역 [2수03-03·04]와 이어져요.','같은 점과 다른 점을 찾아요. 원, 삼각형, 사각형을 구별해요.'],
 ['go','초록불 멈춤','신호를 보고 누를지 참을지 정해요.','수와 연산 · 시계','충동을 참고 알맞을 때만 누르는 힘(억제 조절)을 연습해요.','수와 연산 영역 [2수01-04] 가르기·모으기, 도형과 측정 영역 [2수03-07] 시계 보기. 짝수·홀수는 단원 위치를 확인 중이에요.','합이 10이 되는 두 수를 찾아요. 짝수와 홀수를 알아요. 몇 시, 몇 시 30분을 읽어요.'],
 ['pat','다음에 올 것','모양과 수의 규칙을 찾아 다음 것을 골라요.','변화와 관계','규칙을 찾아 다음을 미리 생각하는 힘(규칙 추론)을 길러요.','변화와 관계 영역 [2수02-01] 물체, 무늬, 수의 배열에서 규칙 찾기.','반복되거나 늘어나는 규칙을 찾고 다음에 올 것을 말해요.'],
-['calc','계산 반응','덧셈·뺄셈 식을 읽고 빠르게 답을 골라요.','수와 연산','식을 끝까지 읽고 집중해서 계산하는 힘을 길러요. 속도보다 정확하게 푸는 게 먼저예요.','수와 연산 영역 [2수01-05~09] 덧셈과 뺄셈. 세부 번호는 고시 원문과 대조가 필요해요.','한 자리·두 자리 덧셈과 뺄셈, 세 수 계산, 받아올림, 받아내림, □가 있는 식을 풀어요.'],
-['solid','입체 모양 찾기','상자, 둥근 기둥, 공 모양을 찾아요.','도형과 측정','물건의 모양을 꼼꼼히 살펴보는 관찰력을 길러요.','도형과 측정 영역 [2수03-01] 입체도형 모양 알기. 성취기준 번호는 고시 원문과 대조가 필요해요.','상자, 둥근 기둥, 공 모양을 구별하고 특징(평평한 면, 둥근 면, 굴러감)을 말해요.'],
-['cmp','비교하기','길이, 높이, 무게, 넓이, 담는 양을 비교해요.','도형과 측정','기준을 정하고 비교해서 판단하는 힘을 길러요.','도형과 측정 영역의 비교하기. 성취기준 번호는 확인 전이에요.','길이, 높이, 무게, 넓이, 담을 수 있는 양을 비교하는 말(더 길다, 더 무겁다 등)을 알아요.'],
+['calc','계산 반응','덧셈·뺄셈 식을 읽고 빠르게 답을 골라요.','수와 연산','식을 끝까지 읽고 집중해서 계산하는 힘을 길러요. 속도보다 정확하게 푸는 게 먼저예요.','수와 연산 영역 [2수01-05·06·08] 덧셈과 뺄셈, 세 수 계산. □가 있는 식은 2학년 [2수01-09] 맛보기예요.','한 자리·두 자리 덧셈과 뺄셈, 세 수 계산, 받아올림, 받아내림, □가 있는 식을 풀어요.'],
+['solid','입체 모양 찾기','상자, 둥근 기둥, 공 모양을 찾아요.','도형과 측정','물건의 모양을 꼼꼼히 살펴보는 관찰력을 길러요.','도형과 측정 영역 [2수03-01] 입체도형 모양 알기.','상자, 둥근 기둥, 공 모양을 구별하고 특징(평평한 면, 둥근 면, 굴러감)을 말해요.'],
+['cmp','비교하기','길이, 높이, 무게, 넓이, 담는 양을 비교해요.','도형과 측정','기준을 정하고 비교해서 판단하는 힘을 길러요.','도형과 측정 영역 [2수03-06] 길이·들이·무게·넓이 비교하기.','길이, 높이, 무게, 넓이, 담을 수 있는 양을 비교하는 말(더 길다, 더 무겁다 등)을 알아요.'],
 ['fun','집중 놀이','짝 맞추기, 순서 기억, 박자 따라 하기, 숨은 그림 찾기.','집중력 훈련','보고 기억하는 힘(작업 기억), 순서 기억, 박자에 맞춰 따라 하기, 눈으로 찾기를 골고루 연습해요.','수학 성취기준과 직접 이어지지 않는 집중력 훈련이에요.','잠깐 보고 기억하기, 순서 따라 하기, 박자 따라 하기, 숨은 그림 찾기를 해요.']];
 var h='<h3>게임별 안내 <small style="font-size:13px;font-family:var(--body)">(눌러서 자세히 보기)</small></h3>';
 I.forEach(function(g){h+='<details><summary><span class="gn">'+g[1]+'</span><span class="gl">'+g[2]+'</span><span class="gm">'+g[3]+'</span></summary><div class="gd"><div><b>효과</b> '+g[4]+'</div><div><b>교과 연결</b> '+g[5]+'</div><div><b>학습 목표</b> '+g[6]+'</div></div></details>'});
