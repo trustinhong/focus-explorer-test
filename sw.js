@@ -1,8 +1,14 @@
-var V='focus-v5',FILES=['./','./index.html','./manifest.webmanifest','./icons/icon-192.png','./icons/icon-512.png','./icons/maskable-512.png','./icons/apple-touch-icon.png'];
+var V='focus-v6',FILES=['./','./index.html','./manifest.webmanifest','./icons/icon-192.png','./icons/icon-512.png','./icons/maskable-512.png','./icons/apple-touch-icon.png'];
 self.addEventListener('install',function(e){e.waitUntil(caches.open(V).then(function(c){return c.addAll(FILES)}).then(function(){return self.skipWaiting()}))});
 self.addEventListener('activate',function(e){e.waitUntil(caches.keys().then(function(ks){return Promise.all(ks.filter(function(k){return k!==V}).map(function(k){return caches.delete(k)}))}).then(function(){return self.clients.claim()}))});
+/* 화면(html)은 인터넷이 되면 항상 새로 받고, 안 될 때만 저장본을 쓴다. 그림 등은 저장본 먼저 */
 self.addEventListener('fetch',function(e){
  if(e.request.method!=='GET')return;
+ var u=new URL(e.request.url),page=e.request.mode==='navigate'||/\/(index\.html)?$/.test(u.pathname)||/\.webmanifest$/.test(u.pathname);
+ if(page){
+  e.respondWith(fetch(e.request,{cache:'no-store'}).then(function(r){var cp=r.clone();caches.open(V).then(function(c){c.put(e.request,cp)}).catch(function(){});return r}).catch(function(){return caches.match(e.request).then(function(h){return h||caches.match('./index.html')})}));
+  return;
+ }
  e.respondWith(caches.match(e.request).then(function(hit){
   return hit||fetch(e.request).then(function(r){var cp=r.clone();caches.open(V).then(function(c){c.put(e.request,cp)}).catch(function(){});return r}).catch(function(){return hit});
  }));
