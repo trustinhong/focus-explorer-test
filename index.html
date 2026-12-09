@@ -1106,5 +1106,19 @@ function wrong(){var n=Date.now();hist=hist.filter(function(x){return n-x<12000}
  el.className='on t'+t;clearTimeout(hide);hide=setTimeout(function(){el.className=''},t===3?1750:t===2?950:1050)}
 var mo=new MutationObserver(function(rs){for(var i=0;i<rs.length;i++){var r=rs[i],t=r.target;if(!t.classList)continue;var was=(r.oldValue||'').split(/\s+/);var bad=function(l){return l.indexOf('bad')>-1||l.indexOf('stage-flash-bad')>-1};if(!bad(was)&&bad(Array.prototype.slice.call(t.classList))){wrong();return}}});
 mo.observe(document.body,{attributes:true,attributeFilter:['class'],attributeOldValue:true,subtree:true})})();</script>
+<style>#ginfo{display:flex;flex-direction:column;gap:6px}#ginfo h3{font-family:var(--disp);font-weight:400;font-size:20px;margin:4px 0 0}#ginfo details{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:8px 12px}#ginfo summary{cursor:pointer;list-style:none;display:flex;flex-direction:column;gap:2px}#ginfo summary::-webkit-details-marker{display:none}#ginfo .gn{font-family:var(--disp);font-size:18px}#ginfo .gl{font-size:14px;line-height:1.4}#ginfo .gm{font-size:13px;color:var(--blue);font-weight:700}#ginfo .gd{margin-top:8px;border-top:1px dashed var(--line);padding-top:8px;font-size:14px;line-height:1.55;display:flex;flex-direction:column;gap:6px}#ginfo .gd b{font-family:var(--disp);font-weight:400;color:var(--blue)}#ginfo .gnote{font-size:12px;color:#6b7c93;margin:2px 2px 0}</style>
+<script>/*ginfo*/(function(){var I=[
+['num','숫자 순서 터치','흩어진 수를 눈으로 찾아 순서대로 누르며 집중해요.','수와 연산','눈으로 원하는 것을 찾아내는 힘(시각 탐색)과 한 가지에 집중하는 힘을 연습해요. 틀려도 다시 찾으면 돼요.','수와 연산 영역 [2수01-01] 100까지 수 세고 읽기, [2수01-03] 수의 크기 비교.','100까지의 수를 읽고 순서를 알아요. 두 수의 크기를 비교해요.'],
+['odd','다른 하나 찾기','비슷한 그림 중 혼자 다른 하나를 찾아요.','집중력 · 도형','눈으로 비교하고 구별하는 힘(시각 변별)을 길러요.','색·모양 찾기는 수학 성취기준과 직접 이어지지 않는 집중력 훈련이에요. 도형 주제는 도형과 측정 영역 [2수03-03·04]와 이어져요.','같은 점과 다른 점을 찾아요. 원, 삼각형, 사각형을 구별해요.'],
+['go','초록불 멈춤','신호를 보고 누를지 참을지 정해요.','수와 연산 · 시계','충동을 참고 알맞을 때만 누르는 힘(억제 조절)을 연습해요.','수와 연산 영역 [2수01-04] 가르기·모으기, 도형과 측정 영역 [2수03-07] 시계 보기. 짝수·홀수는 단원 위치를 확인 중이에요.','합이 10이 되는 두 수를 찾아요. 짝수와 홀수를 알아요. 몇 시, 몇 시 30분을 읽어요.'],
+['pat','다음에 올 것','모양과 수의 규칙을 찾아 다음 것을 골라요.','변화와 관계','규칙을 찾아 다음을 미리 생각하는 힘(규칙 추론)을 길러요.','변화와 관계 영역 [2수02-01] 물체, 무늬, 수의 배열에서 규칙 찾기.','반복되거나 늘어나는 규칙을 찾고 다음에 올 것을 말해요.'],
+['calc','계산 반응','덧셈·뺄셈 식을 읽고 빠르게 답을 골라요.','수와 연산','식을 끝까지 읽고 집중해서 계산하는 힘을 길러요. 속도보다 정확하게 푸는 게 먼저예요.','수와 연산 영역 [2수01-05~09] 덧셈과 뺄셈. 세부 번호는 고시 원문과 대조가 필요해요.','한 자리·두 자리 덧셈과 뺄셈, 세 수 계산, 받아올림, 받아내림, □가 있는 식을 풀어요.'],
+['solid','입체 모양 찾기','상자, 둥근 기둥, 공 모양을 찾아요.','도형과 측정','물건의 모양을 꼼꼼히 살펴보는 관찰력을 길러요.','도형과 측정 영역 [2수03-01] 입체도형 모양 알기. 성취기준 번호는 고시 원문과 대조가 필요해요.','상자, 둥근 기둥, 공 모양을 구별하고 특징(평평한 면, 둥근 면, 굴러감)을 말해요.'],
+['cmp','비교하기','길이, 높이, 무게, 넓이, 담는 양을 비교해요.','도형과 측정','기준을 정하고 비교해서 판단하는 힘을 길러요.','도형과 측정 영역의 비교하기. 성취기준 번호는 확인 전이에요.','길이, 높이, 무게, 넓이, 담을 수 있는 양을 비교하는 말(더 길다, 더 무겁다 등)을 알아요.'],
+['fun','집중 놀이','짝 맞추기, 순서 기억, 박자 따라 하기, 숨은 그림 찾기.','집중력 훈련','보고 기억하는 힘(작업 기억), 순서 기억, 박자에 맞춰 따라 하기, 눈으로 찾기를 골고루 연습해요.','수학 성취기준과 직접 이어지지 않는 집중력 훈련이에요.','잠깐 보고 기억하기, 순서 따라 하기, 박자 따라 하기, 숨은 그림 찾기를 해요.']];
+var h='<h3>게임별 안내 <small style="font-size:13px;font-family:var(--body)">(눌러서 자세히 보기)</small></h3>';
+I.forEach(function(g){h+='<details><summary><span class="gn">'+g[1]+'</span><span class="gl">'+g[2]+'</span><span class="gm">'+g[3]+'</span></summary><div class="gd"><div><b>효과</b> '+g[4]+'</div><div><b>교과 연결</b> '+g[5]+'</div><div><b>학습 목표</b> '+g[6]+'</div></div></details>'});
+h+='<p class="gnote">집중력이 좋아진다고 보장하는 것은 아니에요. 놀이로 연습해 보는 구성이에요. 교과 기준은 2022 개정 교육과정 1~2학년군이에요.</p>';
+var d=document.createElement('div');d.id='ginfo';d.innerHTML=h;var c=document.querySelector('.cdet');if(c&&c.parentNode)c.parentNode.insertBefore(d,c)})();</script>
 </body>
 </html>
