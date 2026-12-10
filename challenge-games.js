@@ -463,6 +463,8 @@ function sacfg(t,g,pan){return {t:t,g:g,pan:pan,ch:SA.ch[t],goal:SA.goal[t],per:
 function saF(T,n,s,k){return {T:T,n:n,s:k===n&&T!=='b'?0:s,k:k}}
 function samask(f){var m=0;for(var i=0;i<f.k;i++)m|=1<<((f.s+i)%f.n);return m}
 function saeq(a,b,g){return a.T===b.T&&a.n===b.n&&(g===3?a.k===b.k:samask(a)===samask(b))}
+/* v67: 3학년도 자리까지 맞는 보기가 정확히 하나인지 따로 확인 */
+function saexact(q){var o=q.ops,m=0,i;for(i=0;i<o.length;i++){var x=samask(o[i]);if(m&x)return false;m|=x}var h=q.ch.filter(function(f){return f.T===o[0].T&&f.n===o[0].n&&samask(f)===m});return h.length===1&&h[0]===q.ch[q.ans]}
 function sanice(f,g){if(!f||!(f.s>=0&&f.s<f.n&&f.k>=1&&f.k<=f.n))return false;if(g===3)return f.T!=='b'||f.s+f.k<=f.n;return f.n===8&&f.T!=='b'&&f.k%2===0&&(f.k<8||f.s===0)}
 /* 식의 답(1·2학년: 조각 모음 m, 3학년: 조각 수 k) */
 function sares(q,g){var o=q.ops,T=o[0].T,n=o[0].n,i,m=0,x;
@@ -478,7 +480,7 @@ function sacheck(q,c){if(!q||q.ch.length!==c.ch)return false;var g=c.g,r=sares(q
  for(i=0;i<q.ch.length;i++){var f=q.ch[i];for(j=0;j<i;j++)if(saeq(f,q.ch[j],g))return false;if(f.T===r.T&&f.n===r.n&&(g===3?f.k===r.k:samask(f)===r.m))hit.push(i)}
  return hit.length===1&&hit[0]===q.ans}
 function saarc(T,S,K,r){/* S 부터 K 조각(짝수)을 2조각 이상씩 무작위로 나누기 */var p=[],left=K,s=S;while(left>0){var a=left<=2?left:2*ri(1,left/2,r);p.push(saF(T,8,s%8,a));s+=a;left-=a}return p}
-function sagen(c,r){r=r||Math.random;for(var tries=0;tries<200;tries++){var q=c.g===3?sag3(c,r):sag12(c,r);if(q&&sacheck(q,c))return q}return null}
+function sagen(c,r){r=r||Math.random;for(var tries=0;tries<200;tries++){var q=c.g===3?sag3(c,r):sag12(c,r);if(q&&sacheck(q,c)&&(c.g!==3||saexact(q)))return q}return null}
 function sag12(c,r){var g=c.g,form=pk(c.forms,r),T=pk(['o','q'],r),ops,res,K,S,P;
  if(g===1){S=c.t<2?(T==='o'?2*ri(0,3,r):2*ri(0,3,r)+1):ri(0,7,r);var a=saF(T,8,S,4),b=saF(T,8,(S+4)%8,4),w=saF(T,8,0,8);
   if(form==='sum'){ops=[a,b];res=w}else{ops=[a,null,w];res=b}}
@@ -495,11 +497,14 @@ function sag12(c,r){var g=c.g,form=pk(c.forms,r),T=pk(['o','q'],r),ops,res,K,S,P
 function safin(form,ops,res,pool,c,r){var L=[],g=c.g;
  pool.forEach(function(gp){gp.forEach(function(f){if(L.length<c.ch-1&&sanice(f,g)&&!saeq(f,res,g)&&!L.some(function(x){return saeq(x,f,g)}))L.push(f)})});
  if(L.length<c.ch-1)return null;var ch=sh(L.concat([res]),r);return {form:form,ops:ops,ch:ch,ans:ch.indexOf(res)}}
-function sag3(c,r){var n=c.n3,T=c.pan===2?'b':'o',ops=[],sum=0,i,k;
- function rs(k){return T==='b'?ri(0,n-k,r):ri(0,n-1,r)}
- for(i=0;i<c.pcs;i++){k=ri(1,c.u3,r);sum+=k;ops.push(saF(T,n,rs(k),k))}if(sum>n)return null;
- var res=saF(T,n,rs(sum),sum),near=[],far=[];
- for(k=1;k<=n;k++)if(k!==sum)(Math.abs(k-sum)<=1||ops.some(function(f){return f.k===k})?near:far).push(saF(T,n,rs(k),k));
+function sag3(c,r){var n=c.n3,T=c.pan===2?'b':'o',ops=[],sum=0,i,k,ks=[];
+ /* v67: 조각은 서로 이웃하게 놓고(s0, s0+k0, …), 정답은 그 자리 그대로(s0부터 sum), 오답은 같은 시작 자리에 양만 다르게 → 자리와 양이 모두 맞는 보기는 정답 하나 */
+ for(i=0;i<c.pcs;i++){k=ri(1,c.u3,r);sum+=k;ks.push(k)}if(sum>n)return null;
+ var s0=T==='b'?ri(0,n-sum,r):ri(0,n-1,r),at=s0;
+ for(i=0;i<ks.length;i++){ops.push(saF(T,n,at%n,ks[i]));at+=ks[i]}
+ var res=saF(T,n,s0,sum),near=[],far=[];
+ for(k=1;k<=n;k++)if(k!==sum&&(T!=='b'||s0+k<=n))(Math.abs(k-sum)<=1||ops.some(function(f){return f.k===k})?near:far).push(saF(T,n,s0,k));
+ if(T==='b')for(k=1;k<=n;k++)if(k!==sum&&s0+k>n&&n-k>=0)far.push(saF(T,n,n-k,k));
  return safin('sum',ops,res,[sh(near,r),sh(far,r)],c,r)}
 var SAC='#ff8a2a';
 /* 색칠한 조각의 다각형 점들(원은 7.5도마다 점). 시험(tg_test.js)이 이 그림의 path 를 다시 읽어 넓이를 잰다 */
