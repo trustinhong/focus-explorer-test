@@ -420,7 +420,7 @@ body.playing .pop{top:auto;bottom:max(10px,env(safe-area-inset-bottom));font-siz
 <details class="cdet"><summary>교과 연결표 보기</summary><div class="ctab" id="ctab"></div>
 <p class="note">기준: 2022 개정 교육과정(교육부 고시 제2022-33호) 초등 수학 1~2학년군 성취기준. 오각형·육각형은 3~4학년군([4수03-11])이라 넣지 않았어요.</p></details>
 <p class="mkr"><svg viewBox="0 0 256 80" aria-hidden="true"><g stroke="#1A2456" stroke-width="4" stroke-linejoin="round"><path d="M44 30 C30 6 14 4 6 10 C18 14 30 22 40 34Z" fill="#4CC46B"/><path d="M48 26 C44 4 34 -2 24 2 C34 10 40 20 42 32Z" fill="#3fae4f"/><path d="M40 40 C20 34 6 40 2 50 C16 46 28 46 40 46Z" fill="#4CC46B"/><path d="M46 16 C24 22 22 70 48 76 C120 74 196 60 252 46 C196 32 120 18 46 16Z" fill="#FF8A3D"/></g><path d="M56 26 C110 26 160 32 200 40" stroke="#ffc49a" stroke-width="5" fill="none" stroke-linecap="round"/><g stroke="#d9661e" stroke-width="3.5" stroke-linecap="round"><path d="M84 66 l6 -6"/><path d="M150 58 l5 -5"/><path d="M204 52 l4 -3"/></g></svg><span>홍당무 선생이 만들었어요</span></p>
-<p class="note">별과 기록은 이 기기의 브라우저에만 저장됨. (판 v62)</p>
+<p class="note">별과 기록은 이 기기의 브라우저에만 저장됨. (판 v63)</p>
 <button class="propen" id="prOpen">두뇌 오락실 연습장 (어른 시험용)</button>
 </section>
 
@@ -509,7 +509,7 @@ body.playing .pop{top:auto;bottom:max(10px,env(safe-area-inset-bottom));font-siz
 .twbox{background:var(--card,#fff);border-radius:22px;padding:18px;width:min(92vw,380px);display:flex;flex-direction:column;gap:10px;text-align:center}
 .twbox h3{margin:0;font-family:var(--disp);font-weight:400;font-size:26px}.twbox p{margin:0;font-size:17px}
 .dice2{display:flex;gap:16px;justify-content:center}.dice2 svg{width:84px;height:84px}
-.dopts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.dopts .popt{height:64px;font-size:30px}
+.dopts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.bqq{font-size:21px!important;line-height:1.4}.bqo{display:grid;grid-template-columns:1fr 1fr;gap:8px}.bqo .popt{height:62px;font-size:20px;padding:0 6px;word-break:keep-all}.dopts .popt{height:64px;font-size:30px}
 .wheel{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
 .wheel span{border:3px solid #ffd27a;border-radius:14px;padding:12px 4px;font-family:var(--disp);font-size:18px;background:#fffaf0}
 .wheel span.on{background:#ffb400;border-color:#e08a00;color:#fff;transform:scale(1.06)}
@@ -2485,6 +2485,7 @@ function renderTowerCard(){var el=document.getElementById('towerCard');if(!el||!
 }
 function renderTower(){
  clearTimers();cur.mission=null;cur.tower=null;cur.practice=null;var tw=twState(),ch=twFloor(),h='',need=twNeed(tw),done=twDone(tw);
+ if(tw.f<6&&tw.bq){tw.bq=0;persist()}
  $('#twFloors').innerHTML=(function(){var s='';for(var i=TW_TOP;i>=1;i--)s+='<div class="twfl'+(i<tw.f?' done':i===tw.f?' now':'')+(i>=6?' mz':i>=4?' pz':'')+'"><b>'+i+'층</b><span>'+(i<tw.f?'통과!':i===tw.f?'지금 여기 '+twDots(tw):twFT(i))+'</span>'+(i===tw.f?'<em class="hero">'+hongSvg(P.chr||'mal','happy')+'</em>':'')+'</div>';return s})();
  var an=tw.anim;if(an){tw.anim=0;persist();var fl=document.querySelectorAll('#twFloors .twfl'),nowEl=fl[TW_TOP-tw.f],prevEl=an<TW_TOP&&tw.f===an+1?fl[TW_TOP-an]:null;
   if(prevEl){prevEl.classList.add('justdone');nowEl.classList.add('arrive');var he=nowEl.querySelector('.hero');if(he)he.classList.add('climb');setTimeout(function(){FX.coin();var r=nowEl.getBoundingClientRect();sparkle(r.left+30,r.top+r.height/2,10)},650)}}
@@ -2504,7 +2505,45 @@ function renderTower(){
   twStart(c)}});
  twLuck();
  show('tower');
+ if(tw.f===6&&!tw.bq&&!done)setTimeout(function(){if(document.querySelector('#tower.on,#tower:not([hidden])'))twQuiz()},tw.anim===0&&an?1400:500);  /* v63 6층 앞 보너스 퀴즈 */
 }
+/* v63 보너스 퀴즈: 6층 미로 층 바로 전에 수수께끼·넌센스 3문제. 틀려도 벌칙 없음, 맞히면 당근 */
+var BQ=[
+ ['세상에서 가장 뜨거운 과일은?','천도복숭아',['수박','사과','바나나'],'천 도(1000도)라서 뜨거워요!'],
+ ['바나나가 웃으면?','바나나킥',['바나나우유','바나나껍질','바나나빵'],'킥킥 웃으니까 바나나킥!'],
+ ['세상에서 가장 쉬운 숫자는?','190',['1','100','0'],'백구십이 아니라 \'십구\'… 쉽구!'],
+ ['아몬드가 죽으면?','다이아몬드',['땅콩','호두','밤'],'다이(die) + 아몬드!'],
+ ['세상에서 가장 큰 코는?','멕시코',['코끼리 코','딸기코','콧구멍'],'나라 이름 멕시코!'],
+ ['세상에서 가장 빠른 닭은?','후다닥',['통닭','병아리','수탉'],'후다닥 달려가요!'],
+ ['오리가 얼면?','언덕',['얼음오리','꽁꽁이','오리발'],'언 덕(duck, 오리)!'],
+ ['세상에서 가장 착한 사자는?','자원봉사자',['아기 사자','수사자','흰 사자'],'봉사하는 사자!'],
+ ['깨뜨려야 먹을 수 있는 것은?','달걀',['사과','빵','우유'],'껍데기를 톡 깨야 먹어요.'],
+ ['다리가 넷인데 걷지 못하는 것은?','책상',['강아지','고양이','거북이'],'책상 다리는 네 개지만 못 걸어요.'],
+ ['자꾸 나만 졸졸 따라다니는 것은?','그림자',['강아지','바람','구름'],'해가 있으면 늘 따라와요.'],
+ ['낮에는 숨어 있다가 밤에 나와 하늘을 밝히는 둥근 것은?','달',['해','구름','무지개'],'밤하늘의 둥근 달!'],
+ ['얼굴은 있는데 눈·코·입이 없고, 바늘이 두 개 있는 것은?','시계',['고슴도치','선인장','해바라기'],'시곗바늘이 두 개!'],
+ ['쓰면 쓸수록 짧아지는 것은?','연필',['공책','가위','자'],'깎고 쓰다 보면 점점 짧아져요.'],
+ ['올라가기만 하고 내려오지 않는 것은?','나이',['엘리베이터','풍선','계단'],'나이는 한 살씩 늘기만 해요.'],
+ ['눈이 녹으면 무엇이 될까요?','봄',['얼음','구름','겨울'],'물이라고 해도 되지만, 눈이 녹으면 봄이 와요!'],
+ ['물에 넣어도 젖지 않는 것은?','그림자',['수건','종이','양말'],'그림자는 물에 넣어도 안 젖어요.']
+];
+function twQuiz(test){var tw=test?{}:twState(),seen=tw.bqs||[],pool=[],i;
+ for(i=0;i<BQ.length;i++)if(seen.indexOf(i)<0)pool.push(i);if(pool.length<3){seen=[];pool=BQ.map(function(x,j){return j})}
+ var qs=Core.shuffle(pool).slice(0,3),n=0,got=0;
+ if(!test){tw.bq=1;tw.bqs=seen.concat(qs);persist()}
+ function one(){var q=BQ[qs[n]],op=Core.shuffle([q[1]].concat(q[2]));
+  twModal('<h3>보너스 퀴즈 '+(n+1)+'/3</h3><p>미로 층에 가기 전에 잠깐! 틀려도 괜찮아요.</p><p class="bqq"><b>'+esc(q[0])+'</b></p><div class="bqo" id="bqO">'+op.map(function(v){return '<button class="popt" data-v="'+esc(v)+'">'+esc(v)+'</button>'}).join('')+'</div><div id="bqR"></div>');
+  document.querySelectorAll('#bqO .popt').forEach(function(bt){bt.onclick=function(){if($('#bqO').dataset.done)return;$('#bqO').dataset.done=1;var ok=bt.dataset.v===q[1];
+   if(ok){got++;bt.classList.add('good');FX.ok&&FX.ok(1);if(!test)earnCarrot(CM())}
+   else{bt.classList.add('no');document.querySelectorAll('#bqO .popt').forEach(function(x){if(x.dataset.v===q[1])x.classList.add('good')})}
+   $('#bqR').innerHTML='<p>'+(ok?'맞았어요! '+(test?'':cWord(CM())+'를 받았어요. '):'정답은 <b>'+esc(q[1])+'</b>. ')+esc(q[3])+'</p><button class="big" id="bqN">'+(n<2?'다음 문제':'끝!')+'</button>';
+   $('#bqN').onclick=function(){n++;if(n<3){one();return}
+    twModal('<h3>보너스 퀴즈 끝!</h3><p>3문제 중 '+got+'개 맞혔어요.'+(got&&!test?' 당근은 이미 받았어요.':'')+'</p><p>이제 6층 미로 층에 도전해요!</p><button class="big" id="bqE">좋아요</button>');$('#bqE').onclick=twClose}
+  }});
+ }
+ one();
+}
+window.FocusBQ={list:BQ,open:twQuiz}; // 밖에서 보너스 퀴즈를 확인할 때 쓰는 이름
 function twStart(c){var tw=twState();cur.mission=null;cur.tower={f:tw.f,i:tw.ch.indexOf(c),key:c.key,pz:c.pz||null,q:!!c.q};cur.game=c.game;cur.topic=c.topic;cur.opt=c.opt;start()}
 function twAfter(dead){ /* endPlay 끝에서 부른다 */
  var tw=twState(),f=cur.tower.f,pass=!dead,top=false,up=false,rec='',c=(tw.f===f&&tw.ch)?tw.ch[cur.tower.i]:null;
