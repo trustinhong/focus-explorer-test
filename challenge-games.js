@@ -104,12 +104,16 @@ function fail(tok,text){var H=TG.host;if(tok!==S.tok||H.cur.over)return;S.tok++;
  if(H.miss())return;H.later(function(){playPan(true)},1500)}
 function api(tok){var H=TG.host,A={cfg:S.cfg,stage:S.stage};
  A.alive=function(){return tok===S.tok&&!H.cur.over};
- A.q=function(){return S.d.gen(S.cfg)||S.d.gen(S.cfg)};
+ A.q=function(){H.cur.qEp=(H.cur.qEp||0)+1;return S.d.gen(S.cfg)||S.d.gen(S.cfg)};
  A.later=function(fn,ms){return H.later(function(){if(A.alive())fn()},ms)};
  A.msg=function(h){$('msg').innerHTML=h};A.side=function(h){S.sec.classList.remove('low');S.sec.innerHTML=h};
  A.noBar=function(){var b=$('barWrap');if(b){b.style.visibility='hidden';TG._barHid=1}};
  A.pause=function(ms){H.cur.freezeUntil=performance.now()+ms};
- A.tap=function(el,fn){el.addEventListener(EV,function(e){if(e.button>0)return;if(e.cancelable&&EV!=='pointerdown')e.preventDefault();flash(el,'tapb');if(A.alive())fn(e)})};
+ A.tap=function(el,fn){/*v68 손가락을 뗄 때 반응(누른 채 미끄러지면 취소). 박자·멈추기처럼 누르는 순간이 중요한 곳은 el.tgNow=1*/
+  if(!W.PointerEvent||el.tgNow){el.addEventListener(EV,function(e){if(e.button>0)return;if(e.cancelable&&EV!=='pointerdown')e.preventDefault();flash(el,'tapb');if(A.alive())fn(e)});return}
+  var d=null;el.addEventListener('pointerdown',function(e){if(e.button>0)return;d={x:e.clientX,y:e.clientY,id:e.pointerId};el.classList.add('tgdown')});
+  el.addEventListener('pointerup',function(e){el.classList.remove('tgdown');if(!d||d.id!==e.pointerId)return;var m=Math.hypot(e.clientX-d.x,e.clientY-d.y);d=null;if(m>22)return;flash(el,'tapb');if(A.alive())fn(e)});
+  el.addEventListener('pointercancel',function(){d=null;el.classList.remove('tgdown')});el.addEventListener('pointerleave',function(e){if(e.pointerType!=='touch'){d=null;el.classList.remove('tgdown')}})};
  A.fit=function(gr,R,C,ratio){ratio=ratio||1;var gap=6,w=Math.min(S.stage.clientWidth||320,460),top=gr.getBoundingClientRect().top,h=(W.innerHeight||640)-top-26,
    cs=Math.floor(Math.min((w-gap*(C-1))/C,(h-gap*(R-1))/R/ratio));cs=Math.max(cs,30);
    gr.style.gridTemplateColumns='repeat('+C+','+cs+'px)';gr.style.gridAutoRows=Math.floor(cs*ratio)+'px';return cs};
@@ -391,7 +395,7 @@ TG.add({id:'stop5',name:'5초 멈추기',rule:'속으로 세다가 딱 멈춰요
    else{msg.innerHTML=(t>=q.sec+3?'너무 늦었어요':j.text)+' · 다시!';A.bad(cnt)}
    if(left<=0){A.later(function(){A.lose('기회 끝!')},900);return}
    A.later(ready,1800)}
-  A.tap(btn,function(){if(state===0)go();else if(state===1&&performance.now()>=armed)stop((performance.now()-t0)/1000)});
+  btn.tgNow=1;A.tap(btn,function(){if(state===0)go();else if(state===1&&performance.now()>=armed)stop((performance.now()-t0)/1000)});
   ready()}});
 
 /* =====================================================================
