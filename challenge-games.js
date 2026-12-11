@@ -192,7 +192,7 @@ TG.install=install;
 /* =====================================================================
    게임 1. hint3 세 힌트 찾기 — 힌트 3개(하나씩 나타남)에 모두 맞는 카드 하나 고르기
    ===================================================================== */
-var H3={board:[[3,3],[3,3],[4,4],[4,4],[5,4]],goal:[3,4,5,6,7],gap:[2200,1900,1700,1500,1300],per:[11,10,9,8.5,8],
+var H3={board:[[3,3],[3,3],[4,4],[4,4],[5,4]],goal:[3,3,4,4,5],gap:[1300,1200,1100,1000,900],per:[10,9.5,9,8.5,8],
  range:{1:[[1,10],[1,10],[1,20],[1,20],[1,20]],2:[[10,59],[10,99],[10,99],[10,99],[10,99]],3:[[100,599],[100,999],[100,999],[100,999],[100,999]]},
  kinds:{1:[['col','shp','cmp'],['col','shp','cmp'],['col','shp','cmp','par'],['col','shp','cmp','par'],['col','shp','cmp','par']],
   2:[['col','ten','one','cmp'],['col','ten','one','cmp','par'],['col','ten','one','cmp','par'],['col','ten','one','cmp','par'],['col','ten','one','cmp','par']],
@@ -246,8 +246,8 @@ function h3in(x,c){var k=x.col,col=COL[k].c,s='';
  else{s+=shpPath('q',col)+pat(COL[k].p,32,13,.8,ink(k))+'<rect x="'+(x.n>99?7:12)+'" y="22" width="'+(x.n>99?50:40)+'" height="27" rx="8" fill="#fff" stroke="#17324d" stroke-width="1.5"/>'+txt(32,42,x.n>99?20:22,x.n)}
  return s}
 function h3chip(h){var pre='';if(h.k==='col')pre=swatch(h.a);else if(h.k==='shp')pre='<svg viewBox="0 0 64 58" class="sw">'+shpPath(SHP[h.a].id,'#fff')+'</svg>';return pre+h.t}
-TG.add({id:'hint3',name:'세 힌트 찾기',rule:'힌트 셋에 다 맞는 카드!',
- text:'힌트 3개가 하나씩 나와요. 셋 다 맞는 카드 하나를 눌러요.',sub:['3×3, 목표 3개','4×4, 목표 5개','4×5, 목표 7개'],
+TG.add({id:'hint3',name:'세 힌트 찾기',pans:2,rule:'힌트 셋에 다 맞는 카드!',
+ text:'힌트 3개가 하나씩 나와요. 셋 다 맞는 카드 하나를 눌러요.',sub:['3×3, 목표 3개','4×4, 목표 4개','4×5, 목표 5개'],
  std:{area:'수와 연산',codes:'2수01-01·02·03',what:'수의 크기, 짝수·홀수, 자릿값으로 수 하나를 골라내요. 1학년은 20까지, 2학년은 두 자리 수, 3학년은 세 자리 수예요.'},
  brain:['추론','힌트 셋을 모두 맞춰 하나를 골라요'],
  curr:function(g,t){if(g===1)return t<2?{u:'초1 1학기 · 1단원 9까지의 수 또는 1학기 · 5단원 50까지의 수',c:'2수01-01·03',x:'색·모양과 수의 크기'}:{u:'초1 1학기 · 5단원 50까지의 수 또는 2학기 · 1단원 100까지의 수',c:'2수01-01·03',x:'짝수·홀수는 2학기 1단원'};
@@ -262,7 +262,7 @@ TG.add({id:'hint3',name:'세 힌트 찾기',rule:'힌트 셋에 다 맞는 카�
   function item(){var q=A.q(),my=++it,i;
    hb.innerHTML=q.hints.map(function(h,i){return '<span class="tg-h'+(i?'':' on')+'"><em>'+(i+1)+'</em>'+h3chip(h)+'</span>'}).join('');
    A.fit(gr,c.R,c.C,.88);
-   for(i=1;i<3;i++)(function(i){A.later(function(){if(my===it)hb.children[i].classList.add('on')},i*c.gap)})(i);
+   A.pause(2*c.gap);for(i=1;i<3;i++)(function(i){A.later(function(){if(my===it)hb.children[i].classList.add('on')},i*c.gap)})(i);
    gr.innerHTML=q.cards.map(function(x){return '<div class="tg-c" role="button">'+h3svg(x,c)+'</div>'}).join('');
    [].forEach.call(gr.children,function(el,k){A.tap(el,function(){if(my!==it)return;it++;[].forEach.call(hb.children,function(h){h.classList.add('on')});
     if(k===q.ans){if(!A.good(el))A.later(item,650)}else{A.bad(el,[gr.children[q.ans]]);A.later(item,1200)}})})}
@@ -403,7 +403,7 @@ TG.add({id:'stop5',name:'5초 멈추기',rule:'속으로 세다가 딱 멈춰요
    (컵 섞기와 다름: 덮개가 섞이는 것이 아니라 친구들이 칸을 뛰어 옮기고, 가짜 친구가 함께 뛴다)
    정답이 하나뿐인 조건: 한 번 뛰는 동안 진짜와 '닮은 가짜'는 0.75칸, 다른 가짜는 0.6칸보다 가까워지지 않는다(겹치거나 엇갈려 헷갈리지 않게).
    ===================================================================== */
-var TR={cells:[4,6,6,9,9],cols:[2,3,3,3,3],hops:[4,5,7,8,10],fake:[1,1,2,2,3],look:[0,0,1,1,2],adj:[1,1,0,0,0],goal:[3,3,4,4,5],hop:[850,750,650,580,520],spd:{1:1.15,2:1,3:.9},per:7,show:1400,near:{look:.75,other:.6}};
+var TR={cells:[4,6,6,9,9],cols:[2,3,3,3,3],hops:[4,5,7,8,10],fake:[1,1,2,2,3],look:[0,0,1,1,2],adj:[1,1,0,0,0],goal:[2,3,3,4,4],hop:[850,750,650,580,520],spd:{1:1.15,2:1,3:.9},per:7,show:1400,near:{look:.75,other:.6}};
 function trcfg(t,g,pan){return {t:t,g:g,pan:pan,n:TR.cells[t],cols:TR.cols[t],hops:TR.hops[t],fake:TR.fake[t],look:TR.look[t],adj:!!TR.adj[t],goal:TR.goal[t],hop:Math.round(TR.hop[t]*TR.spd[g]),
  rule:TR.look[t]?'똑같이 생긴 가짜도 있어요!':null,note:TR.look[t]?'닮은 가짜 '+TR.look[t]:null}}
 function trxy(p,c){return [p%c.cols,Math.floor(p/c.cols)]}
@@ -460,7 +460,7 @@ TG.add({id:'track',name:'따라보기',rule:'진짜 친구를 눈으로 쫓아�
    도형 f={T:틀(o 원, q 네모, b 막대), n:조각 수, s:첫 조각, k:조각 개수}. 1·2학년은 조각 8개(원은 부채꼴 8, 네모는 가운데에서 나눈 세모 8)이고
    놓인 자리까지 같아야 정답(점선 틀이 자리를 보여 줌). 3학년은 똑같이 나눈 조각의 양(k/n)이 같으면 정답(선택지는 모두 같은 n, k 가 서로 다름).
    ===================================================================== */
-var SA={ch:[3,4,4,5,6],goal:[3,3,4,5,6],per:[11,10,9.5,9,8.5],
+var SA={ch:[3,4,4,5,6],goal:[3,3,4,4,5],per:[11,10,9.5,9,8.5],
  form:{1:[['sum'],['sum'],['sum','miss'],['sum','miss'],['sum','miss']],2:[['sum'],['sum','diff'],['sum','diff','miss'],['sum','diff','miss'],['sum','diff','miss']],3:[['sum'],['sum'],['sum'],['sum'],['sum']]},
  pcs:{1:[2,2,2,2,2],2:[2,2,3,3,3],3:[2,2,2,3,3]},n3:[4,4,6,6,8],u3:[1,1,2,2,2]};
 function sacfg(t,g,pan){return {t:t,g:g,pan:pan,ch:SA.ch[t],goal:SA.goal[t],per:SA.per[t]+(g===3?1:0),forms:SA.form[g][t],pcs:SA.pcs[g][t],n3:SA.n3[t],u3:SA.u3[t],rule:g===3?'합치면 얼마만큼?':null}}
@@ -554,7 +554,7 @@ TG.add({id:'shapeadd',name:'도형 계산',rule:'?에 들어갈 도형은?',
    공정 조건: 모든 기둥의 맨 위 상자는 윗면이 다 보인다 → 숨은 상자는 모두 '보이는 상자 밑'에 있어 '위에 상자가 있으면 아래에 반드시 있다'로만 알 수 있다.
    보이는 상자는 삼각형 2칸(면 하나) 이상 보인다(조금만 보이는 상자 없음). 1학년은 숨은 상자 0.
    ===================================================================== */
-var BX={ch:[3,3,4,4,5],goal:[3,4,5,6,7],per:[12,11,10,9,8],
+var BX={ch:[3,3,4,4,5],goal:[3,3,4,4,5],per:[12,11,10,9,8],
  tot:{1:[[3,4],[3,5],[4,6],[5,7],[6,8]],2:[[4,6],[5,7],[6,8],[7,9],[8,10]],3:[[10,12],[11,14],[12,16],[14,18],[16,20]]},
  hid:{1:[[0,0],[0,0],[0,0],[0,0],[0,0]],2:[[1,1],[1,2],[1,2],[1,3],[2,3]],3:[[0,2],[1,3],[1,4],[2,5],[2,6]]},
  dim:{1:[[3,1],[4,1],[3,2],[4,2],[4,2]],2:[[2,2],[3,2],[3,2],[3,3],[3,3]],3:[[3,3],[3,3],[4,3],[4,3],[4,4]]},hmax:{1:[2,2,3,3,3],2:[3,3,3,3,3],3:[3,3,4,4,4]}};
