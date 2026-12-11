@@ -1,4 +1,4 @@
-var V='focus-v73',FILES=['./','./index.html','./hong-audio.js?v=73','./challenge-games.js?v=73','./grades456.js?v=73','./manifest.webmanifest','./icons/icon-192.png','./icons/icon-512.png','./icons/maskable-512.png','./icons/apple-touch-icon.png'];
+var V='focus-v75',FILES=['./','./index.html','./hong-audio.js?v=75','./challenge-games.js?v=75','./grades456.js?v=75','./manifest.webmanifest','./icons/icon-192.png','./icons/icon-512.png','./icons/maskable-512.png','./icons/apple-touch-icon.png'];
 self.addEventListener('install',function(e){e.waitUntil(caches.open(V).then(function(c){return c.addAll(FILES.map(function(f){return new Request(f,{cache:'reload'})}))}).then(function(){return self.skipWaiting()}))});
 self.addEventListener('activate',function(e){e.waitUntil(caches.keys().then(function(ks){return Promise.all(ks.filter(function(k){return k!==V}).map(function(k){return caches.delete(k)}))}).then(function(){return self.clients.claim()}))});
 /* 설치할 때는 브라우저 HTTP 캐시를 건너뛰고(cache:'reload') 새 파일을 받는다. 스크립트는 ?v=판번호 로 새 판마다 새 주소.
