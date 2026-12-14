@@ -403,7 +403,9 @@ TG.add({id:'stop5',name:'5초 멈추기',rule:'속으로 세다가 딱 멈춰요
    (컵 섞기와 다름: 덮개가 섞이는 것이 아니라 친구들이 칸을 뛰어 옮기고, 가짜 친구가 함께 뛴다)
    정답이 하나뿐인 조건: 한 번 뛰는 동안 진짜와 '닮은 가짜'는 0.75칸, 다른 가짜는 0.6칸보다 가까워지지 않는다(겹치거나 엇갈려 헷갈리지 않게).
    ===================================================================== */
-var TR={cells:[4,6,6,9,9],cols:[2,3,3,3,3],hops:[4,5,7,8,10],fake:[1,1,2,2,3],look:[0,0,1,1,2],adj:[1,1,0,0,0],goal:[2,3,3,4,4],hop:[850,750,650,580,520],spd:{1:1.15,2:1,3:.9},per:7,show:1400,near:{look:.75,other:.6}};
+/*v91 대표 '너무 쉬워서 학습이 안 됨': 원인 = 1·2단계는 가짜가 다른 얼굴이라 생김새로 바로 찾음, 진짜만 늘 움직여서 티가 남, 뛰는 횟수 적음.
+  → 가짜는 처음부터 모두 똑같은 얼굴, 진짜도 가끔 제자리, 칸·가짜·뛰기·속도를 단계마다 올림*/
+var TR={cells:[4,6,9,9,12],cols:[2,3,3,3,4],hops:[5,6,8,10,12],fake:[1,2,2,3,3],look:[1,2,2,3,3],adj:[1,0,0,0,0],goal:[2,3,3,4,4],hop:[800,680,600,530,470],stayR:.2,stayF:.3,spd:{1:1.15,2:1,3:.9},per:7,show:1400,near:{look:.75,other:.6}};
 function trcfg(t,g,pan){return {t:t,g:g,pan:pan,n:TR.cells[t],cols:TR.cols[t],hops:TR.hops[t],fake:TR.fake[t],look:TR.look[t],adj:!!TR.adj[t],goal:TR.goal[t],hop:Math.round(TR.hop[t]*TR.spd[g]),
  rule:TR.look[t]?'똑같이 생긴 가짜도 있어요!':null,note:TR.look[t]?'닮은 가짜 '+TR.look[t]:null}}
 function trxy(p,c){return [p%c.cols,Math.floor(p/c.cols)]}
@@ -411,11 +413,11 @@ function trnb(p,c){var a=trxy(p,c),R=c.n/c.cols,o=[];[[1,0],[-1,0],[0,1],[0,-1]]
 /* 두 친구가 같은 때에 곧게 뛸 때 가장 가까워지는 거리(칸 단위) */
 function trmin(a0,a1,b0,b1,c){var A=trxy(a0,c),A1=trxy(a1,c),B=trxy(b0,c),B1=trxy(b1,c),dx=A[0]-B[0],dy=A[1]-B[1],vx=A1[0]-A[0]-B1[0]+B[0],vy=A1[1]-A[1]-B1[1]+B[1],vv=vx*vx+vy*vy,t=vv?Math.max(0,Math.min(1,-(dx*vx+dy*vy)/vv)):0;
  return Math.sqrt((dx+vx*t)*(dx+vx*t)+(dy+vy*t)*(dy+vy*t))}
-function trstep(a,b,kind,c){if(a[0]===b[0])return false;for(var i=1;i<a.length;i++)if(trmin(a[0],b[0],a[i],b[i],c)<TR.near[kind[i]]-1e-9)return false;return true}
+function trstep(a,b,kind,c){if(a.every(function(p,i){return p===b[i]}))return false;for(var i=1;i<a.length;i++)if(trmin(a[0],b[0],a[i],b[i],c)<TR.near[kind[i]]-1e-9)return false;return true}
 function trgen(c,r){r=r||Math.random;var m=1+c.fake,kind=['real'],all=[],i;for(i=0;i<c.fake;i++)kind.push(i<c.look?'look':'other');for(i=0;i<c.n;i++)all.push(i);
  for(var tries=0;tries<200;tries++){var cur=sh(all,r).slice(0,m),path=[cur],s,k,ok=true;
   for(s=0;s<c.hops&&ok;s++){ok=false;
-   for(k=0;k<80&&!ok;k++){var stay=cur.map(function(p,i){return i>0&&r()<.35}),used={};cur.forEach(function(p,i){if(stay[i])used[p]=1});
+   for(k=0;k<80&&!ok;k++){var stay=cur.map(function(p,i){return r()<(i?TR.stayF:TR.stayR)});if(stay.every(function(x){return x}))stay[0]=false;var used={};cur.forEach(function(p,i){if(stay[i])used[p]=1});
     var nx=cur.map(function(p,i){if(stay[i])return p;var o=(c.adj?trnb(p,c):all).filter(function(x){return x!==p&&!used[x]});if(!o.length)return -1;var x=pk(o,r);used[x]=1;return x});
     if(nx.indexOf(-1)<0&&trstep(cur,nx,kind,c)){ok=true;cur=nx;path.push(nx)}}}
   var q={kind:kind,path:path,ans:cur[0]};if(ok&&trcheck(q,c))return q}
@@ -428,7 +430,7 @@ function trcheck(q,c){if(!q||q.path.length!==c.hops+1||q.kind.length!==1+c.fake|
  return q.ans===q.path[c.hops][0]}
 var BUSH='<svg viewBox="0 0 60 60"><path d="M6 53c-5-10 1-19 10-18 0-11 10-17 18-12 7-7 19-2 18 9 8 2 10 14 4 21z" fill="#3cb46e" stroke="#17324d" stroke-width="2.5" stroke-linejoin="round"/><path d="M17 42c3-3 7-3 9 0M33 33c3-3 7-3 9 0M31 47c3-3 7-3 9 0" stroke="#17703f" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg>';
 TG.add({id:'track',name:'따라보기',rule:'진짜 친구를 눈으로 쫓아요',
- text:'진짜 친구가 칸 사이를 뛰어다녀요. 눈으로 따라가다가 풀숲에 숨으면 멈춘 칸을 눌러요. 가짜 친구도 함께 뛰어요.',sub:['4칸, 4번 뛰기','6칸, 똑같은 가짜 1','9칸, 10번 뛰기, 똑같은 가짜 2'],
+ text:'진짜 친구가 칸 사이를 뛰어다녀요. 눈으로 따라가다가 풀숲에 숨으면 멈춘 칸을 눌러요. 가짜 친구도 함께 뛰어요.',sub:['4칸, 똑같은 가짜 1, 5번 뛰기','9칸, 똑같은 가짜 2, 8번 뛰기','12칸, 똑같은 가짜 3, 12번 뛰기'],
  std:{area:'집중력 훈련',codes:'',what:'수학 성취기준과 직접 이어지는 주제는 아니에요. 움직이는 것 하나를 끝까지 눈으로 따라가는 힘을 연습해요.'},
  brain:['주의 지속','뛰어다니는 진짜 친구를 끝까지 눈으로 따라가요'],curr:function(){return null},
  T:TR,cfg:trcfg,gen:trgen,check:trcheck,goal:function(c){return c.goal},time:function(c){return c.goal*TR.per*1000},
